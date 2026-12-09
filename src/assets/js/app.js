@@ -526,9 +526,151 @@
 
       if (q.type === "input") {
         renderInput(q);
+      } else if (q.type === "drag") {
+        renderDragQuestion(q);
       } else {
         renderMultipleChoice(q);
       }
+    }
+
+    function renderDragQuestion(q) {
+      const pairs = q.pairs || [];
+      const bank = document.createElement("div");
+      bank.className = "drag-bank";
+
+      const rows = document.createElement("div");
+      rows.className = "drag-rows";
+
+      const checkBtn = document.createElement("button");
+      checkBtn.type = "button";
+      checkBtn.className = "btn btn-primary";
+      checkBtn.textContent = "Zuordnung prüfen";
+
+      const rightItems = pairs.map((p, i) => ({ id: `r-${i}`, text: p.right, expectedIdx: i }));
+      for (let i = rightItems.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [rightItems[i], rightItems[j]] = [rightItems[j], rightItems[i]];
+      }
+
+      let selectedChip = null;
+
+      function clearSelection() {
+        selectedChip?.classList.remove("is-selected");
+        selectedChip = null;
+      }
+
+      function placeChipInZone(chip, zone) {
+        if (answered || !chip || !zone) return;
+        const existing = zone.querySelector(".drag-chip");
+        if (existing && existing !== chip) {
+          bank.appendChild(existing);
+        }
+        zone.textContent = "";
+        zone.appendChild(chip);
+        clearSelection();
+      }
+
+      rightItems.forEach((item) => {
+        const chip = document.createElement("div");
+        chip.className = "drag-chip";
+        chip.textContent = item.text;
+        chip.draggable = true;
+        chip.dataset.expectedIdx = String(item.expectedIdx);
+
+        chip.addEventListener("dragstart", (e) => {
+          if (answered) return;
+          e.dataTransfer.setData("text/plain", item.id);
+          chip.id = item.id;
+        });
+
+        chip.addEventListener("click", (e) => {
+          if (answered) return;
+          e.stopPropagation();
+          if (selectedChip === chip) {
+            clearSelection();
+          } else {
+            clearSelection();
+            selectedChip = chip;
+            chip.classList.add("is-selected");
+          }
+        });
+
+        bank.appendChild(chip);
+      });
+
+      bank.addEventListener("dragover", (e) => e.preventDefault());
+      bank.addEventListener("drop", (e) => {
+        e.preventDefault();
+        if (answered) return;
+        const id = e.dataTransfer.getData("text/plain");
+        const chip = document.getElementById(id);
+        if (chip) bank.appendChild(chip);
+      });
+      bank.addEventListener("click", () => {
+        if (!answered && selectedChip) {
+          bank.appendChild(selectedChip);
+          clearSelection();
+        }
+      });
+
+      const dropzones = [];
+      pairs.forEach((pair, idx) => {
+        const row = document.createElement("div");
+        row.className = "drag-row";
+
+        const promptBox = document.createElement("div");
+        promptBox.className = "drag-prompt-box";
+        promptBox.textContent = pair.left;
+
+        const zone = document.createElement("div");
+        zone.className = "drag-dropzone";
+        zone.dataset.pairIdx = String(idx);
+        zone.textContent = "Hier ablegen oder antippen";
+
+        zone.addEventListener("dragover", (e) => {
+          e.preventDefault();
+          if (!answered) zone.classList.add("is-over");
+        });
+        zone.addEventListener("dragleave", () => zone.classList.remove("is-over"));
+        zone.addEventListener("drop", (e) => {
+          e.preventDefault();
+          zone.classList.remove("is-over");
+          const id = e.dataTransfer.getData("text/plain");
+          const chip = document.getElementById(id);
+          placeChipInZone(chip, zone);
+        });
+        zone.addEventListener("click", () => {
+          if (selectedChip) {
+            placeChipInZone(selectedChip, zone);
+          } else if (!answered) {
+            const existing = zone.querySelector(".drag-chip");
+            if (existing) {
+              bank.appendChild(existing);
+              zone.textContent = "Hier ablegen oder antippen";
+            }
+          }
+        });
+
+        dropzones.push(zone);
+        row.append(promptBox, zone);
+        rows.appendChild(row);
+      });
+
+      checkBtn.addEventListener("click", () => {
+        if (answered) return;
+        let allCorrect = true;
+        dropzones.forEach((zone, idx) => {
+          const chip = zone.querySelector(".drag-chip");
+          const ok = chip && Number(chip.dataset.expectedIdx) === idx;
+          zone.classList.add(ok ? "correct" : "wrong");
+          if (!ok) allCorrect = false;
+        });
+        checkBtn.disabled = true;
+        const summaryText = pairs.map((p) => `${p.left} → ${p.right}`).join(" · ");
+        handleResult(q, allCorrect, summaryText);
+      });
+
+      answerArea.append(bank, rows, checkBtn);
     }
 
     function renderMultipleChoice(q) {
@@ -636,6 +778,97 @@
     renderQuestion();
   }
 
+  function initMemory() {
+    const dataEl = document.getElementById("memory-data");
+    const gridEl = document.getElementById("memory-grid");
+    const statusEl = document.getElementById("memory-status");
+    const resetBtn = document.getElementById("memory-reset-btn");
+    const topicPage = document.querySelector("[data-topic-page]");
+    if (!dataEl || !gridEl || !topicPage) return;
+
+    let memData = null;
+    try {
+      memData = JSON.parse(dataEl.textContent || "null");
+    } catch {
+      return;
+    }
+    const pairs = memData?.pairs || [];
+    if (!pairs.length) return;
+
+    const topicId = topicPage.dataset.topicId;
+    let cards = [];
+    let openIndices = [];
+    let matchedPairs = 0;
+    let attempts = 0;
+    let locked = false;
+
+    function buildDeck() {
+      cards = [];
+      pairs.forEach((p, idx) => {
+        cards.push({ pairId: idx, text: p.a, matched: false });
+        cards.push({ pairId: idx, text: p.b, matched: false });
+      });
+      for (let i = cards.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [cards[i], cards[j]] = [cards[j], cards[i]];
+      }
+      openIndices = [];
+      matchedPairs = 0;
+      attempts = 0;
+      locked = false;
+      renderDeck();
+    }
+
+    function renderDeck() {
+      gridEl.innerHTML = "";
+      cards.forEach((card, idx) => {
+        const isOpen = openIndices.includes(idx);
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = `memory-card${card.matched ? " is-matched" : isOpen ? " is-open" : ""}`;
+        btn.disabled = card.matched;
+        btn.textContent = card.matched || isOpen ? card.text : "?";
+        btn.addEventListener("click", () => onCardClick(idx));
+        gridEl.appendChild(btn);
+      });
+      if (statusEl) {
+        statusEl.textContent =
+          matchedPairs === pairs.length
+            ? `Alle ${pairs.length} Paare in ${attempts} Zügen gefunden!`
+            : `${matchedPairs} / ${pairs.length} Paare gefunden · ${attempts} Züge`;
+      }
+    }
+
+    function onCardClick(idx) {
+      if (locked || openIndices.includes(idx) || cards[idx].matched) return;
+      openIndices.push(idx);
+      renderDeck();
+
+      if (openIndices.length === 2) {
+        attempts += 1;
+        const [i1, i2] = openIndices;
+        if (cards[i1].pairId === cards[i2].pairId) {
+          cards[i1].matched = true;
+          cards[i2].matched = true;
+          matchedPairs += 1;
+          openIndices = [];
+          awardPoints(topicId, `mem-${cards[i1].pairId}`, 5, true);
+          renderDeck();
+        } else {
+          locked = true;
+          setTimeout(() => {
+            openIndices = [];
+            locked = false;
+            renderDeck();
+          }, 750);
+        }
+      }
+    }
+
+    resetBtn?.addEventListener("click", buildDeck);
+    buildDeck();
+  }
+
   function initH5P() {
     const container = document.getElementById("h5p-container");
     const topicPage = document.querySelector("[data-topic-page]");
@@ -723,6 +956,7 @@
   initTopicListStatuses();
   initTopicTabs();
   initFlashcards();
+  initMemory();
   initQuiz();
   initH5P();
 })();

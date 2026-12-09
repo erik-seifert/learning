@@ -23,6 +23,25 @@ flashcards:
     back: "Eisen = Fe, Kupfer = Cu, Natrium = Na, Kohlenstoff = C."
   - front: "Aus welchen Atomen besteht ein Wassermolekül (H₂O)?"
     back: "Aus 2 Wasserstoffatomen und 1 Sauerstoffatom."
+memory:
+  title: "Elementsymbole-Memory"
+  pairs:
+    - a: "Fe"
+      b: "Eisen"
+    - a: "Cu"
+      b: "Kupfer"
+    - a: "Na"
+      b: "Natrium"
+    - a: "C"
+      b: "Kohlenstoff"
+    - a: "H"
+      b: "Wasserstoff"
+    - a: "O"
+      b: "Sauerstoff"
+    - a: "N"
+      b: "Stickstoff"
+    - a: "Cl"
+      b: "Chlor"
 questions:
   - id: cg2-1
     type: multiple-choice

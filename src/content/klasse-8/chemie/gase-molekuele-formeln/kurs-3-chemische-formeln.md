@@ -121,6 +121,18 @@ questions:
     answer: "2"
     hint: "Zähle alle O-Atome rechts: 2 (in CO₂) + 2·1 (in 2 H₂O)."
     explanation: "Rechts sind 4 O-Atome ⇒ links braucht man 2 O₂."
+  - id: cg3-13
+    type: drag
+    topic: Zuordnung · Formeln lesen
+    prompt: "Ordne jede Schreibweise der richtigen Bedeutung zu (ziehen oder antippen):"
+    pairs:
+      - left: "2 H₂O"
+        right: "2 Wassermoleküle (4 H, 2 O)"
+      - left: "3 O₂"
+        right: "3 Sauerstoffmoleküle (6 O)"
+      - left: "2 NH₃"
+        right: "2 Ammoniakmoleküle (2 N, 6 H)"
+    explanation: "Der Koeffizient zählt die Moleküle, die Indexzahl die Atome im Molekül."
 ---
 
 <div class="step-block">

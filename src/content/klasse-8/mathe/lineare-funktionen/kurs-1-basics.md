@@ -141,6 +141,18 @@ questions:
     answer: "18"
     hint: "Löse 120 - 4x = 48."
     explanation: "4x = 72 ⇒ x = 18 Minuten."
+  - id: k1-13
+    type: drag
+    topic: Zuordnung · Verlauf erkennen
+    prompt: "Ordne jede Funktionsgleichung ihrem Verlauf im Koordinatensystem zu (ziehen oder antippen):"
+    pairs:
+      - left: "f(x) = 3x - 2"
+        right: "Steigende Gerade"
+      - left: "f(x) = -2x + 4"
+        right: "Fallende Gerade"
+      - left: "f(x) = 5"
+        right: "Waagerechte Gerade"
+    explanation: "m > 0 steigt, m < 0 fällt, m = 0 ist waagerecht."
 ---
 
 <div class="step-block">

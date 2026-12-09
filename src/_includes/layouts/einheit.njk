@@ -4,6 +4,7 @@ layout: layouts/base.njk
 {% set topicId = topicId or page.fileSlug %}
 {% set hasExplanation = content and content.trim() != "" %}
 {% set hasFlashcards = flashcards and flashcards.length > 0 %}
+{% set hasMemory = memory and memory.pairs and memory.pairs.length > 0 %}
 {% set hasQuestions = questions and questions.length > 0 %}
 {% set hasH5P = h5p %}
 
@@ -40,13 +41,32 @@ layout: layouts/base.njk
         Lernkarten <span class="tab-count">{{ flashcards.length }}</span>
       </button>
     {% endif %}
+    {% if hasMemory %}
+      <button type="button" class="topic-tab" role="tab" aria-selected="false" data-tab-target="memory">
+        Memory <span class="tab-count">{{ memory.pairs.length }}</span>
+      </button>
+    {% endif %}
     {% if hasQuestions %}
       <button type="button" class="topic-tab{% if not hasExplanation and not hasFlashcards %} is-active{% endif %}" role="tab" aria-selected="{{ 'false' if (hasExplanation or hasFlashcards) else 'true' }}" data-tab-target="test">
         {% if kind == "klassenarbeit" %}Klassenarbeit{% elif kind == "wiederholung" %}Übungen (alle Kurse){% else %}Übungsaufgaben{% endif %}
         <span class="tab-count">{{ questions.length }}</span>
       </button>
     {% endif %}
-    {% if hasH5P %}
+    {% if hasMemory %}
+    <section class="panel memory-panel no-print hidden" data-tab-panel="memory">
+      <div class="panel-head">
+        <div>
+          <h2>{{ memory.title or "Memory" }}</h2>
+          <p class="panel-sub" id="memory-status">Finde alle {{ memory.pairs.length }} zusammengehörigen Paare.</p>
+        </div>
+        <button id="memory-reset-btn" class="btn btn-secondary btn-sm" type="button">Neu mischen</button>
+      </div>
+      <div class="memory-grid" id="memory-grid"></div>
+      <script type="application/json" id="memory-data">{{ memory | json | safe }}</script>
+    </section>
+  {% endif %}
+
+  {% if hasH5P %}
       <button type="button" class="topic-tab" role="tab" aria-selected="false" data-tab-target="h5p">
         H5P-Übung
       </button>
@@ -119,6 +139,20 @@ layout: layouts/base.njk
       </div>
 
       <script type="application/json" id="flashcards-data">{{ flashcards | json | safe }}</script>
+    </section>
+  {% endif %}
+
+  {% if hasMemory %}
+    <section class="panel memory-panel no-print hidden" data-tab-panel="memory">
+      <div class="panel-head">
+        <div>
+          <h2>{{ memory.title or "Memory" }}</h2>
+          <p class="panel-sub" id="memory-status">Finde alle {{ memory.pairs.length }} zusammengehörigen Paare.</p>
+        </div>
+        <button id="memory-reset-btn" class="btn btn-secondary btn-sm" type="button">Neu mischen</button>
+      </div>
+      <div class="memory-grid" id="memory-grid"></div>
+      <script type="application/json" id="memory-data">{{ memory | json | safe }}</script>
     </section>
   {% endif %}
 

@@ -867,6 +867,138 @@ a {
   border: 1px solid var(--error-border);
 }
 
+/* Memory */
+.memory-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(130px, 1fr));
+  gap: 10px;
+}
+
+.memory-card {
+  min-height: 86px;
+  border: 1.5px solid var(--border);
+  border-radius: 12px;
+  background: var(--text);
+  color: #ffffff;
+  font-size: 0.95rem;
+  font-weight: 700;
+  cursor: pointer;
+  padding: 10px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  transition: transform 0.12s ease, background 0.15s ease, border-color 0.15s ease;
+}
+
+.memory-card:hover:not(:disabled) {
+  transform: translateY(-2px);
+}
+
+.memory-card.is-open {
+  background: var(--primary-soft);
+  color: var(--text);
+  border-color: var(--primary);
+}
+
+.memory-card.is-matched {
+  background: var(--success-bg);
+  color: var(--success);
+  border-color: var(--success);
+  cursor: default;
+}
+
+/* Drag & Drop / Zuordnung */
+.drag-bank {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  padding: 12px;
+  background: var(--surface-muted);
+  border: 1px dashed var(--border);
+  border-radius: 12px;
+  margin-bottom: 14px;
+  min-height: 54px;
+}
+
+.drag-chip {
+  background: var(--surface);
+  border: 1.5px solid var(--border);
+  border-radius: 8px;
+  padding: 7px 12px;
+  font-size: 0.92rem;
+  font-weight: 600;
+  cursor: grab;
+  user-select: none;
+  box-shadow: var(--shadow-sm);
+}
+
+.drag-chip.is-selected {
+  border-color: var(--primary);
+  background: var(--primary-soft);
+  color: var(--primary);
+}
+
+.drag-rows {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin-bottom: 14px;
+}
+
+.drag-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+  align-items: center;
+}
+
+.drag-prompt-box {
+  background: var(--surface-muted);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 10px 14px;
+  font-weight: 600;
+  font-size: 0.94rem;
+}
+
+.drag-dropzone {
+  min-height: 44px;
+  border: 1.5px dashed #94a3b8;
+  border-radius: 10px;
+  padding: 6px 10px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 0.9rem;
+  color: var(--subtle);
+  background: var(--surface);
+  cursor: pointer;
+}
+
+.drag-dropzone.is-over {
+  border-color: var(--primary);
+  background: var(--primary-soft);
+}
+
+.drag-dropzone.correct {
+  border-color: var(--success);
+  background: var(--success-bg);
+  color: var(--success);
+}
+
+.drag-dropzone.wrong {
+  border-color: var(--error);
+  background: var(--error-bg);
+  color: var(--error);
+}
+
+@media (max-width: 640px) {
+  .drag-row {
+    grid-template-columns: 1fr;
+  }
+}
+
 /* Dialog */
 .dialog {
   border: none;

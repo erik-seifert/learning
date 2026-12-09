@@ -147,6 +147,18 @@ questions:
       - "Damit kein Stickstoff entweicht."
     answerIndex: 0
     explanation: "Da H₂ leichter als Luft ist, bleibt es im umgedrehten Reagenzglas gefangen."
+  - id: cg1-13
+    type: drag
+    topic: Zuordnung · Gasnachweise
+    prompt: "Ordne jedes Gas der passenden Nachweisreaktion zu (ziehen oder antippen):"
+    pairs:
+      - left: "Sauerstoff (O₂)"
+        right: "Glimmspanprobe"
+      - left: "Kohlenstoffdioxid (CO₂)"
+        right: "Kalkwasserprobe"
+      - left: "Wasserstoff (H₂)"
+        right: "Knallgasprobe"
+    explanation: "O₂ → Glimmspanprobe, CO₂ → Kalkwasserprobe, H₂ → Knallgasprobe."
 ---
 
 <div class="step-block">
