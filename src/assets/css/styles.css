@@ -1124,6 +1124,91 @@ a {
   }
 }
 
+/* Goldstücke & Spiele */
+.stat-gold {
+  background: #fefce8;
+  border-color: #fde047;
+  color: #854d0e;
+  font-weight: 600;
+}
+
+.stat-gold:hover {
+  background: #fef08a;
+}
+
+.games-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+  gap: 16px;
+}
+
+.game-mount {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 14px;
+}
+
+.game-hint {
+  margin: 0;
+  font-size: 0.86rem;
+  color: var(--muted);
+  text-align: center;
+}
+
+.game-canvas {
+  width: 100%;
+  max-width: 360px;
+  height: auto;
+  border-radius: 12px;
+  border: 1.5px solid var(--border);
+  touch-action: none;
+  display: block;
+}
+
+.dpad {
+  display: grid;
+  grid-template-areas:
+    ". up ."
+    "left down right";
+  gap: 8px;
+  margin-top: 4px;
+}
+
+.dpad-btn {
+  width: 54px;
+  height: 48px;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  background: var(--surface-muted);
+  font-size: 1.1rem;
+  font-weight: 700;
+  cursor: pointer;
+  touch-action: manipulation;
+}
+
+.dpad-btn:active {
+  background: var(--primary-soft);
+  border-color: var(--primary);
+}
+
+.dpad-up { grid-area: up; }
+.dpad-left { grid-area: left; }
+.dpad-down { grid-area: down; }
+.dpad-right { grid-area: right; }
+
+.hex-controls {
+  display: flex;
+  gap: 12px;
+  justify-content: center;
+  width: 100%;
+  max-width: 340px;
+}
+
+.hex-controls .btn {
+  flex: 1;
+}
+
 /* Dialog */
 .dialog {
   border: none;
