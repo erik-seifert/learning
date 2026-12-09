@@ -1,0 +1,71 @@
+---
+layout: layouts/base.njk
+---
+<nav class="breadcrumbs" aria-label="Breadcrumb">
+  <a href="/">Start</a>
+  <span>/</span>
+  <span>Belohnungsspiele</span>
+</nav>
+
+<header class="page-header">
+  <div class="topic-row-meta">
+    <span class="kind-badge kind-wiederholung">10 Punkte = 1 Goldstück</span>
+  </div>
+  <h1>Belohnungsspiele</h1>
+  <p>Löse Aufgaben in den Kursen, um Goldstücke zu sammeln. Aktuell verfügbar: <strong id="games-gold-balance">0</strong> 🪙</p>
+</header>
+
+<section class="games-grid" id="games-menu">
+  <article class="nav-card">
+    <div class="nav-card-top">
+      <span class="tag">Logik · Mobil &amp; Desktop</span>
+      <span class="tag tag-muted">1 🪙 / Runde</span>
+    </div>
+    <h3>2048</h3>
+    <p>Zahlenkacheln durch Wischen (Swipe) oder Pfeiltasten verschieben und bis 2048 kombinieren.</p>
+    <button type="button" class="btn btn-primary" data-start-game="2048" data-cost="1">Spielen (1 🪙)</button>
+  </article>
+
+  <article class="nav-card">
+    <div class="nav-card-top">
+      <span class="tag">Arcade · Swipe &amp; Steuerkreuz</span>
+      <span class="tag tag-muted">1 🪙 / Runde</span>
+    </div>
+    <h3>Snake</h3>
+    <p>Klassisches Snake – auf dem Handy bequem per Wischen oder Daumen-Steuerkreuz.</p>
+    <button type="button" class="btn btn-primary" data-start-game="snake" data-cost="1">Spielen (1 🪙)</button>
+  </article>
+
+  <article class="nav-card">
+    <div class="nav-card-top">
+      <span class="tag">Geschick · Touch-Drag</span>
+      <span class="tag tag-muted">2 🪙 / Runde</span>
+    </div>
+    <h3>Breakout</h3>
+    <p>Bewege den Schläger direkt mit dem Finger oder der Maus und räume alle Blöcke ab.</p>
+    <button type="button" class="btn btn-primary" data-start-game="breakout" data-cost="2">Spielen (2 🪙)</button>
+  </article>
+
+  <article class="nav-card">
+    <div class="nav-card-top">
+      <span class="tag">Reaktion · Tap Links/Rechts</span>
+      <span class="tag tag-muted">2 🪙 / Runde</span>
+    </div>
+    <h3>Hextris</h3>
+    <p>Drehe das Sechseck (links/rechts tippen oder Pfeiltasten) und kombiniere 3 gleiche Farben.</p>
+    <button type="button" class="btn btn-primary" data-start-game="hextris" data-cost="2">Spielen (2 🪙)</button>
+  </article>
+</section>
+
+<section class="panel game-stage hidden" id="game-stage">
+  <div class="panel-head">
+    <div>
+      <h2 id="active-game-title">Spiel</h2>
+      <p class="panel-sub" id="active-game-meta">Punkte: 0</p>
+    </div>
+    <button type="button" class="btn btn-secondary btn-sm" id="exit-game-btn">← Zur Spielauswahl</button>
+  </div>
+  <div id="game-mount" class="game-mount"></div>
+</section>
+
+<script src="/assets/js/games.js"></script>

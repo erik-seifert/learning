@@ -38,9 +38,10 @@ Klasse → Fach → Thema
 ## Technischer Aufbau
 
 - **Static Site Generator:** Eleventy (`@11ty/eleventy` v3, Konfiguration in `eleventy.config.js`), Eingabe in `src/`, Ausgabe in `_site/`.
-- **Fortschritt & Punkte (ohne Backend):**
-  - Gesamtpunkte, Name und gelöste Aufgaben im Cookie `learnings_progress` (mit `localStorage`-Backup).
-  - Tagespunkte und aktuelle Serie in `sessionStorage` (`learnings_session`).
+- **Fortschritt, Punkte & Belohnungssystem (ohne Backend):**
+  - Gesamtpunkte, Name, Avatar, ausgegebene Goldstücke und gelöste Aufgaben im Cookie `learnings_progress` (mit `localStorage`-Backup).
+  - Tagespunkte, aktuelle Serie, Avatar und Goldstücke in `sessionStorage` (`learnings_session`).
+  - **10 Punkte = 1 Goldstück (`🪙`):** Unter `/spiele/` lassen sich mobile-optimierte Open-Source-Kurzspiele (**2048**, **Snake**, **Breakout**, **Hextris**) für 1–2 Goldstücke pro Runde freischalten.
 - **H5P-Hybrid-Integration:**
   - Für komplexe interaktive Formate (z. B. `H5P.DragText`, `H5P.ArithmeticQuiz`, `H5P.Column` + GeoGebra) können entpackte `.h5p`-Pakete unter `src/h5p/<name>/` abgelegt und über `h5p: /h5p/<name>` eingebunden werden.
   - `h5p-standalone` wird nur auf Seiten mit H5P geladen; xAPI-Events werden an Cookie & Session angebunden.

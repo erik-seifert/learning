@@ -104,6 +104,7 @@
       name: "Lernender",
       avatar: AVATARS[0].id,
       points: 0,
+      spentGold: 0,
       completed: {},
     };
   }
@@ -198,8 +199,29 @@
     saveSession();
   }
 
+  function getAvailableGold() {
+    const earned = Math.floor((state.progress.points || 0) / 10);
+    return Math.max(0, earned - (state.progress.spentGold || 0));
+  }
+
+  function spendGold(cost) {
+    if (getAvailableGold() < cost) return false;
+    state.progress.spentGold = (state.progress.spentGold || 0) + cost;
+    state.session.spentGold = state.progress.spentGold;
+    saveProgress();
+    saveSession();
+    return true;
+  }
+
+  window.LernweltEconomy = {
+    getGold: getAvailableGold,
+    spendGold,
+    getPoints: () => state.progress.points || 0,
+  };
+
   function renderHeaderStats() {
     const totalPointsEl = document.getElementById("total-points");
+    const goldCountEl = document.getElementById("gold-count");
     const sessionPointsEl = document.getElementById("session-points");
     const streakEl = document.getElementById("current-streak");
     const playerNameEl = document.getElementById("player-name-display");
@@ -210,6 +232,7 @@
     const svg = getAvatarSvg(avatarId);
 
     if (totalPointsEl) totalPointsEl.textContent = String(state.progress.points || 0);
+    if (goldCountEl) goldCountEl.textContent = String(getAvailableGold());
     if (sessionPointsEl) sessionPointsEl.textContent = String(state.session.points || 0);
     if (streakEl) streakEl.textContent = String(state.session.streak || 0);
     if (playerNameEl) playerNameEl.textContent = state.progress.name || "Lernender";
