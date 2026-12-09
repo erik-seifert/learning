@@ -1,17 +1,19 @@
 ---
-layout: layouts/thema.njk
-tags: ["thema"]
-topicId: k8-mathe-ka-1
+layout: layouts/einheit.njk
+tags: ["einheit"]
+topicId: k8-mathe-lf-ka-1
 klasse: klasse-8
 klasseTitle: Klasse 8
 fach: mathe
 fachTitle: Mathematik
+thema: lineare-funktionen
+themaTitle: Lineare Funktionen
 kind: klassenarbeit
 duration: 45 Min.
 durationMinutes: 45
-order: 3
-title: "Lern-Klassenarbeit 1: Lineare Funktionen & Terme"
-description: Realistische Übungsarbeit (10 Standardaufgaben + 2 schwierige Transferaufgaben) mit Zeitvorgabe und direkter Auswertung.
+order: 20
+title: "Klassenarbeit über alle Kurse: Lineare Funktionen"
+description: Realistische Übungsarbeit (10 Standardaufgaben + 2 schwierige Transferaufgaben) über alle 3 Kurse.
 questions:
   - id: ka1
     type: input
@@ -34,26 +36,24 @@ questions:
     explanation: "4a - 2a = 2a und 3b + 5b = 8b."
   - id: ka3
     type: multiple-choice
-    topic: Aufgabe 3 · Binomische Formeln
-    prompt: "Multipliziere aus: (x - 5)²"
+    topic: Aufgabe 3 · m und b ablesen
+    prompt: "Welche Steigung m und welchen y-Achsenabschnitt b hat f(x) = -4x + 9?"
     options:
-      - "x² - 25"
-      - "x² - 10x + 25"
-      - "x² + 10x + 25"
-      - "x² - 5x + 25"
-    answerIndex: 1
-    hint: "2. Binomische Formel: (a - b)² = a² - 2ab + b²."
-    explanation: "x² - 2·x·5 + 5² = x² - 10x + 25."
+      - "m = -4, b = 9"
+      - "m = 9, b = -4"
+      - "m = 4, b = 9"
+    answerIndex: 0
+    explanation: "m = -4 (Faktor vor x), b = 9."
   - id: ka4
     type: multiple-choice
-    topic: Aufgabe 4 · Faktorisieren
-    prompt: "Faktorisiere den Term x² - 16."
+    topic: Aufgabe 4 · y-Achsenabschnitt
+    prompt: "In welchem Punkt schneidet f(x) = 3x - 7 die y-Achse?"
     options:
-      - "(x - 4)²"
-      - "(x - 4)(x + 4)"
-      - "(x - 8)(x + 2)"
-    answerIndex: 1
-    explanation: "3. Binomische Formel: a² - b² = (a - b)(a + b)."
+      - "P(0 | 3)"
+      - "P(-7 | 0)"
+      - "P(0 | -7)"
+    answerIndex: 2
+    explanation: "Bei x = 0 ist f(0) = -7 ⇒ P(0 | -7)."
   - id: ka5
     type: input
     inputType: number
@@ -65,11 +65,11 @@ questions:
   - id: ka6
     type: input
     inputType: number
-    topic: Aufgabe 6 · Klammergleichung
-    prompt: "Löse nach x auf: 3·(x + 2) = 21."
+    topic: Aufgabe 6 · Punktprobe / Parameter
+    prompt: "Für welches k liegt P(2 | 11) auf f(x) = 3x + k?"
     answer: "5"
-    hint: "Teile zuerst durch 3 oder multipliziere die Klammer aus."
-    explanation: "x + 2 = 7 ⇒ x = 5."
+    hint: "Setze x = 2 und y = 11 ein: 11 = 3·2 + k."
+    explanation: "11 = 6 + k ⇒ k = 5."
   - id: ka7
     type: input
     inputType: number
@@ -89,7 +89,7 @@ questions:
   - id: ka9
     type: input
     inputType: number
-    topic: Aufgabe 9 · y-Achsenabschnitt
+    topic: Aufgabe 9 · y-Achsenabschnitt berechnen
     prompt: "Die Gerade aus Aufgabe 8 hat m = 3 und geht durch A(1 | 2). Wie lautet b?"
     answer: "-1"
     hint: "Setze A in y = 3x + b ein: 2 = 3·1 + b."
@@ -120,4 +120,4 @@ questions:
     explanation: "10 + 2x = 4 + 3x ⇒ 6 = x. Bei 6 GB kosten beide 22 €."
 ---
 
-Bearbeite die 12 Aufgaben (10 Grundaufgaben + 2 schwierige Transferaufgaben) wie in einer echten Klassenarbeit – ein 45-Minuten-Timer läuft oben rechts als Orientierung mit.
+Bearbeite die 12 Aufgaben (10 Grundaufgaben + 2 schwierige Transferaufgaben) über alle Kurse des Themas **Lineare Funktionen** – ein 45-Minuten-Timer läuft oben rechts als Orientierung mit.

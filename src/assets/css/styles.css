@@ -390,7 +390,8 @@ a {
   letter-spacing: 0.04em;
 }
 
-.kind-lektion {
+.kind-lektion,
+.kind-kurs {
   background: var(--primary-soft);
   color: var(--primary);
 }

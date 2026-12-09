@@ -10,6 +10,11 @@ Ziel des Projekts ist eine ruhige, klar strukturierte Lernumgebung ohne Ablenkun
 
 ```text
 Klasse → Fach → Thema
+                 ├── Kurs 1 (Basics)
+                 ├── Kurs 2 (Aufbau)
+                 ├── Kurs 3 (Vertiefung)
+                 ├── Übungsaufgaben über alle Kurse (Zufallstrainer)
+                 └── Klassenarbeiten über alle Kurse (mind. 10 + 2 Aufgaben)
 ```
 
 ### Design & Lernprinzipien

@@ -16,6 +16,10 @@ export default function (eleventyConfig) {
     api.getFilteredByTag("thema").sort(sortByOrder)
   );
 
+  eleventyConfig.addCollection("einheiten", (api) =>
+    api.getFilteredByTag("einheit").sort(sortByOrder)
+  );
+
   eleventyConfig.addFilter("byKlasse", (items, klasse) =>
     (items || []).filter((item) => item.data.klasse === klasse)
   );
@@ -26,16 +30,29 @@ export default function (eleventyConfig) {
     )
   );
 
+  eleventyConfig.addFilter("byThema", (items, klasse, fach, thema) =>
+    (items || []).filter(
+      (item) =>
+        item.data.klasse === klasse &&
+        item.data.fach === fach &&
+        item.data.thema === thema
+    )
+  );
+
+  eleventyConfig.addFilter("byKind", (items, kind) =>
+    (items || []).filter((item) => (item.data.kind || "kurs") === kind)
+  );
+
   eleventyConfig.addFilter("json", (value) => JSON.stringify(value ?? []));
 
   eleventyConfig.addFilter("kindLabel", (kind) => {
     switch (kind) {
       case "wiederholung":
-        return "Wiederholungstest";
+        return "Übungen (alle Kurse)";
       case "klassenarbeit":
-        return "Lern-Klassenarbeit";
+        return "Klassenarbeit";
       default:
-        return "Lektion";
+        return "Kurs";
     }
   });
 

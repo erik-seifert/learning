@@ -1,12 +1,15 @@
 ---
-layout: layouts/thema.njk
-tags: ["thema"]
-topicId: k8-eng-if-clauses
+layout: layouts/einheit.njk
+tags: ["einheit"]
+topicId: k8-eng-if-kurs-1
 klasse: klasse-8
 klasseTitle: Klasse 8
 fach: englisch
 fachTitle: Englisch
-kind: lektion
+thema: if-clauses
+themaTitle: If-Clauses
+kind: kurs
+levelLabel: Kurs 1 · Basics
 duration: 12 Min.
 order: 1
 title: If-Clauses (Typ I & II)
