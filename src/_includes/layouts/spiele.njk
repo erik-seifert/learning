@@ -61,10 +61,16 @@ layout: layouts/base.njk
   <div class="panel-head">
     <div>
       <h2 id="active-game-title">Spiel</h2>
-      <p class="panel-sub" id="active-game-meta">Punkte: 0</p>
+      <p class="panel-sub" id="active-game-meta">Bereit zum Start</p>
     </div>
     <button type="button" class="btn btn-secondary btn-sm" id="exit-game-btn">← Zur Spielauswahl</button>
   </div>
-  <p class="note-box" id="active-game-rules" style="margin-top: 0; margin-bottom: 16px;"></p>
-  <div id="game-mount" class="game-mount"></div>
+  <div id="game-intro" class="game-intro">
+    <p class="note-box" id="active-game-rules" style="margin-top: 0; margin-bottom: 16px;"></p>
+    <div style="display: flex; gap: 10px; flex-wrap: wrap;">
+      <button type="button" class="btn btn-primary" id="confirm-start-btn">Jetzt starten (1 🪙)</button>
+      <button type="button" class="btn btn-secondary" id="cancel-start-btn">Abbrechen</button>
+    </div>
+  </div>
+  <div id="game-mount" class="game-mount hidden"></div>
 </section>

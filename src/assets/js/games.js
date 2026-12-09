@@ -1,16 +1,44 @@
 (() => {
   const menuEl = document.getElementById("games-menu");
   const stageEl = document.getElementById("game-stage");
+  const introEl = document.getElementById("game-intro");
   const mountEl = document.getElementById("game-mount");
   const titleEl = document.getElementById("active-game-title");
   const metaEl = document.getElementById("active-game-meta");
   const rulesEl = document.getElementById("active-game-rules");
   const balanceEl = document.getElementById("games-gold-balance");
   const exitBtn = document.getElementById("exit-game-btn");
+  const confirmStartBtn = document.getElementById("confirm-start-btn");
+  const cancelStartBtn = document.getElementById("cancel-start-btn");
 
   if (!menuEl || !stageEl || !mountEl) return;
 
+  const GAME_META = {
+    "2048": {
+      title: "2048",
+      rules:
+        "Ziel: Schiebe gleiche Zahlen (2+2=4, 4+4=8 …) zusammen, bis du 2048 erreichst. Steuerung: Auf dem Handy wischen oder am PC die Pfeiltasten nutzen.",
+    },
+    snake: {
+      title: "Snake",
+      rules:
+        "Ziel: Sammle die roten Punkte und werde länger, ohne gegen den Rand oder dich selbst zu stoßen. Steuerung: Wischen, Daumen-Steuerkreuz oder Pfeiltasten.",
+    },
+    breakout: {
+      title: "Breakout",
+      rules:
+        "Ziel: Zerstöre alle Blöcke oben mit dem Ball, ohne ihn fallen zu lassen (3 Leben). Steuerung: Schläger direkt mit Finger oder Maus ziehen (oder Pfeiltasten).",
+    },
+    hextris: {
+      title: "Hextris",
+      rules:
+        "Ziel: Drehe das Sechseck so, dass mindestens 3 gleichfarbige Blöcke auf derselben Seite landen und verschwinden. Steuerung: Links/Rechts auf das Feld tippen, Buttons darunter oder Pfeiltasten.",
+    },
+  };
+
   let cleanupCurrent = null;
+  let pendingGame = null;
+  let pendingCost = 1;
 
   function syncGoldUI() {
     const gold = window.LernweltEconomy?.getGold() ?? 0;
@@ -27,581 +55,59 @@
       cleanupCurrent();
       cleanupCurrent = null;
     }
+    pendingGame = null;
     mountEl.innerHTML = "";
+    mountEl.classList.add("hidden");
+    introEl?.classList.remove("hidden");
     stageEl.classList.add("hidden");
     menuEl.classList.remove("hidden");
-    /* ---------------- HEXTRIS ---------------- */
-  function startHextris() {
-    titleEl.textContent = "Hextris";
-    if (rulesEl) {
-      rulesEl.textContent = "Ziel: Drehe das Sechseck so, dass mindestens 3 gleichfarbige Blöcke auf derselben Seite landen und verschwinden. Steuerung: Links/Rechts tippen, Buttons oder Pfeiltasten.";
-    }
-    const canvas = document.createElement("canvas");
-    canvas.width = 340;
-    canvas.height = 360;
-    canvas.className = "game-canvas";
-
-    const controls = document.createElement("div");
-    controls.className = "hex-controls";
-    controls.innerHTML = `
-      <button type="button" class="btn btn-secondary" id="hex-left-btn">↺ Links drehen</button>
-      <button type="button" class="btn btn-secondary" id="hex-right-btn">Rechts drehen ↻</button>
-    `;
-
-    const hint = document.createElement("p");
-    hint.className = "game-hint";
-    hint.textContent = "Tippe links/rechts auf das Spielfeld (oder nutze die Tasten / Pfeile).";
-    mountEl.append(canvas, controls, hint);
-
-    const ctx = canvas.getContext("2d");
-    const cx = canvas.width / 2;
-    const cy = canvas.height / 2;
-    const hexRadius = 42;
-    const blockThickness = 15;
-    const maxStack = 6;
-    const colors = ["#ef4444", "#3b82f6", "#22c55e", "#eab308"];
-
-    let rotationOffset = 0; // 0..5 steps
-    let lanes = Array.from({ length: 6 }, () => []);
-    let falling = [];
-    let score = 0;
-    let over = false;
-    let spawnTimer = 0;
-
-    function rotate(delta) {
-      if (over) return;
-      rotationOffset = (rotationOffset + delta + 6) % 6;
-    }
-
-    function spawnBlock() {
-      const lane = Math.floor(Math.random() * 6);
-      const color = colors[Math.floor(Math.random() * colors.length)];
-      falling.push({ lane, dist: 165, color, speed: 1.35 + Math.min(1.2, score / 400) });
-    }
-
-    function checkMatches() {
-      for (let i = 0; i < 6; i++) {
-        const stack = lanes[i];
-        let run = 1;
-        for (let j = 1; j <= stack.length; j++) {
-          if (j < stack.length && stack[j] === stack[j - 1]) {
-            run += 1;
-          } else {
-            if (run >= 3) {
-              stack.splice(j - run, run);
-              score += run * 10;
-              return true;
-            }
-            run = 1;
-          }
-        }
-      }
-      return false;
-    }
-
-    function drawHexagon() {
-      ctx.beginPath();
-      for (let i = 0; i < 6; i++) {
-        const angle = (i * Math.PI) / 3 - Math.PI / 6;
-        const x = cx + hexRadius * Math.cos(angle);
-        const y = cy + hexRadius * Math.sin(angle);
-        if (i === 0) ctx.moveTo(x, y);
-        else ctx.lineTo(x, y);
-      }
-      ctx.closePath();
-      ctx.fillStyle = "#1e293b";
-      ctx.fill();
-      ctx.strokeStyle = "#94a3b8";
-      ctx.lineWidth = 2;
-      ctx.stroke();
-    }
-
-    function drawTrapezoid(sideIdx, innerR, outerR, color) {
-      const a1 = (sideIdx * Math.PI) / 3 - Math.PI / 6;
-      const a2 = ((sideIdx + 1) * Math.PI) / 3 - Math.PI / 6;
-      ctx.beginPath();
-      ctx.moveTo(cx + innerR * Math.cos(a1), cy + innerR * Math.sin(a1));
-      ctx.lineTo(cx + innerR * Math.cos(a2), cy + innerR * Math.sin(a2));
-      ctx.lineTo(cx + outerR * Math.cos(a2), cy + outerR * Math.sin(a2));
-      ctx.lineTo(cx + outerR * Math.cos(a1), cy + outerR * Math.sin(a1));
-      ctx.closePath();
-      ctx.fillStyle = color;
-      ctx.fill();
-      ctx.strokeStyle = "#0f172a";
-      ctx.lineWidth = 1.5;
-      ctx.stroke();
-    }
-
-    let rafId = 0;
-    function frame() {
-      if (!over) {
-        spawnTimer += 1;
-        if (spawnTimer >= 72) {
-          spawnTimer = 0;
-          spawnBlock();
-        }
-
-        for (let i = falling.length - 1; i >= 0; i--) {
-          const b = falling[i];
-          b.dist -= b.speed;
-          const targetSide = (b.lane - rotationOffset + 6) % 6;
-          const stackHeight = lanes[targetSide].length * blockThickness;
-          if (b.dist <= hexRadius + stackHeight) {
-            lanes[targetSide].push(b.color);
-            falling.splice(i, 1);
-            while (checkMatches()) {
-              // cascade
-            }
-            if (lanes[targetSide].length > maxStack) {
-              over = true;
-            }
-          }
-        }
-      }
-
-      metaEl.textContent = over ? `Spiel beendet · Punkte: ${score}` : `Punkte: ${score}`;
-
-      ctx.fillStyle = "#0f172a";
-      ctx.fillRect(0, 0, canvas.width, canvas.height);
-      drawHexagon();
-
-      for (let side = 0; side < 6; side++) {
-        lanes[side].forEach((color, idx) => {
-          const innerR = hexRadius + idx * blockThickness;
-          drawTrapezoid(side, innerR, innerR + blockThickness - 1, color);
-        });
-      }
-
-      falling.forEach((b) => {
-        const visualSide = (b.lane - rotationOffset + 6) % 6;
-        drawTrapezoid(visualSide, b.dist, b.dist + blockThickness - 1, b.color);
-      });
-
-      if (!over) {
-        rafId = requestAnimationFrame(frame);
-      }
-    }
-
-    const onKey = (e) => {
-      if (e.key === "ArrowLeft") {
-        e.preventDefault();
-        rotate(-1);
-      } else if (e.key === "ArrowRight") {
-        e.preventDefault();
-        rotate(1);
-      }
-    };
-
-    const onCanvasTap = (e) => {
-      const rect = canvas.getBoundingClientRect();
-      const x = e.clientX - rect.left;
-      rotate(x < rect.width / 2 ? -1 : 1);
-    };
-
-    document.getElementById("hex-left-btn")?.addEventListener("click", () => rotate(-1));
-    document.getElementById("hex-right-btn")?.addEventListener("click", () => rotate(1));
-    canvas.addEventListener("pointerdown", onCanvasTap);
-    window.addEventListener("keydown", onKey);
-
-    spawnBlock();
-    rafId = requestAnimationFrame(frame);
-
-    return () => {
-      cancelAnimationFrame(rafId);
-      canvas.removeEventListener("pointerdown", onCanvasTap);
-      window.removeEventListener("keydown", onKey);
-    };
-  }
-
-  syncGoldUI();
+    syncGoldUI();
   }
 
   exitBtn?.addEventListener("click", stopActiveGame);
+  cancelStartBtn?.addEventListener("click", stopActiveGame);
 
   document.querySelectorAll("[data-start-game]").forEach((btn) => {
     btn.addEventListener("click", () => {
       const game = btn.dataset.startGame;
       const cost = Number(btn.dataset.cost || 1);
-      if (!window.LernweltEconomy?.spendGold(cost)) {
-        alert(`Nicht genug Goldstücke (benötigt: ${cost} 🪙). Löse zuerst ein paar Aufgaben!`);
-        /* ---------------- HEXTRIS ---------------- */
-  function startHextris() {
-    titleEl.textContent = "Hextris";
-    if (rulesEl) {
-      rulesEl.textContent = "Ziel: Drehe das Sechseck so, dass mindestens 3 gleichfarbige Blöcke auf derselben Seite landen und verschwinden. Steuerung: Links/Rechts tippen, Buttons oder Pfeiltasten.";
-    }
-    const canvas = document.createElement("canvas");
-    canvas.width = 340;
-    canvas.height = 360;
-    canvas.className = "game-canvas";
+      const info = GAME_META[game];
+      if (!info) return;
 
-    const controls = document.createElement("div");
-    controls.className = "hex-controls";
-    controls.innerHTML = `
-      <button type="button" class="btn btn-secondary" id="hex-left-btn">↺ Links drehen</button>
-      <button type="button" class="btn btn-secondary" id="hex-right-btn">Rechts drehen ↻</button>
-    `;
-
-    const hint = document.createElement("p");
-    hint.className = "game-hint";
-    hint.textContent = "Tippe links/rechts auf das Spielfeld (oder nutze die Tasten / Pfeile).";
-    mountEl.append(canvas, controls, hint);
-
-    const ctx = canvas.getContext("2d");
-    const cx = canvas.width / 2;
-    const cy = canvas.height / 2;
-    const hexRadius = 42;
-    const blockThickness = 15;
-    const maxStack = 6;
-    const colors = ["#ef4444", "#3b82f6", "#22c55e", "#eab308"];
-
-    let rotationOffset = 0; // 0..5 steps
-    let lanes = Array.from({ length: 6 }, () => []);
-    let falling = [];
-    let score = 0;
-    let over = false;
-    let spawnTimer = 0;
-
-    function rotate(delta) {
-      if (over) return;
-      rotationOffset = (rotationOffset + delta + 6) % 6;
-    }
-
-    function spawnBlock() {
-      const lane = Math.floor(Math.random() * 6);
-      const color = colors[Math.floor(Math.random() * colors.length)];
-      falling.push({ lane, dist: 165, color, speed: 1.35 + Math.min(1.2, score / 400) });
-    }
-
-    function checkMatches() {
-      for (let i = 0; i < 6; i++) {
-        const stack = lanes[i];
-        let run = 1;
-        for (let j = 1; j <= stack.length; j++) {
-          if (j < stack.length && stack[j] === stack[j - 1]) {
-            run += 1;
-          } else {
-            if (run >= 3) {
-              stack.splice(j - run, run);
-              score += run * 10;
-              return true;
-            }
-            run = 1;
-          }
-        }
-      }
-      return false;
-    }
-
-    function drawHexagon() {
-      ctx.beginPath();
-      for (let i = 0; i < 6; i++) {
-        const angle = (i * Math.PI) / 3 - Math.PI / 6;
-        const x = cx + hexRadius * Math.cos(angle);
-        const y = cy + hexRadius * Math.sin(angle);
-        if (i === 0) ctx.moveTo(x, y);
-        else ctx.lineTo(x, y);
-      }
-      ctx.closePath();
-      ctx.fillStyle = "#1e293b";
-      ctx.fill();
-      ctx.strokeStyle = "#94a3b8";
-      ctx.lineWidth = 2;
-      ctx.stroke();
-    }
-
-    function drawTrapezoid(sideIdx, innerR, outerR, color) {
-      const a1 = (sideIdx * Math.PI) / 3 - Math.PI / 6;
-      const a2 = ((sideIdx + 1) * Math.PI) / 3 - Math.PI / 6;
-      ctx.beginPath();
-      ctx.moveTo(cx + innerR * Math.cos(a1), cy + innerR * Math.sin(a1));
-      ctx.lineTo(cx + innerR * Math.cos(a2), cy + innerR * Math.sin(a2));
-      ctx.lineTo(cx + outerR * Math.cos(a2), cy + outerR * Math.sin(a2));
-      ctx.lineTo(cx + outerR * Math.cos(a1), cy + outerR * Math.sin(a1));
-      ctx.closePath();
-      ctx.fillStyle = color;
-      ctx.fill();
-      ctx.strokeStyle = "#0f172a";
-      ctx.lineWidth = 1.5;
-      ctx.stroke();
-    }
-
-    let rafId = 0;
-    function frame() {
-      if (!over) {
-        spawnTimer += 1;
-        if (spawnTimer >= 72) {
-          spawnTimer = 0;
-          spawnBlock();
-        }
-
-        for (let i = falling.length - 1; i >= 0; i--) {
-          const b = falling[i];
-          b.dist -= b.speed;
-          const targetSide = (b.lane - rotationOffset + 6) % 6;
-          const stackHeight = lanes[targetSide].length * blockThickness;
-          if (b.dist <= hexRadius + stackHeight) {
-            lanes[targetSide].push(b.color);
-            falling.splice(i, 1);
-            while (checkMatches()) {
-              // cascade
-            }
-            if (lanes[targetSide].length > maxStack) {
-              over = true;
-            }
-          }
-        }
+      pendingGame = game;
+      pendingCost = cost;
+      titleEl.textContent = info.title;
+      metaEl.textContent = `Einsatz: ${cost} 🪙 · Bereit zum Start`;
+      if (rulesEl) rulesEl.textContent = info.rules;
+      if (confirmStartBtn) {
+        const gold = window.LernweltEconomy?.getGold() ?? 0;
+        confirmStartBtn.textContent = `Jetzt starten (${cost} 🪙)`;
+        confirmStartBtn.disabled = gold < cost;
       }
 
-      metaEl.textContent = over ? `Spiel beendet · Punkte: ${score}` : `Punkte: ${score}`;
-
-      ctx.fillStyle = "#0f172a";
-      ctx.fillRect(0, 0, canvas.width, canvas.height);
-      drawHexagon();
-
-      for (let side = 0; side < 6; side++) {
-        lanes[side].forEach((color, idx) => {
-          const innerR = hexRadius + idx * blockThickness;
-          drawTrapezoid(side, innerR, innerR + blockThickness - 1, color);
-        });
-      }
-
-      falling.forEach((b) => {
-        const visualSide = (b.lane - rotationOffset + 6) % 6;
-        drawTrapezoid(visualSide, b.dist, b.dist + blockThickness - 1, b.color);
-      });
-
-      if (!over) {
-        rafId = requestAnimationFrame(frame);
-      }
-    }
-
-    const onKey = (e) => {
-      if (e.key === "ArrowLeft") {
-        e.preventDefault();
-        rotate(-1);
-      } else if (e.key === "ArrowRight") {
-        e.preventDefault();
-        rotate(1);
-      }
-    };
-
-    const onCanvasTap = (e) => {
-      const rect = canvas.getBoundingClientRect();
-      const x = e.clientX - rect.left;
-      rotate(x < rect.width / 2 ? -1 : 1);
-    };
-
-    document.getElementById("hex-left-btn")?.addEventListener("click", () => rotate(-1));
-    document.getElementById("hex-right-btn")?.addEventListener("click", () => rotate(1));
-    canvas.addEventListener("pointerdown", onCanvasTap);
-    window.addEventListener("keydown", onKey);
-
-    spawnBlock();
-    rafId = requestAnimationFrame(frame);
-
-    return () => {
-      cancelAnimationFrame(rafId);
-      canvas.removeEventListener("pointerdown", onCanvasTap);
-      window.removeEventListener("keydown", onKey);
-    };
-  }
-
-  syncGoldUI();
-        return;
-      }
       menuEl.classList.add("hidden");
       stageEl.classList.remove("hidden");
-      /* ---------------- HEXTRIS ---------------- */
-  function startHextris() {
-    titleEl.textContent = "Hextris";
-    if (rulesEl) {
-      rulesEl.textContent = "Ziel: Drehe das Sechseck so, dass mindestens 3 gleichfarbige Blöcke auf derselben Seite landen und verschwinden. Steuerung: Links/Rechts tippen, Buttons oder Pfeiltasten.";
-    }
-    const canvas = document.createElement("canvas");
-    canvas.width = 340;
-    canvas.height = 360;
-    canvas.className = "game-canvas";
-
-    const controls = document.createElement("div");
-    controls.className = "hex-controls";
-    controls.innerHTML = `
-      <button type="button" class="btn btn-secondary" id="hex-left-btn">↺ Links drehen</button>
-      <button type="button" class="btn btn-secondary" id="hex-right-btn">Rechts drehen ↻</button>
-    `;
-
-    const hint = document.createElement("p");
-    hint.className = "game-hint";
-    hint.textContent = "Tippe links/rechts auf das Spielfeld (oder nutze die Tasten / Pfeile).";
-    mountEl.append(canvas, controls, hint);
-
-    const ctx = canvas.getContext("2d");
-    const cx = canvas.width / 2;
-    const cy = canvas.height / 2;
-    const hexRadius = 42;
-    const blockThickness = 15;
-    const maxStack = 6;
-    const colors = ["#ef4444", "#3b82f6", "#22c55e", "#eab308"];
-
-    let rotationOffset = 0; // 0..5 steps
-    let lanes = Array.from({ length: 6 }, () => []);
-    let falling = [];
-    let score = 0;
-    let over = false;
-    let spawnTimer = 0;
-
-    function rotate(delta) {
-      if (over) return;
-      rotationOffset = (rotationOffset + delta + 6) % 6;
-    }
-
-    function spawnBlock() {
-      const lane = Math.floor(Math.random() * 6);
-      const color = colors[Math.floor(Math.random() * colors.length)];
-      falling.push({ lane, dist: 165, color, speed: 1.35 + Math.min(1.2, score / 400) });
-    }
-
-    function checkMatches() {
-      for (let i = 0; i < 6; i++) {
-        const stack = lanes[i];
-        let run = 1;
-        for (let j = 1; j <= stack.length; j++) {
-          if (j < stack.length && stack[j] === stack[j - 1]) {
-            run += 1;
-          } else {
-            if (run >= 3) {
-              stack.splice(j - run, run);
-              score += run * 10;
-              return true;
-            }
-            run = 1;
-          }
-        }
-      }
-      return false;
-    }
-
-    function drawHexagon() {
-      ctx.beginPath();
-      for (let i = 0; i < 6; i++) {
-        const angle = (i * Math.PI) / 3 - Math.PI / 6;
-        const x = cx + hexRadius * Math.cos(angle);
-        const y = cy + hexRadius * Math.sin(angle);
-        if (i === 0) ctx.moveTo(x, y);
-        else ctx.lineTo(x, y);
-      }
-      ctx.closePath();
-      ctx.fillStyle = "#1e293b";
-      ctx.fill();
-      ctx.strokeStyle = "#94a3b8";
-      ctx.lineWidth = 2;
-      ctx.stroke();
-    }
-
-    function drawTrapezoid(sideIdx, innerR, outerR, color) {
-      const a1 = (sideIdx * Math.PI) / 3 - Math.PI / 6;
-      const a2 = ((sideIdx + 1) * Math.PI) / 3 - Math.PI / 6;
-      ctx.beginPath();
-      ctx.moveTo(cx + innerR * Math.cos(a1), cy + innerR * Math.sin(a1));
-      ctx.lineTo(cx + innerR * Math.cos(a2), cy + innerR * Math.sin(a2));
-      ctx.lineTo(cx + outerR * Math.cos(a2), cy + outerR * Math.sin(a2));
-      ctx.lineTo(cx + outerR * Math.cos(a1), cy + outerR * Math.sin(a1));
-      ctx.closePath();
-      ctx.fillStyle = color;
-      ctx.fill();
-      ctx.strokeStyle = "#0f172a";
-      ctx.lineWidth = 1.5;
-      ctx.stroke();
-    }
-
-    let rafId = 0;
-    function frame() {
-      if (!over) {
-        spawnTimer += 1;
-        if (spawnTimer >= 72) {
-          spawnTimer = 0;
-          spawnBlock();
-        }
-
-        for (let i = falling.length - 1; i >= 0; i--) {
-          const b = falling[i];
-          b.dist -= b.speed;
-          const targetSide = (b.lane - rotationOffset + 6) % 6;
-          const stackHeight = lanes[targetSide].length * blockThickness;
-          if (b.dist <= hexRadius + stackHeight) {
-            lanes[targetSide].push(b.color);
-            falling.splice(i, 1);
-            while (checkMatches()) {
-              // cascade
-            }
-            if (lanes[targetSide].length > maxStack) {
-              over = true;
-            }
-          }
-        }
-      }
-
-      metaEl.textContent = over ? `Spiel beendet · Punkte: ${score}` : `Punkte: ${score}`;
-
-      ctx.fillStyle = "#0f172a";
-      ctx.fillRect(0, 0, canvas.width, canvas.height);
-      drawHexagon();
-
-      for (let side = 0; side < 6; side++) {
-        lanes[side].forEach((color, idx) => {
-          const innerR = hexRadius + idx * blockThickness;
-          drawTrapezoid(side, innerR, innerR + blockThickness - 1, color);
-        });
-      }
-
-      falling.forEach((b) => {
-        const visualSide = (b.lane - rotationOffset + 6) % 6;
-        drawTrapezoid(visualSide, b.dist, b.dist + blockThickness - 1, b.color);
-      });
-
-      if (!over) {
-        rafId = requestAnimationFrame(frame);
-      }
-    }
-
-    const onKey = (e) => {
-      if (e.key === "ArrowLeft") {
-        e.preventDefault();
-        rotate(-1);
-      } else if (e.key === "ArrowRight") {
-        e.preventDefault();
-        rotate(1);
-      }
-    };
-
-    const onCanvasTap = (e) => {
-      const rect = canvas.getBoundingClientRect();
-      const x = e.clientX - rect.left;
-      rotate(x < rect.width / 2 ? -1 : 1);
-    };
-
-    document.getElementById("hex-left-btn")?.addEventListener("click", () => rotate(-1));
-    document.getElementById("hex-right-btn")?.addEventListener("click", () => rotate(1));
-    canvas.addEventListener("pointerdown", onCanvasTap);
-    window.addEventListener("keydown", onKey);
-
-    spawnBlock();
-    rafId = requestAnimationFrame(frame);
-
-    return () => {
-      cancelAnimationFrame(rafId);
-      canvas.removeEventListener("pointerdown", onCanvasTap);
-      window.removeEventListener("keydown", onKey);
-    };
-  }
-
-  syncGoldUI();
-
-      if (game === "2048") cleanupCurrent = start2048();
-      else if (game === "snake") cleanupCurrent = startSnake();
-      else if (game === "breakout") cleanupCurrent = startBreakout();
-      else if (game === "hextris") cleanupCurrent = startHextris();
+      introEl?.classList.remove("hidden");
+      mountEl.classList.add("hidden");
     });
+  });
+
+  confirmStartBtn?.addEventListener("click", () => {
+    if (!pendingGame) return;
+    if (!window.LernweltEconomy?.spendGold(pendingCost)) {
+      alert(`Nicht genug Goldstücke (benötigt: ${pendingCost} 🪙). Löse zuerst ein paar Aufgaben!`);
+      stopActiveGame();
+      return;
+    }
+
+    introEl?.classList.add("hidden");
+    mountEl.classList.remove("hidden");
+    syncGoldUI();
+
+    if (pendingGame === "2048") cleanupCurrent = start2048();
+    else if (pendingGame === "snake") cleanupCurrent = startSnake();
+    else if (pendingGame === "breakout") cleanupCurrent = startBreakout();
+    else if (pendingGame === "hextris") cleanupCurrent = startHextris();
   });
 
   function addSwipeListener(el, onDir) {
@@ -630,10 +136,6 @@
 
   /* ---------------- 2048 ---------------- */
   function start2048() {
-    titleEl.textContent = "2048";
-    if (rulesEl) {
-      rulesEl.textContent = "Ziel: Schiebe gleiche Zahlen (2+2=4, 4+4=8 …) zusammen, bis du 2048 erreichst. Steuerung: Wischen oder Pfeiltasten.";
-    }
     let score = 0;
     let grid = Array.from({ length: 4 }, () => Array(4).fill(0));
     let gameOver = false;
@@ -740,10 +242,6 @@
 
   /* ---------------- SNAKE ---------------- */
   function startSnake() {
-    titleEl.textContent = "Snake";
-    if (rulesEl) {
-      rulesEl.textContent = "Ziel: Sammle die roten Punkte und werde länger, ohne gegen den Rand oder dich selbst zu stoßen. Steuerung: Wischen, Steuerkreuz oder Pfeiltasten.";
-    }
     const size = 16;
     const cell = 20;
     const canvas = document.createElement("canvas");
@@ -855,10 +353,6 @@
 
   /* ---------------- BREAKOUT ---------------- */
   function startBreakout() {
-    titleEl.textContent = "Breakout";
-    if (rulesEl) {
-      rulesEl.textContent = "Ziel: Zerstöre alle Blöcke oben mit dem Ball, ohne ihn fallen zu lassen (3 Leben). Steuerung: Finger/Maus ziehen oder Pfeiltasten.";
-    }
     const canvas = document.createElement("canvas");
     canvas.width = 340;
     canvas.height = 380;
@@ -1003,10 +497,6 @@
 
   /* ---------------- HEXTRIS ---------------- */
   function startHextris() {
-    titleEl.textContent = "Hextris";
-    if (rulesEl) {
-      rulesEl.textContent = "Ziel: Drehe das Sechseck so, dass mindestens 3 gleichfarbige Blöcke auf derselben Seite landen und verschwinden. Steuerung: Links/Rechts tippen, Buttons oder Pfeiltasten.";
-    }
     const canvas = document.createElement("canvas");
     canvas.width = 340;
     canvas.height = 360;
@@ -1032,7 +522,7 @@
     const maxStack = 6;
     const colors = ["#ef4444", "#3b82f6", "#22c55e", "#eab308"];
 
-    let rotationOffset = 0; // 0..5 steps
+    let rotationOffset = 0;
     let lanes = Array.from({ length: 6 }, () => []);
     let falling = [];
     let score = 0;
