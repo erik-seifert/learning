@@ -4,7 +4,7 @@
   const SESSION_KEY = "learnings_session";
   const COOKIE_MAX_DAYS = 365;
   const POINTS_PER_GOLD = 25;
-  const DAILY_GOLD_LIMIT = 3;
+  const DAILY_GOLD_LIMIT = 10;
   const DAILY_BONUS_CAP = 30;
 
   const AVATARS = [

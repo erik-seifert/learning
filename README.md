@@ -41,7 +41,7 @@ Klasse → Fach → Thema
 - **Fortschritt, Punkte & Belohnungssystem (ohne Backend):**
   - Gesamtpunkte, Name, Avatar, ausgegebene Goldstücke und gelöste Aufgaben im Cookie `learnings_progress` (mit `localStorage`-Backup).
   - Tagespunkte, aktuelle Serie, Avatar und Goldstücke in `sessionStorage` (`learnings_session`).
-  - **25 Punkte = 1 Goldstück (`🪙`), max. 3 Spiele/Tag:** Unter `/spiele/` lassen sich mobile-optimierte Open-Source-Kurzspiele (**Snake**, **Breakout**, **Hextris**) für je 1 Goldstück pro Runde freischalten. Bereits gelöste Aufgaben geben keine Farm-Punkte; Zufallsaufgaben sind auf max. 30 Bonus-Punkte/Tag begrenzt.
+  - **25 Punkte = 1 Goldstück (`🪙`), max. 10 Spiele/Tag:** Unter `/spiele/` lassen sich mobile-optimierte Open-Source-Kurzspiele (**Snake**, **Breakout**, **Hextris**) für je 1 Goldstück pro Runde freischalten. Bereits gelöste Aufgaben geben keine Farm-Punkte; Zufallsaufgaben sind auf max. 30 Bonus-Punkte/Tag begrenzt.
 - **H5P-Hybrid-Integration:**
   - Für komplexe interaktive Formate (z. B. `H5P.DragText`, `H5P.ArithmeticQuiz`, `H5P.Column` + GeoGebra) können entpackte `.h5p`-Pakete unter `src/h5p/<name>/` abgelegt und über `h5p: /h5p/<name>` eingebunden werden.
   - `h5p-standalone` wird nur auf Seiten mit H5P geladen; xAPI-Events werden an Cookie & Session angebunden.

@@ -38,7 +38,7 @@
 
   function syncGoldUI() {
     const gold = window.LernweltEconomy?.getGold() ?? 0;
-    const dailyLeft = window.LernweltEconomy?.getDailyGoldRemaining?.() ?? 3;
+    const dailyLeft = window.LernweltEconomy?.getDailyGoldRemaining?.() ?? 10;
     if (balanceEl) balanceEl.textContent = String(gold);
     if (dailyLeftEl) dailyLeftEl.textContent = String(dailyLeft);
     document.querySelectorAll("[data-start-game]").forEach((btn) => {
@@ -47,7 +47,7 @@
       btn.disabled = blocked;
       btn.title =
         dailyLeft < cost
-          ? "Tageslimit (3 Spiele/Tag) erreicht – morgen geht's weiter!"
+          ? "Tageslimit (10 Spiele/Tag) erreicht – morgen geht's weiter!"
           : gold < cost
           ? `Du brauchst mindestens ${cost} Goldstück(e)`
           : "";
@@ -225,7 +225,7 @@
       if (rulesEl) rulesEl.textContent = info.rules;
       if (confirmStartBtn) {
         const gold = window.LernweltEconomy?.getGold() ?? 0;
-        const dailyLeft = window.LernweltEconomy?.getDailyGoldRemaining?.() ?? 3;
+        const dailyLeft = window.LernweltEconomy?.getDailyGoldRemaining?.() ?? 10;
         confirmStartBtn.textContent = `Jetzt starten (${cost} 🪙)`;
         confirmStartBtn.disabled = gold < cost || dailyLeft < cost;
       }
