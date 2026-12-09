@@ -1166,44 +1166,6 @@ a {
   display: block;
 }
 
-.board-2048 {
-  width: 100%;
-  max-width: 340px;
-  aspect-ratio: 1 / 1;
-  background: #cbd5e1;
-  border-radius: 12px;
-  padding: 8px;
-  display: grid;
-  grid-template-columns: repeat(4, 1fr);
-  grid-template-rows: repeat(4, 1fr);
-  gap: 8px;
-  touch-action: none;
-  user-select: none;
-}
-
-.tile-2048 {
-  border-radius: 8px;
-  background: #e2e8f0;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  font-weight: 800;
-  font-size: 1.25rem;
-  color: #0f172a;
-}
-
-.tile-2 { background: #f8fafc; }
-.tile-4 { background: #e0f2fe; }
-.tile-8 { background: #bae6fd; }
-.tile-16 { background: #93c5fd; }
-.tile-32 { background: #60a5fa; color: #fff; }
-.tile-64 { background: #3b82f6; color: #fff; }
-.tile-128 { background: #2563eb; color: #fff; font-size: 1.1rem; }
-.tile-256 { background: #1d4ed8; color: #fff; font-size: 1.1rem; }
-.tile-512 { background: #4f46e5; color: #fff; font-size: 1.1rem; }
-.tile-1024 { background: #7c3aed; color: #fff; font-size: 0.95rem; }
-.tile-2048, .tile-max { background: #eab308; color: #fff; font-size: 0.95rem; }
-
 .dpad {
   display: grid;
   grid-template-areas:

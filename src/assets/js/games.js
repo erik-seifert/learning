@@ -14,11 +14,6 @@
   if (!menuEl || !stageEl || !mountEl) return;
 
   const GAME_META = {
-    "2048": {
-      title: "2048",
-      rules:
-        "Ziel: Schiebe gleiche Zahlen (2+2=4, 4+4=8 …) zusammen, bis du 2048 erreichst. Steuerung: Auf dem Handy wischen oder am PC die Pfeiltasten nutzen.",
-    },
     snake: {
       title: "Snake",
       rules:
@@ -104,8 +99,7 @@
     mountEl.classList.remove("hidden");
     syncGoldUI();
 
-    if (pendingGame === "2048") cleanupCurrent = start2048();
-    else if (pendingGame === "snake") cleanupCurrent = startSnake();
+    if (pendingGame === "snake") cleanupCurrent = startSnake();
     else if (pendingGame === "breakout") cleanupCurrent = startBreakout();
     else if (pendingGame === "hextris") cleanupCurrent = startHextris();
   });
@@ -154,135 +148,6 @@
       el.removeEventListener("touchend", onTouchEnd);
       el.removeEventListener("pointerdown", onPointerDown);
       window.removeEventListener("pointerup", onPointerUp);
-    };
-  }
-
-  /* ---------------- 2048 ---------------- */
-  function start2048() {
-    let score = 0;
-    let grid = Array.from({ length: 4 }, () => Array(4).fill(0));
-    let gameOver = false;
-
-    const board = document.createElement("div");
-    board.className = "board-2048";
-
-    const dpad = document.createElement("div");
-    dpad.className = "dpad";
-    dpad.innerHTML = `
-      <button type="button" class="dpad-btn dpad-up" data-dir="up" aria-label="Hoch">▲</button>
-      <button type="button" class="dpad-btn dpad-left" data-dir="left" aria-label="Links">◀</button>
-      <button type="button" class="dpad-btn dpad-down" data-dir="down" aria-label="Runter">▼</button>
-      <button type="button" class="dpad-btn dpad-right" data-dir="right" aria-label="Rechts">▶</button>
-    `;
-
-    const info = document.createElement("p");
-    info.className = "game-hint";
-    info.textContent = "Wische über das Feld, nutze die Pfeil-Buttons oder Pfeiltasten / WASD.";
-    mountEl.append(board, dpad, info);
-
-    function spawn() {
-      const empty = [];
-      for (let r = 0; r < 4; r++) {
-        for (let c = 0; c < 4; c++) {
-          if (grid[r][c] === 0) empty.push([r, c]);
-        }
-      }
-      if (!empty.length) return;
-      const [r, c] = empty[Math.floor(Math.random() * empty.length)];
-      grid[r][c] = Math.random() < 0.9 ? 2 : 4;
-    }
-
-    function slideRow(row) {
-      const nums = row.filter((v) => v !== 0);
-      for (let i = 0; i < nums.length - 1; i++) {
-        if (nums[i] === nums[i + 1]) {
-          nums[i] *= 2;
-          score += nums[i];
-          nums[i + 1] = 0;
-        }
-      }
-      const merged = nums.filter((v) => v !== 0);
-      while (merged.length < 4) merged.push(0);
-      return merged;
-    }
-
-    function canMove() {
-      for (let r = 0; r < 4; r++) {
-        for (let c = 0; c < 4; c++) {
-          if (grid[r][c] === 0) return true;
-          if (r < 3 && grid[r][c] === grid[r + 1][c]) return true;
-          if (c < 3 && grid[r][c] === grid[r][c + 1]) return true;
-        }
-      }
-      return false;
-    }
-
-    function move(dir) {
-      if (gameOver) return;
-      const before = JSON.stringify(grid);
-      if (dir === "left") {
-        grid = grid.map(slideRow);
-      } else if (dir === "right") {
-        grid = grid.map((r) => slideRow([...r].reverse()).reverse());
-      } else if (dir === "up") {
-        for (let c = 0; c < 4; c++) {
-          const col = slideRow([grid[0][c], grid[1][c], grid[2][c], grid[3][c]]);
-          for (let r = 0; r < 4; r++) grid[r][c] = col[r];
-        }
-      } else if (dir === "down") {
-        for (let c = 0; c < 4; c++) {
-          const col = slideRow([grid[3][c], grid[2][c], grid[1][c], grid[0][c]]).reverse();
-          for (let r = 0; r < 4; r++) grid[r][c] = col[r];
-        }
-      }
-      if (JSON.stringify(grid) !== before) {
-        spawn();
-        if (!canMove()) gameOver = true;
-        render();
-      }
-    }
-
-    function render() {
-      metaEl.textContent = gameOver ? `Spiel beendet · Endstand: ${score}` : `Punkte: ${score}`;
-      board.innerHTML = "";
-      grid.flat().forEach((val) => {
-        const tile = document.createElement("div");
-        tile.className = `tile-2048 tile-${val <= 2048 ? val : "max"}`;
-        tile.textContent = val ? String(val) : "";
-        board.appendChild(tile);
-      });
-    }
-
-    const onKey = (e) => {
-      const map = {
-        ArrowLeft: "left",
-        ArrowRight: "right",
-        ArrowUp: "up",
-        ArrowDown: "down",
-        a: "left",
-        d: "right",
-        w: "up",
-        s: "down",
-      };
-      const dir = map[e.key] || map[e.key.toLowerCase()];
-      if (dir) {
-        e.preventDefault();
-        move(dir);
-      }
-    };
-
-    dpad.querySelectorAll("[data-dir]").forEach((b) => {
-      b.addEventListener("click", () => move(b.dataset.dir));
-    });
-    window.addEventListener("keydown", onKey);
-    const unswipe = addSwipeListener(board, move);
-    spawn();
-    spawn();
-    render();
-
-    return () => {
-      window.removeEventListener("keydown", onKey);
-      unswipe();
     };
   }
 
