@@ -12,7 +12,6 @@ kind: kurs
 levelLabel: Kurs 1 · Basics
 duration: 15 Min.
 order: 1
-h5p: /h5p/zum-12760
 title: "Gase, Luft & Gasnachweise"
 description: Zusammensetzung der Luft, Eigenschaften wichtiger Gase und die drei klassischen Nachweisreaktionen.
 flashcards:
