@@ -248,9 +248,27 @@
     const saveNameBtn = document.getElementById("save-name-btn");
     const avatarGrid = document.getElementById("avatar-grid");
     const storageInfo = document.getElementById("storage-info");
+    const devAddBtn = document.getElementById("dev-add-points-btn");
     const resetBtn = document.getElementById("reset-progress-btn");
 
     if (!profileBtn || !dialog) return;
+
+    const isLocalhost =
+      window.location.hostname === "localhost" ||
+      window.location.hostname === "127.0.0.1";
+    if (isLocalhost && devAddBtn) {
+      devAddBtn.classList.remove("hidden");
+      devAddBtn.addEventListener("click", () => {
+        state.progress.points = (state.progress.points || 0) + 50;
+        state.session.points = (state.session.points || 0) + 50;
+        saveProgress();
+        saveSession();
+        openProfileModal();
+        if (window.location.pathname === "/spiele/") {
+          window.location.reload();
+        }
+      });
+    }
 
     function renderAvatarPicker() {
       if (!avatarGrid) return;
