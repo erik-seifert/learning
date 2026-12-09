@@ -64,6 +64,7 @@ Klasse → Fach → Thema
 ## GitHub Actions & Cloudflare Pages
 
 - **Workflow:** [.github/workflows/deploy.yml](.github/workflows/deploy.yml) nutzt `actions/checkout@v5`, `actions/setup-node@v5` (Node 24), validiert mit `python3 scripts/validate_content.py`, baut mit `npm run build` und deployt `_site/` per `npx --yes wrangler@latest pages deploy`.
+- **Deploy-Trigger:** Das Deployment startet **nur bei Git-Tags** (z. B. `./deploy.sh --tag v1.0.0` oder `git tag v1.0.0 && git push origin v1.0.0`) sowie manuell über `workflow_dispatch`. Normale Pushes auf `main` lösen keinen Deploy aus.
 - **Benötigte Repository Secrets in GitHub** (*Settings → Secrets and variables → Actions*):
   - `CLOUDFLARE_API_TOKEN` (*Account → Cloudflare Pages: Edit*)
   - `CLOUDFLARE_ACCOUNT_ID`

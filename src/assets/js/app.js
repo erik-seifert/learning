@@ -363,6 +363,81 @@
         },
       ];
     },
+    "chemie-gase-formeln": () => {
+      const k1 = randInt(2, 6);
+      const k2 = randInt(2, 5);
+      const k3 = randInt(2, 6);
+      const gasPool = [
+        { gas: "Sauerstoff (O₂)", probe: "Glimmspanprobe (Span flammt auf)", wrong: ["Kalkwasserprobe", "Knallgasprobe"] },
+        { gas: "Kohlenstoffdioxid (CO₂)", probe: "Kalkwasserprobe (weiße Trübung)", wrong: ["Glimmspanprobe", "Knallgasprobe"] },
+        { gas: "Wasserstoff (H₂)", probe: "Knallgasprobe (lautes Pfeifen)", wrong: ["Glimmspanprobe", "Kalkwasserprobe"] },
+      ];
+      const pickedGas = gasPool[randInt(0, gasPool.length - 1)];
+      const symPool = [
+        { name: "Eisen", sym: "Fe", wrong: ["Ei", "F", "Ir"] },
+        { name: "Kupfer", sym: "Cu", wrong: ["Ku", "K", "Co"] },
+        { name: "Natrium", sym: "Na", wrong: ["N", "Nt", "Ni"] },
+        { name: "Kohlenstoff", sym: "C", wrong: ["K", "Co", "Ca"] },
+        { name: "Stickstoff", sym: "N", wrong: ["S", "St", "Si"] },
+      ];
+      const pickedSym = symPool[randInt(0, symPool.length - 1)];
+
+      return [
+        {
+          id: "cgen-1",
+          isGenerated: true,
+          type: "multiple-choice",
+          topic: "Kurs 1 · Gasnachweis",
+          prompt: `Wie weist man ${pickedGas.gas} eindeutig nach?`,
+          options: [pickedGas.probe, ...pickedGas.wrong],
+          answerIndex: 0,
+          explanation: `${pickedGas.gas} erkennt man an der ${pickedGas.probe}.`,
+        },
+        {
+          id: "cgen-2",
+          isGenerated: true,
+          type: "multiple-choice",
+          topic: "Kurs 2 · Elementsymbol",
+          prompt: `Welches Elementsymbol gehört zu ${pickedSym.name}?`,
+          options: [pickedSym.sym, ...pickedSym.wrong],
+          answerIndex: 0,
+          explanation: `${pickedSym.name} hat das Elementsymbol ${pickedSym.sym}.`,
+        },
+        {
+          id: "cgen-3",
+          isGenerated: true,
+          type: "input",
+          inputType: "number",
+          topic: "Kurs 3 · Atome zählen (H₂O)",
+          prompt: `Wie viele Wasserstoffatome (H) stecken insgesamt in ${k1} H₂O?`,
+          answer: String(k1 * 2),
+          hint: `Multipliziere den Koeffizienten ${k1} mit der Indexzahl 2.`,
+          explanation: `${k1} · 2 = ${k1 * 2} Wasserstoffatome.`,
+        },
+        {
+          id: "cgen-4",
+          isGenerated: true,
+          type: "input",
+          inputType: "number",
+          topic: "Kurs 3 · Atome zählen (CO₂)",
+          prompt: `Wie viele Sauerstoffatome (O) stecken insgesamt in ${k2} CO₂?`,
+          answer: String(k2 * 2),
+          hint: `In jedem CO₂ stecken 2 O-Atome.`,
+          explanation: `${k2} · 2 = ${k2 * 2} Sauerstoffatome.`,
+        },
+        {
+          id: "cgen-5",
+          isGenerated: true,
+          type: "input",
+          inputType: "number",
+          topic: "Kurs 3 · Alle Atome zählen (NH₃)",
+          prompt: `Wie viele Atome (N und H zusammen) sind insgesamt in ${k3} NH₃ enthalten?`,
+          answer: String(k3 * 4),
+          hint: `Ein NH₃-Molekül hat 1 + 3 = 4 Atome.`,
+          explanation: `${k3} · 4 = ${k3 * 4} Atome insgesamt.`,
+        },
+      ];
+    },
   };
 
   function initQuiz() {
