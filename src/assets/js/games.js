@@ -4,6 +4,7 @@
   const mountEl = document.getElementById("game-mount");
   const titleEl = document.getElementById("active-game-title");
   const metaEl = document.getElementById("active-game-meta");
+  const rulesEl = document.getElementById("active-game-rules");
   const balanceEl = document.getElementById("games-gold-balance");
   const exitBtn = document.getElementById("exit-game-btn");
 
@@ -32,6 +33,9 @@
     /* ---------------- HEXTRIS ---------------- */
   function startHextris() {
     titleEl.textContent = "Hextris";
+    if (rulesEl) {
+      rulesEl.textContent = "Ziel: Drehe das Sechseck so, dass mindestens 3 gleichfarbige Blöcke auf derselben Seite landen und verschwinden. Steuerung: Links/Rechts tippen, Buttons oder Pfeiltasten.";
+    }
     const canvas = document.createElement("canvas");
     canvas.width = 340;
     canvas.height = 360;
@@ -223,6 +227,9 @@
         /* ---------------- HEXTRIS ---------------- */
   function startHextris() {
     titleEl.textContent = "Hextris";
+    if (rulesEl) {
+      rulesEl.textContent = "Ziel: Drehe das Sechseck so, dass mindestens 3 gleichfarbige Blöcke auf derselben Seite landen und verschwinden. Steuerung: Links/Rechts tippen, Buttons oder Pfeiltasten.";
+    }
     const canvas = document.createElement("canvas");
     canvas.width = 340;
     canvas.height = 360;
@@ -408,6 +415,9 @@
       /* ---------------- HEXTRIS ---------------- */
   function startHextris() {
     titleEl.textContent = "Hextris";
+    if (rulesEl) {
+      rulesEl.textContent = "Ziel: Drehe das Sechseck so, dass mindestens 3 gleichfarbige Blöcke auf derselben Seite landen und verschwinden. Steuerung: Links/Rechts tippen, Buttons oder Pfeiltasten.";
+    }
     const canvas = document.createElement("canvas");
     canvas.width = 340;
     canvas.height = 360;
@@ -621,6 +631,9 @@
   /* ---------------- 2048 ---------------- */
   function start2048() {
     titleEl.textContent = "2048";
+    if (rulesEl) {
+      rulesEl.textContent = "Ziel: Schiebe gleiche Zahlen (2+2=4, 4+4=8 …) zusammen, bis du 2048 erreichst. Steuerung: Wischen oder Pfeiltasten.";
+    }
     let score = 0;
     let grid = Array.from({ length: 4 }, () => Array(4).fill(0));
     let gameOver = false;
@@ -728,6 +741,9 @@
   /* ---------------- SNAKE ---------------- */
   function startSnake() {
     titleEl.textContent = "Snake";
+    if (rulesEl) {
+      rulesEl.textContent = "Ziel: Sammle die roten Punkte und werde länger, ohne gegen den Rand oder dich selbst zu stoßen. Steuerung: Wischen, Steuerkreuz oder Pfeiltasten.";
+    }
     const size = 16;
     const cell = 20;
     const canvas = document.createElement("canvas");
@@ -840,6 +856,9 @@
   /* ---------------- BREAKOUT ---------------- */
   function startBreakout() {
     titleEl.textContent = "Breakout";
+    if (rulesEl) {
+      rulesEl.textContent = "Ziel: Zerstöre alle Blöcke oben mit dem Ball, ohne ihn fallen zu lassen (3 Leben). Steuerung: Finger/Maus ziehen oder Pfeiltasten.";
+    }
     const canvas = document.createElement("canvas");
     canvas.width = 340;
     canvas.height = 380;
@@ -985,6 +1004,9 @@
   /* ---------------- HEXTRIS ---------------- */
   function startHextris() {
     titleEl.textContent = "Hextris";
+    if (rulesEl) {
+      rulesEl.textContent = "Ziel: Drehe das Sechseck so, dass mindestens 3 gleichfarbige Blöcke auf derselben Seite landen und verschwinden. Steuerung: Links/Rechts tippen, Buttons oder Pfeiltasten.";
+    }
     const canvas = document.createElement("canvas");
     canvas.width = 340;
     canvas.height = 360;
