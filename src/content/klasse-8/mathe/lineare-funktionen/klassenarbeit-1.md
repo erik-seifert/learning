@@ -54,6 +54,15 @@ questions:
       - "P(0 | -7)"
     answerIndex: 2
     explanation: "Bei x = 0 ist f(0) = -7 ⇒ P(0 | -7)."
+    visual:
+      type: linear
+      m: 3
+      b: -7
+      highlightPoint:
+        x: 0
+        y: -7
+        label: "P(0|-7)"
+      caption: "y-Achsenabschnitt P(0|-7)"
   - id: ka5
     type: input
     inputType: number
@@ -86,6 +95,18 @@ questions:
     answer: "3"
     hint: "m = (11 - 2) / (4 - 1)."
     explanation: "m = 9 / 3 = 3."
+    visual:
+      type: linear
+      m: 3
+      b: -1
+      slopePoints:
+        - x: 1
+          y: 2
+          label: "A(1|2)"
+        - x: 4
+          y: 11
+          label: "B(4|11)"
+      caption: "Steigungsdreieck: Δy = 9, Δx = 3 ⇒ m = 3"
   - id: ka9
     type: input
     inputType: number
@@ -102,6 +123,15 @@ questions:
     answer: "3"
     hint: "Setze 4x - 12 = 0."
     explanation: "4x = 12 ⇒ x = 3."
+    visual:
+      type: linear
+      m: 4
+      b: -12
+      highlightPoint:
+        x: 3
+        y: 0
+        label: "N(3|0)"
+      caption: "Nullstelle N(3|0)"
   - id: ka11
     type: input
     inputType: number
@@ -110,6 +140,18 @@ questions:
     answer: "3"
     hint: "Setze die beiden Funktionsterme gleich: 2x + 1 = -x + 10."
     explanation: "2x + 1 = -x + 10 ⇒ 3x = 9 ⇒ x = 3."
+    visual:
+      type: linear
+      m: 2
+      b: 1
+      secondLine:
+        m: -1
+        b: 10
+      intersection:
+        x: 3
+        y: 7
+        label: "S(3|7)"
+      caption: "Schnittpunkt S(3|7)"
   - id: ka12
     type: input
     inputType: number

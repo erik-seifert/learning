@@ -447,6 +447,13 @@
           answerIndex: 0,
           hint: "Vergleiche mit f(x) = m·x + b.",
           explanation: `Vor x steht m = ${m2}, die Konstante ist b = ${b2}.`,
+          visual: {
+            type: "linear",
+            m: m2,
+            b: b2,
+            highlightPoint: { x: 0, y: b2, label: `P(0|${b2})` },
+            caption: `y-Achsenabschnitt b = ${b2}, Steigung m = ${m2}`,
+          },
         },
         {
           id: "gen-3",
@@ -458,6 +465,16 @@
           answer: String(m3),
           hint: `Nutze m = (${y2} - (${y1})) / (${x2} - (${x1})).`,
           explanation: `m = ${y2 - y1} / ${dx} = ${m3}.`,
+          visual: {
+            type: "linear",
+            m: m3,
+            b: y1 - m3 * x1,
+            slopePoints: [
+              { x: x1, y: y1, label: `P(${x1}|${y1})` },
+              { x: x2, y: y2, label: `Q(${x2}|${y2})` },
+            ],
+            caption: `Steigungsdreieck: Δy = ${y2 - y1}, Δx = ${dx} ⇒ m = ${m3}`,
+          },
         },
         {
           id: "gen-4",
@@ -469,6 +486,13 @@
           answer: String(b4),
           hint: `Setze in y = m·x + b ein: ${py} = ${m4}·${px} + b.`,
           explanation: `${py} = ${m4 * px} + b ⇒ b = ${b4}.`,
+          visual: {
+            type: "linear",
+            m: m4,
+            b: b4,
+            highlightPoint: { x: 0, y: b4, label: `b=${b4}` },
+            caption: `Gerade durch P(${px}|${py}) schneidet y-Achse bei ${b4}`,
+          },
         },
         {
           id: "gen-5",
@@ -480,6 +504,13 @@
           answer: String(xZero),
           hint: "Setze f(x) = 0 und löse nach x auf.",
           explanation: `${m5}x ${b5 >= 0 ? "+ " + b5 : "- " + Math.abs(b5)} = 0 ⇒ x = ${xZero}.`,
+          visual: {
+            type: "linear",
+            m: m5,
+            b: b5,
+            highlightPoint: { x: xZero, y: 0, label: `N(${xZero}|0)` },
+            caption: `Nullstelle N(${xZero}|0) auf der x-Achse`,
+          },
         },
         {
           id: "gen-6",
@@ -491,6 +522,14 @@
           answer: String(xs),
           hint: "Setze f(x) = g(x) und löse nach x auf.",
           explanation: `${dm}x = ${bs2 - bs1} ⇒ x = ${xs}.`,
+          visual: {
+            type: "linear",
+            m: ms1,
+            b: bs1,
+            secondLine: { m: ms2, b: bs2 },
+            intersection: { x: xs, y: ys, label: `S(${xs}|${ys})` },
+            caption: `Schnittpunkt S(${xs}|${ys})`,
+          },
         },
       ];
     },
