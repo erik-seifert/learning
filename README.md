@@ -1,60 +1,65 @@
-# Lernwelt
+# Lernplattform (ab Klasse 8 · Gymnasium)
 
-Eine wachsende, statische Lernplattform (ab 8. Klasse) – gehostet auf **Cloudflare Pages** und automatisch gebaut & deployt über **GitHub Actions**.
+Eine wachsende, statische Lernplattform im sachlichen Gymnasium-Stil – gebaut mit **Eleventy (11ty)**, gehostet auf **Cloudflare Pages** und automatisch deployt über **GitHub Actions**.
 
 ---
 
 ## Scope & Pädagogisches Konzept
 
-Ziel des Projekts ist eine ruhige, motivierende Lernumgebung ohne Ablenkung oder Benutzerkonten-Zwang. Alle Inhalte orientieren sich an einer klaren Struktur:
+Ziel des Projekts ist eine ruhige, klar strukturierte Lernumgebung ohne Ablenkung oder Benutzerkonten-Zwang. Alle Inhalte folgen einer festen Ordner- und Navigationshierarchie:
 
 ```text
 Klasse → Fach → Thema
 ```
 
 ### Design & Lernprinzipien
-- **Klar strukturiertes Design (ab 8. Klasse):**
-  Sachliches, modernes und übersichtliches Layout – bewusst ohne verspielte oder kindliche Optik. Fokus auf Lesbarkeit, Struktur und schnelles Zurechtfinden.
-- **Einfache, gut verdaubare Lektionen (max. 15 Min.):**
-  Jede Lektion behandelt ein klar abgegrenztes Thema in überschaubaren Schritten, sodass sie problemlos in einer kurzen Lerneinheit geschafft werden kann.
-- **Einfache, sinnvolle & visuell unterstützte Erklärungen:**
-  Vor oder zu den Aufgaben gibt es verständliche Erklärungen – unterstützt durch Grafiken, SVG-Skizzen, Zahlengeraden oder anschauliche Alltagsbeispiele statt langer Textwände.
+- **Klar strukturiertes Gymnasium-Design (ab 8. Klasse):**
+  Sachliches, modernes Layout mit Fokus auf Lesbarkeit, Struktur und schneller Orientierung – bewusst ohne kindliche oder verspielte Optik.
+- **Eigene Themen-Navigation (Tabs):**
+  Jede Themenseite trennt **Erklärung**, **Lernkarten**, **Übungen / Test / Klassenarbeit** und optional **H5P-Übung** in eigene Navigationspunkte (`#erklaerung`, `#lernkarten`, `#test`, `#h5p`) mit geführtem Lernfluss.
+- **Einfache, gut verdaubare Lektionen (max. 15 Min.) mit Steigerung:**
+  Kompakte Einheiten, die klein beginnen (Alltagsbeispiele, Grundbegriffe) und den Schwierigkeitsgrad schrittweise steigern.
+- **Visuell unterstützte Erklärungen:**
+  Verständliche Erklärungen ergänzt durch Tabellen, SVG-Diagramme und interaktive Mini-Explorer (z. B. Steigungs- und y-Achsen-Regler bei linearen Funktionen).
 - **Lernkarten (digital & zum Ausdrucken):**
-  Zu jedem Thema lassen sich kompakte Merk- und Lernkarten ablegen – sowohl zum schnellen Durchklicken am Bildschirm als auch mit einer sauberen Druckansicht (`@media print`) für das Üben auf Papier.
-- **Wiederholungstests:**
-  Kurze, gemischte Tests über bereits bearbeitete Themen (z. B. nach mehreren Lektionen oder gezielt für Themen mit Fehlern), damit Wissen langfristig hängen bleibt.
+  Interaktive Umdreh-Karten pro Thema sowie eine optimierte Druckansicht (`@media print`) für das Üben auf Papier.
+- **Wiederholungstests mit Zufallstrainer:**
+  Gemischte Tests mit clientseitigem Aufgaben-Generator (`generator: ...` im Frontmatter), sodass bei jedem Durchlauf neue Aufgaben mit frischen Zahlen und Lösungswegen entstehen.
 - **Lern-Klassenarbeiten (Probe-Klassenarbeiten):**
-  Realistische Übungsarbeiten zu einem Themenblock (mit typischen Aufgabenformaten, optionalem Zeitrahmen und klarer Auswertung am Ende) – ideal zum stressfreien Üben vor echten Klassenarbeiten.
+  Realistische Übungsarbeiten mit Restzeit-Timer und direkter Auswertung. Jede Klassenarbeit umfasst mindestens **10 Standardaufgaben + 2 schwierige Transferaufgaben** (mind. 12 Aufgaben gesamt; automatisch geprüft durch `scripts/validate_content.py`).
 
 ---
 
-## Technischer Aufbau & Roadmap
+## Technischer Aufbau
 
-### Aktueller Stand
-- **Statisches Frontend:** Reines HTML, CSS und Vanilla JS (`index.html`, `styles.css`, `app.js`).
-- **Fortschritt & Punkte:**
+- **Static Site Generator:** Eleventy (`@11ty/eleventy` v3, Konfiguration in `eleventy.config.js`), Eingabe in `src/`, Ausgabe in `_site/`.
+- **Fortschritt & Punkte (ohne Backend):**
   - Gesamtpunkte, Name und gelöste Aufgaben im Cookie `learnings_progress` (mit `localStorage`-Backup).
-  - Aktive Sitzungspunkte und Serie in `sessionStorage` (`learnings_session`).
-- **Kurse:** Modular im Ordner `courses/` abgelegt und per `scripts/validate_courses.py` geprüft.
-
-### Geplante Erweiterung (11ty + H5P Hybrid)
-- **Static Site Generator (Eleventy / 11ty):** Automatische Generierung der Navigation und Seiten aus der Ordnerstruktur `Klasse / Fach / Thema` im GitHub-Build.
-- **H5P-Unterstützung (`h5p-standalone`):** Optionale Einbettung entpackter `.h5p`-Pakete (z. B. für Drag & Drop auf Bildern, Memory, Audio-Diktate oder interaktive Videos) mit Anbindung der xAPI-Punkte an Cookie & Session.
-- **Druckansicht & Lernkarten-Templates:** Eigene Layouts für druckbare Lernkarten und Probe-Klassenarbeiten.
+  - Tagespunkte und aktuelle Serie in `sessionStorage` (`learnings_session`).
+- **H5P-Hybrid-Integration:**
+  - Für komplexe interaktive Formate (z. B. `H5P.DragText`, `H5P.ArithmeticQuiz`, `H5P.Column` + GeoGebra) können entpackte `.h5p`-Pakete unter `src/h5p/<name>/` abgelegt und über `h5p: /h5p/<name>` eingebunden werden.
+  - `h5p-standalone` wird nur auf Seiten mit H5P geladen; xAPI-Events werden an Cookie & Session angebunden.
+- **Validierung:** `scripts/validate_content.py` prüft Frontmatter, eindeutige `topicId`s und die Mindestanzahl an Aufgaben für Klassenarbeiten.
 
 ---
 
-## Neuen Kurs hinzufügen (aktuell)
-1. Neue JSON-Datei unter `courses/<kursname>.json` anlegen (siehe `courses/mathe-rechnen.json` als Vorlage).
-2. Kurs in `courses/index.json` eintragen (`questionCount` muss der Anzahl der Fragen entsprechen).
-3. `./deploy.sh "Neuer Kurs: ..."` ausführen.
+## Neue Inhalte hinzufügen
+
+1. **Neue Lektion / Test / Klassenarbeit:**
+   Eine Markdown-Datei unter `src/content/<klasse>/<fach>/<thema>.md` mit Frontmatter (`tags: ["thema"]`, `kind: lektion | wiederholung | klassenarbeit`, `flashcards`, `questions`, optional `generator` oder `h5p`) anlegen.
+2. **Neues Fach / Neue Klasse:**
+   `index.md` mit `tags: ["fach"]` bzw. `tags: ["klasse"]` im entsprechenden Ordner anlegen.
+3. **Lokal testen (optional):**
+   `npm run dev` (erfordert Node 22+; startet lokalen Server auf `http://localhost:8080` bzw. `8081`).
+4. **Deployen:**
+   `./deploy.sh "Kurze Beschreibung"` validiert, committet und pusht zu `origin main`.
 
 ---
 
-## GitHub & Cloudflare Deployment
-- **Workflow:** [.github/workflows/deploy.yml](.github/workflows/deploy.yml) validiert alle Kurse bei jedem Push auf `main` und deployt per `cloudflare/wrangler-action@v3` auf Cloudflare Pages.
+## GitHub Actions & Cloudflare Pages
+
+- **Workflow:** [.github/workflows/deploy.yml](.github/workflows/deploy.yml) nutzt `actions/checkout@v5`, `actions/setup-node@v5` (Node 24), validiert mit `python3 scripts/validate_content.py`, baut mit `npm run build` und deployt `_site/` per `npx --yes wrangler@latest pages deploy`.
 - **Benötigte Repository Secrets in GitHub** (*Settings → Secrets and variables → Actions*):
-  - `CLOUDFLARE_API_TOKEN` (Berechtigung: *Account → Cloudflare Pages: Edit*)
+  - `CLOUDFLARE_API_TOKEN` (*Account → Cloudflare Pages: Edit*)
   - `CLOUDFLARE_ACCOUNT_ID`
 - **Optional:** Repository Variable `CF_PAGES_PROJECT` (Standard: `learnings`).
-- **Manueller Deploy-Helfer:** `./deploy.sh "Commit-Nachricht"` validiert lokal, committet und pusht zu `origin main`.

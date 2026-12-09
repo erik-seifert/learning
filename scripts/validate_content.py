@@ -44,6 +44,15 @@ def main() -> None:
                 fail(f"{path}: duplicate topicId '{tid}'")
             topic_ids.add(tid)
 
+        kind_match = re.search(r"^kind:\s*(\S+)", fm, re.MULTILINE)
+        if kind_match and kind_match.group(1).strip('"\'') == "klassenarbeit":
+            q_count = len(re.findall(r"^\s*-\s+id:\s*\S+", fm, re.MULTILINE))
+            if q_count < 12:
+                fail(
+                    f"{path}: kind 'klassenarbeit' must have at least 12 questions "
+                    f"(10 standard + 2 difficult), found {q_count}"
+                )
+
     print(f"OK: Validated {len(md_files)} content file(s) ({len(topic_ids)} topic(s)).")
 
 
