@@ -73,3 +73,5 @@ Klasse → Fach → Thema
 - **Globale Highscores (optional, ohne neues Projekt):**
   - [functions/api/highscore.js](functions/api/highscore.js) stellt auf Cloudflare Pages automatisch `/api/highscore` bereit.
   - Für geräteübergreifende Highscores im Cloudflare Dashboard einmalig unter **Storage & Databases → KV** einen Namespace (z. B. `learnings-highscores`) anlegen und im bestehenden Pages-Projekt unter **Settings → Bindings → Add → KV Namespace** als Variable **`HIGHSCORE_KV`** verknüpfen (Production & Preview). Ohne Binding nutzt die Seite automatisch eine lokale Bestenliste.
+- **Feedback-Formular mit Spam-Schutz (`/feedback/`):**
+  - [functions/api/feedback.js](functions/api/feedback.js) schützt Einsendungen per **Honeypot**, **Mindest-Ausfüllzeit (2 s)**, **Rechen-Prüfaufgabe** und **IP-Rate-Limit** (max. 5/Stunde) und speichert in `FEEDBACK_KV` bzw. `HIGHSCORE_KV`.

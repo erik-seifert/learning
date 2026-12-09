@@ -1,0 +1,54 @@
+---
+layout: layouts/base.njk
+---
+<nav class="breadcrumbs" aria-label="Breadcrumb">
+  <a href="/">Start</a>
+  <span>/</span>
+  <span>Feedback</span>
+</nav>
+
+<header class="page-header">
+  <h1>Feedback &amp; Themenwünsche</h1>
+  <p>Fehlt ein Thema, stimmt eine Lösung nicht oder hast du eine Idee? Schreib uns kurz.</p>
+</header>
+
+<section class="panel feedback-panel">
+  <form id="feedback-form" class="feedback-form" novalidate>
+    <div class="form-field">
+      <label class="field-label" for="fb-category">Kategorie</label>
+      <select id="fb-category" name="category">
+        <option value="Neuer Kurswunsch">Neuer Kurswunsch</option>
+        <option value="Fehler melden">Fehler melden</option>
+        <option value="Verbesserungsvorschlag">Verbesserungsvorschlag</option>
+        <option value="Sonstiges">Sonstiges</option>
+      </select>
+    </div>
+
+    <div class="form-field">
+      <label class="field-label" for="fb-sender">Name / Klasse (optional)</label>
+      <input id="fb-sender" name="sender" type="text" maxlength="40" placeholder="z. B. Klasse 8">
+    </div>
+
+    <div class="form-field">
+      <label class="field-label" for="fb-message">Nachricht *</label>
+      <textarea id="fb-message" name="message" rows="5" maxlength="1000" required placeholder="Welcher Kurs fehlt oder was sollen wir verbessern?"></textarea>
+    </div>
+
+    <!-- Honeypot gegen Bots -->
+    <div class="hp-field" aria-hidden="true">
+      <label for="fb-website">Website</label>
+      <input id="fb-website" name="website" type="text" tabindex="-1" autocomplete="off">
+    </div>
+
+    <div class="form-field">
+      <label class="field-label" for="fb-math">Spam-Schutz: Wie viel ist <strong id="fb-math-label">3 + 4</strong>? *</label>
+      <input id="fb-math" name="mathAnswer" type="number" required placeholder="Ergebnis">
+    </div>
+
+    <div id="fb-status" class="feedback-box hidden" aria-live="polite"></div>
+
+    <div class="form-actions">
+      <button type="submit" id="fb-submit-btn" class="btn btn-primary">Feedback senden</button>
+    </div>
+  </form>
+</section>

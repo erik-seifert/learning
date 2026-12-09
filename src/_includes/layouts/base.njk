@@ -47,6 +47,16 @@
     {{ content | safe }}
   </main>
 
+  <footer class="site-footer no-print">
+    <div class="site-footer-inner">
+      <span>Lernplattform · Ab Klasse 8</span>
+      <div class="site-footer-links">
+        <a href="/spiele/">Belohnungsspiele</a>
+        <a href="/feedback/">Feedback &amp; Wünsche</a>
+      </div>
+    </div>
+  </footer>
+
   <dialog id="profile-dialog" class="dialog no-print">
     <form method="dialog" class="dialog-content">
       <div class="dialog-header">
@@ -77,6 +87,8 @@
   <script src="/assets/js/app.js"></script>
   {% if page.url == "/spiele/" %}
     <script src="/assets/js/games.js"></script>
+  {% elif page.url == "/feedback/" %}
+    <script src="/assets/js/feedback.js"></script>
   {% endif %}
 </body>
 </html>
