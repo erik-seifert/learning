@@ -498,8 +498,8 @@
   /* ---------------- HEXTRIS ---------------- */
   function startHextris() {
     const canvas = document.createElement("canvas");
-    canvas.width = 340;
-    canvas.height = 360;
+    canvas.width = 360;
+    canvas.height = 380;
     canvas.className = "game-canvas";
 
     const controls = document.createElement("div");
@@ -517,27 +517,56 @@
     const ctx = canvas.getContext("2d");
     const cx = canvas.width / 2;
     const cy = canvas.height / 2;
-    const hexRadius = 42;
-    const blockThickness = 15;
+    const hexRadius = 44;
+    const blockThickness = 16;
     const maxStack = 6;
+    const dangerRadius = hexRadius + maxStack * blockThickness;
     const colors = ["#ef4444", "#3b82f6", "#22c55e", "#eab308"];
 
-    let rotationOffset = 0;
+    let rotationSteps = 0;
+    let visualAngle = 0;
     let lanes = Array.from({ length: 6 }, () => []);
     let falling = [];
+    let particles = [];
+    let popups = [];
+    let pulseScale = 1;
     let score = 0;
     let over = false;
     let spawnTimer = 0;
 
     function rotate(delta) {
       if (over) return;
-      rotationOffset = (rotationOffset + delta + 6) % 6;
+      rotationSteps += delta;
+    }
+
+    function normalizedOffset() {
+      return ((rotationSteps % 6) + 6) % 6;
     }
 
     function spawnBlock() {
       const lane = Math.floor(Math.random() * 6);
       const color = colors[Math.floor(Math.random() * colors.length)];
-      falling.push({ lane, dist: 165, color, speed: 1.35 + Math.min(1.2, score / 400) });
+      falling.push({ lane, dist: 175, color, speed: 1.35 + Math.min(1.25, score / 400) });
+    }
+
+    function spawnMatchEffects(sideIdx, innerR, color, pts) {
+      const midAngle = ((sideIdx + 0.5) * Math.PI) / 3 - Math.PI / 6 + visualAngle;
+      const mx = cx + (innerR + blockThickness / 2) * Math.cos(midAngle);
+      const my = cy + (innerR + blockThickness / 2) * Math.sin(midAngle);
+      for (let k = 0; k < 10; k++) {
+        const a = (Math.PI * 2 * k) / 10 + Math.random() * 0.4;
+        const spd = 1.4 + Math.random() * 2.2;
+        particles.push({
+          x: mx,
+          y: my,
+          vx: Math.cos(a) * spd,
+          vy: Math.sin(a) * spd,
+          color,
+          life: 1,
+        });
+      }
+      popups.push({ x: mx, y: my, text: `+${pts}`, life: 1 });
+      pulseScale = 1.12;
     }
 
     function checkMatches() {
@@ -549,8 +578,12 @@
             run += 1;
           } else {
             if (run >= 3) {
+              const matchedColor = stack[j - run];
+              const innerR = hexRadius + (j - run) * blockThickness;
               stack.splice(j - run, run);
-              score += run * 10;
+              const pts = run * 10;
+              score += pts;
+              spawnMatchEffects(i, innerR, matchedColor, pts);
               return true;
             }
             run = 1;
@@ -560,26 +593,62 @@
       return false;
     }
 
-    function drawHexagon() {
+    function drawBackgroundTunnel() {
+      // Subtle radial lane dividers
+      ctx.strokeStyle = "rgba(148, 163, 184, 0.14)";
+      ctx.lineWidth = 1;
+      for (let i = 0; i < 6; i++) {
+        const angle = (i * Math.PI) / 3 - Math.PI / 6;
+        ctx.beginPath();
+        ctx.moveTo(cx + hexRadius * Math.cos(angle), cy + hexRadius * Math.sin(angle));
+        ctx.lineTo(cx + 185 * Math.cos(angle), cy + 185 * Math.sin(angle));
+        ctx.stroke();
+      }
+
+      // Outer danger hexagon ring
       ctx.beginPath();
       for (let i = 0; i < 6; i++) {
         const angle = (i * Math.PI) / 3 - Math.PI / 6;
-        const x = cx + hexRadius * Math.cos(angle);
-        const y = cy + hexRadius * Math.sin(angle);
+        const x = cx + dangerRadius * Math.cos(angle);
+        const y = cy + dangerRadius * Math.sin(angle);
+        if (i === 0) ctx.moveTo(x, y);
+        else ctx.lineTo(x, y);
+      }
+      ctx.closePath();
+      ctx.strokeStyle = "rgba(239, 68, 68, 0.35)";
+      ctx.setLineDash([5, 5]);
+      ctx.lineWidth = 1.5;
+      ctx.stroke();
+      ctx.setLineDash([]);
+    }
+
+    function drawHexagon() {
+      const r = hexRadius * pulseScale;
+      ctx.beginPath();
+      for (let i = 0; i < 6; i++) {
+        const angle = (i * Math.PI) / 3 - Math.PI / 6 + visualAngle;
+        const x = cx + r * Math.cos(angle);
+        const y = cy + r * Math.sin(angle);
         if (i === 0) ctx.moveTo(x, y);
         else ctx.lineTo(x, y);
       }
       ctx.closePath();
       ctx.fillStyle = "#1e293b";
       ctx.fill();
-      ctx.strokeStyle = "#94a3b8";
-      ctx.lineWidth = 2;
+      ctx.strokeStyle = "#e2e8f0";
+      ctx.lineWidth = 2.5;
       ctx.stroke();
+
+      ctx.fillStyle = "#f8fafc";
+      ctx.font = "bold 16px system-ui, sans-serif";
+      ctx.textAlign = "center";
+      ctx.textBaseline = "middle";
+      ctx.fillText(String(score), cx, cy);
     }
 
-    function drawTrapezoid(sideIdx, innerR, outerR, color) {
-      const a1 = (sideIdx * Math.PI) / 3 - Math.PI / 6;
-      const a2 = ((sideIdx + 1) * Math.PI) / 3 - Math.PI / 6;
+    function drawTrapezoid(angleOffset, innerR, outerR, color) {
+      const a1 = angleOffset - Math.PI / 6;
+      const a2 = angleOffset + Math.PI / 3 - Math.PI / 6;
       ctx.beginPath();
       ctx.moveTo(cx + innerR * Math.cos(a1), cy + innerR * Math.sin(a1));
       ctx.lineTo(cx + innerR * Math.cos(a2), cy + innerR * Math.sin(a2));
@@ -589,12 +658,16 @@
       ctx.fillStyle = color;
       ctx.fill();
       ctx.strokeStyle = "#0f172a";
-      ctx.lineWidth = 1.5;
+      ctx.lineWidth = 1.6;
       ctx.stroke();
     }
 
     let rafId = 0;
     function frame() {
+      const targetAngle = (rotationSteps * Math.PI) / 3;
+      visualAngle += (targetAngle - visualAngle) * 0.28;
+      pulseScale += (1 - pulseScale) * 0.15;
+
       if (!over) {
         spawnTimer += 1;
         if (spawnTimer >= 72) {
@@ -602,10 +675,11 @@
           spawnBlock();
         }
 
+        const offset = normalizedOffset();
         for (let i = falling.length - 1; i >= 0; i--) {
           const b = falling[i];
           b.dist -= b.speed;
-          const targetSide = (b.lane - rotationOffset + 6) % 6;
+          const targetSide = (b.lane - offset + 6) % 6;
           const stackHeight = lanes[targetSide].length * blockThickness;
           if (b.dist <= hexRadius + stackHeight) {
             lanes[targetSide].push(b.color);
@@ -624,21 +698,61 @@
 
       ctx.fillStyle = "#0f172a";
       ctx.fillRect(0, 0, canvas.width, canvas.height);
-      drawHexagon();
+      drawBackgroundTunnel();
 
+      // Stacked blocks rotate smoothly with the hexagon
       for (let side = 0; side < 6; side++) {
+        const angleOffset = (side * Math.PI) / 3 + visualAngle;
         lanes[side].forEach((color, idx) => {
           const innerR = hexRadius + idx * blockThickness;
-          drawTrapezoid(side, innerR, innerR + blockThickness - 1, color);
+          drawTrapezoid(angleOffset, innerR, innerR + blockThickness - 1.5, color);
         });
       }
 
+      // Falling blocks travel down fixed screen lanes
       falling.forEach((b) => {
-        const visualSide = (b.lane - rotationOffset + 6) % 6;
-        drawTrapezoid(visualSide, b.dist, b.dist + blockThickness - 1, b.color);
+        const laneAngle = (b.lane * Math.PI) / 3;
+        drawTrapezoid(laneAngle, b.dist, b.dist + blockThickness - 1.5, b.color);
       });
 
-      if (!over) {
+      drawHexagon();
+
+      // Update & draw particles
+      for (let i = particles.length - 1; i >= 0; i--) {
+        const p = particles[i];
+        p.x += p.vx;
+        p.y += p.vy;
+        p.life -= 0.04;
+        if (p.life <= 0) {
+          particles.splice(i, 1);
+          continue;
+        }
+        ctx.globalAlpha = p.life;
+        ctx.fillStyle = p.color;
+        ctx.beginPath();
+        ctx.arc(p.x, p.y, 3.2, 0, Math.PI * 2);
+        ctx.fill();
+      }
+      ctx.globalAlpha = 1;
+
+      // Update & draw floating score popups
+      for (let i = popups.length - 1; i >= 0; i--) {
+        const pop = popups[i];
+        pop.y -= 0.8;
+        pop.life -= 0.025;
+        if (pop.life <= 0) {
+          popups.splice(i, 1);
+          continue;
+        }
+        ctx.globalAlpha = pop.life;
+        ctx.fillStyle = "#fde047";
+        ctx.font = "bold 14px system-ui, sans-serif";
+        ctx.textAlign = "center";
+        ctx.fillText(pop.text, pop.x, pop.y);
+      }
+      ctx.globalAlpha = 1;
+
+      if (!over || particles.length > 0 || popups.length > 0) {
         rafId = requestAnimationFrame(frame);
       }
     }
