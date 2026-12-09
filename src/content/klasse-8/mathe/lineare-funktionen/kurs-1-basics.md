@@ -64,6 +64,83 @@ questions:
     answer: "13"
     hint: "Setze x = 4 ein: 3·4 + 1."
     explanation: "f(4) = 3·4 + 1 = 13."
+  - id: k1-5
+    type: input
+    inputType: number
+    topic: Basics · Negativer x-Wert
+    prompt: "Berechne f(-2) für f(x) = 4x + 3."
+    answer: "-5"
+    hint: "4·(-2) + 3 = -8 + 3."
+    explanation: "f(-2) = -8 + 3 = -5."
+  - id: k1-6
+    type: multiple-choice
+    topic: Basics · Verlauf erkennen
+    prompt: "Wie verläuft die Gerade f(x) = -0,5x + 3 im Koordinatensystem?"
+    options:
+      - "Sie steigt von links nach rechts."
+      - "Sie fällt von links nach rechts."
+      - "Sie verläuft waagerecht."
+    answerIndex: 1
+    hint: "Achte auf das Vorzeichen der Steigung m = -0,5."
+    explanation: "Da m < 0 ist, fällt die Gerade."
+  - id: k1-7
+    type: multiple-choice
+    topic: Basics · Waagerechte Gerade
+    prompt: "Welche Gleichung beschreibt eine waagerechte Gerade auf Höhe y = 4?"
+    options:
+      - "f(x) = 4x"
+      - "f(x) = x + 4"
+      - "f(x) = 4"
+    answerIndex: 2
+    hint: "Bei einer waagerechten Geraden ist die Steigung m = 0."
+    explanation: "f(x) = 0·x + 4 = 4."
+  - id: k1-8
+    type: multiple-choice
+    topic: Basics · y-Achsenabschnitt
+    prompt: "In welchem Punkt schneidet f(x) = 4x - 7 die y-Achse?"
+    options:
+      - "P(0 | 4)"
+      - "P(-7 | 0)"
+      - "P(0 | -7)"
+      - "P(4 | -7)"
+    answerIndex: 2
+    hint: "Auf der y-Achse ist immer x = 0."
+    explanation: "f(0) = 4·0 - 7 = -7 ⇒ P(0 | -7)."
+  - id: k1-9
+    type: input
+    inputType: number
+    topic: Basics · Ursprungsgerade
+    prompt: "Eine Ursprungsgerade (b = 0) hat die Steigung m = 2,5. Berechne f(6)."
+    answer: "15"
+    hint: "f(x) = 2,5·x."
+    explanation: "f(6) = 2,5·6 = 15."
+  - id: k1-10
+    type: multiple-choice
+    topic: Basics · Parallele Geraden
+    prompt: "Welche Gerade verläuft parallel zu f(x) = 3x - 2?"
+    options:
+      - "g(x) = -3x - 2"
+      - "g(x) = 3x + 5"
+      - "g(x) = 2x - 2"
+    answerIndex: 1
+    hint: "Parallele Geraden haben dieselbe Steigung m."
+    explanation: "Beide haben die Steigung m = 3."
+  - id: k1-11
+    type: input
+    inputType: number
+    topic: Optional · Schwierig (Rückwärts rechnen)
+    prompt: "Für f(x) = 2x - 5 gilt f(x) = 9. Welchen Wert hat x?"
+    answer: "7"
+    hint: "Löse 2x - 5 = 9 nach x auf."
+    explanation: "2x = 14 ⇒ x = 7."
+  - id: k1-12
+    type: input
+    inputType: number
+    topic: Optional · Schwierig (Alltagsproblem)
+    prompt: "Ein Wassertank enthält 120 Liter und verliert pro Minute 4 Liter. Nach wie vielen Minuten sind noch 48 Liter im Tank?"
+    answer: "18"
+    hint: "Löse 120 - 4x = 48."
+    explanation: "4x = 72 ⇒ x = 18 Minuten."
 ---
 
 <div class="step-block">

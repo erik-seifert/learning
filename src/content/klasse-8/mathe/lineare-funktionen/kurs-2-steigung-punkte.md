@@ -34,6 +34,17 @@ questions:
     hint: "Setze x = 2 in f(x) ein."
     explanation: "f(2) = 3·2 - 1 = 5. Der Punkt liegt auf der Geraden."
   - id: k2-2
+    type: multiple-choice
+    topic: Punktprobe (negativ)
+    prompt: "Liegt Q(-1 | 4) auf g(x) = -2x + 2?"
+    options:
+      - "Ja, weil -2·(-1) + 2 = 4"
+      - "Nein, weil -2·(-1) + 2 = 0"
+      - "Nein, weil -2·4 + 2 = -6"
+    answerIndex: 0
+    hint: "Minus mal Minus ergibt Plus."
+    explanation: "g(-1) = 2 + 2 = 4 ⇒ Q liegt auf der Geraden."
+  - id: k2-3
     type: input
     inputType: number
     topic: Steigung aus 2 Punkten
@@ -41,7 +52,7 @@ questions:
     answer: "2"
     hint: "m = (8 - 2) / (4 - 1)."
     explanation: "m = 6 / 3 = 2."
-  - id: k2-3
+  - id: k2-4
     type: input
     inputType: number
     topic: Negative Steigung
@@ -49,14 +60,73 @@ questions:
     answer: "-2"
     hint: "m = (1 - 5) / (2 - 0)."
     explanation: "m = -4 / 2 = -2."
-  - id: k2-4
+  - id: k2-5
     type: input
     inputType: number
-    topic: Gleichung bestimmen
+    topic: Steigung mit negativen Koordinaten
+    prompt: "Berechne die Steigung m durch P(-2 | -1) und Q(2 | 7)."
+    answer: "2"
+    hint: "m = (7 - (-1)) / (2 - (-2))."
+    explanation: "m = 8 / 4 = 2."
+  - id: k2-6
+    type: input
+    inputType: number
+    topic: Gleichung bestimmen (b)
     prompt: "Eine Gerade hat m = 2 und geht durch P(3 | 7). Wie lautet b?"
     answer: "1"
     hint: "Setze in y = m·x + b ein: 7 = 2·3 + b."
     explanation: "7 = 6 + b ⇒ b = 1."
+  - id: k2-7
+    type: input
+    inputType: number
+    topic: Gleichung bestimmen (b negativ)
+    prompt: "Eine Gerade hat m = -3 und geht durch P(2 | -2). Wie lautet b?"
+    answer: "4"
+    hint: "-2 = -3·2 + b."
+    explanation: "-2 = -6 + b ⇒ b = 4."
+  - id: k2-8
+    type: input
+    inputType: number
+    topic: Fehlende y-Koordinate
+    prompt: "Der Punkt P(5 | y) liegt auf f(x) = -x + 9. Welchen Wert hat y?"
+    answer: "4"
+    hint: "Setze x = 5 ein."
+    explanation: "f(5) = -5 + 9 = 4."
+  - id: k2-9
+    type: input
+    inputType: number
+    topic: Fehlende x-Koordinate
+    prompt: "Der Punkt Q(x | 11) liegt auf f(x) = 3x - 4. Welchen Wert hat x?"
+    answer: "5"
+    hint: "Löse 11 = 3x - 4."
+    explanation: "15 = 3x ⇒ x = 5."
+  - id: k2-10
+    type: multiple-choice
+    topic: Geradengleichung erkennen
+    prompt: "Welche Gerade geht durch P(0 | -3) und Q(2 | 3)?"
+    options:
+      - "f(x) = 3x - 3"
+      - "f(x) = 2x - 3"
+      - "f(x) = 3x + 3"
+    answerIndex: 0
+    hint: "P(0 | -3) liefert sofort b = -3."
+    explanation: "m = (3 - (-3)) / (2 - 0) = 6 / 2 = 3, b = -3."
+  - id: k2-11
+    type: input
+    inputType: number
+    topic: Optional · Schwierig (2 Punkte → b)
+    prompt: "Eine Gerade geht durch A(2 | 5) und B(5 | 14). Welchen y-Achsenabschnitt b hat sie?"
+    answer: "-1"
+    hint: "Berechne erst m = (14 - 5) / (5 - 2) und setze dann Punkt A ein."
+    explanation: "m = 9 / 3 = 3; 5 = 3·2 + b ⇒ b = -1."
+  - id: k2-12
+    type: input
+    inputType: number
+    topic: Optional · Schwierig (Parameter k)
+    prompt: "Für welches k liegt P(3 | 10) auf der Geraden f(x) = k·x + 1?"
+    answer: "3"
+    hint: "Setze x = 3 und y = 10 ein: 10 = 3k + 1."
+    explanation: "3k = 9 ⇒ k = 3."
 ---
 
 <div class="step-block">

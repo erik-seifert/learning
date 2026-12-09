@@ -23,7 +23,7 @@ Klasse → Fach → Thema
 - **Eigene Themen-Navigation (Tabs):**
   Jede Themenseite trennt **Erklärung**, **Lernkarten**, **Übungen / Test / Klassenarbeit** und optional **H5P-Übung** in eigene Navigationspunkte (`#erklaerung`, `#lernkarten`, `#test`, `#h5p`) mit geführtem Lernfluss.
 - **Einfache, gut verdaubare Lektionen (max. 15 Min.) mit Steigerung:**
-  Kompakte Einheiten, die klein beginnen (Alltagsbeispiele, Grundbegriffe) und den Schwierigkeitsgrad schrittweise steigern.
+  Kompakte Kurse, die klein beginnen (Alltagsbeispiele, Grundbegriffe) und den Schwierigkeitsgrad schrittweise steigern. Jeder Kurs enthält mindestens **10 Übungsaufgaben + 2 optional schwierige Aufgaben** (mind. 10 Aufgaben automatisch geprüft durch `scripts/validate_content.py`).
 - **Visuell unterstützte Erklärungen:**
   Verständliche Erklärungen ergänzt durch Tabellen, SVG-Diagramme und interaktive Mini-Explorer (z. B. Steigungs- und y-Achsen-Regler bei linearen Funktionen).
 - **Lernkarten (digital & zum Ausdrucken):**

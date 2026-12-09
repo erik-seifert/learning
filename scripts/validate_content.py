@@ -45,12 +45,18 @@ def main() -> None:
             topic_ids.add(tid)
 
         kind_match = re.search(r"^kind:\s*(\S+)", fm, re.MULTILINE)
-        if kind_match and kind_match.group(1).strip('"\'') == "klassenarbeit":
+        if kind_match:
+            kind_val = kind_match.group(1).strip('"\'')
             q_count = len(re.findall(r"^\s*-\s+id:\s*\S+", fm, re.MULTILINE))
-            if q_count < 12:
+            if kind_val == "klassenarbeit" and q_count < 12:
                 fail(
                     f"{path}: kind 'klassenarbeit' must have at least 12 questions "
                     f"(10 standard + 2 difficult), found {q_count}"
+                )
+            if kind_val == "kurs" and q_count < 10:
+                fail(
+                    f"{path}: kind 'kurs' must have at least 10 questions "
+                    f"(+ optional difficult ones), found {q_count}"
                 )
 
     print(f"OK: Validated {len(md_files)} content file(s) ({len(topic_ids)} topic(s)).")
