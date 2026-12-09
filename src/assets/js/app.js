@@ -217,6 +217,11 @@
     getGold: getAvailableGold,
     spendGold,
     getPoints: () => state.progress.points || 0,
+    getPlayer: () => ({
+      name: state.progress.name || "Lernender",
+      avatar: state.progress.avatar || AVATARS[0].id,
+    }),
+    getAvatarSvg,
   };
 
   function renderHeaderStats() {

@@ -64,3 +64,18 @@ layout: layouts/base.njk
   </div>
   <div id="game-mount" class="game-mount hidden"></div>
 </section>
+
+<section class="panel highscore-panel" id="highscore-panel" style="margin-top: 24px;">
+  <div class="panel-head">
+    <div>
+      <h2>Bestenliste</h2>
+      <p class="panel-sub" id="highscore-mode-label">Lade Highscores...</p>
+    </div>
+    <div class="topic-tabs" style="padding: 4px;">
+      <button type="button" class="topic-tab is-active" data-hs-game="snake">Snake</button>
+      <button type="button" class="topic-tab" data-hs-game="breakout">Breakout</button>
+      <button type="button" class="topic-tab" data-hs-game="hextris">Hextris</button>
+    </div>
+  </div>
+  <div id="highscore-list" class="highscore-list"></div>
+</section>
