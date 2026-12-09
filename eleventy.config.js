@@ -1,6 +1,7 @@
 export default function (eleventyConfig) {
   eleventyConfig.addPassthroughCopy("src/assets");
   eleventyConfig.addPassthroughCopy("src/h5p");
+  eleventyConfig.ignores.add("src/h5p/**");
 
   const sortByOrder = (a, b) => (a.data.order ?? 999) - (b.data.order ?? 999);
 
