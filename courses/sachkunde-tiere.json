@@ -1,0 +1,35 @@
+{
+  "id": "sachkunde-tiere",
+  "title": "Tiere & Natur entdecken",
+  "questions": [
+    {
+      "id": "s1",
+      "type": "multiple-choice",
+      "topic": "Säugetiere",
+      "prompt": "Welches Tier hält einen echten Winterschlaf?",
+      "options": ["Igel", "Rotkehlchen", "Fuchs", "Reh"],
+      "answerIndex": 0,
+      "hint": "Es rollt sich im Laubhaufen zusammen und hat Stacheln.",
+      "explanation": "Der Igel schläft im Winter tief und senkt seine Körpertemperatur."
+    },
+    {
+      "id": "s2",
+      "type": "multiple-choice",
+      "topic": "Insekten",
+      "prompt": "Wie viele Beine hat eine Biene?",
+      "options": ["4", "6", "8", "10"],
+      "answerIndex": 1,
+      "explanation": "Alle Insekten – auch Bienen – haben 6 Beine."
+    },
+    {
+      "id": "s3",
+      "type": "input",
+      "topic": "Wald",
+      "prompt": "Wie heißt der größte Vogel im deutschen Wald, der nachts jagt? (z. B. Uhu oder ...)",
+      "answer": "Uhu",
+      "acceptedAnswers": ["Uhu", "Eule", "Waldkauz"],
+      "hint": "Ein kurzes Wort mit U am Anfang und am Ende.",
+      "explanation": "Der Uhu ist die größte Eulenart."
+    }
+  ]
+}
