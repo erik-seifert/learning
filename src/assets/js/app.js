@@ -3,6 +3,9 @@
   const STORAGE_KEY = "learnings_progress_backup";
   const SESSION_KEY = "learnings_session";
   const COOKIE_MAX_DAYS = 365;
+  const POINTS_PER_GOLD = 25;
+  const DAILY_GOLD_LIMIT = 3;
+  const DAILY_BONUS_CAP = 30;
 
   const AVATARS = [
     {
@@ -99,14 +102,30 @@
     session: loadSession(initialProgress.avatar),
   };
 
+  function todayKey() {
+    return new Date().toISOString().slice(0, 10);
+  }
+
   function defaultProgress() {
     return {
       name: "Lernender",
       avatar: AVATARS[0].id,
       points: 0,
       spentGold: 0,
+      dailyDate: todayKey(),
+      dailyGoldSpent: 0,
+      dailyBonusPoints: 0,
       completed: {},
     };
+  }
+
+  function ensureDailyReset() {
+    const today = todayKey();
+    if (state.progress.dailyDate !== today) {
+      state.progress.dailyDate = today;
+      state.progress.dailyGoldSpent = 0;
+      state.progress.dailyBonusPoints = 0;
+    }
   }
 
   function readCookie(name) {
@@ -177,17 +196,23 @@
   }
 
   function awardPoints(topicId, itemId, basePoints = 10, isGenerated = false) {
+    ensureDailyReset();
     const done = state.progress.completed[topicId] || [];
     const alreadySolved = done.includes(itemId);
-    const earned = isGenerated ? 5 : alreadySolved ? 2 : basePoints;
+
+    let earned = 0;
+    if (isGenerated) {
+      const remainingBonus = Math.max(0, DAILY_BONUS_CAP - (state.progress.dailyBonusPoints || 0));
+      earned = Math.min(basePoints, remainingBonus);
+      state.progress.dailyBonusPoints = (state.progress.dailyBonusPoints || 0) + earned;
+    } else if (!alreadySolved) {
+      earned = basePoints;
+      state.progress.completed[topicId] = [...done, itemId];
+    }
 
     state.progress.points += earned;
     state.session.points += earned;
     state.session.streak += 1;
-
-    if (!alreadySolved) {
-      state.progress.completed[topicId] = [...done, itemId];
-    }
 
     saveProgress();
     saveSession();
@@ -200,13 +225,20 @@
   }
 
   function getAvailableGold() {
-    const earned = Math.floor((state.progress.points || 0) / 10);
+    const earned = Math.floor((state.progress.points || 0) / POINTS_PER_GOLD);
     return Math.max(0, earned - (state.progress.spentGold || 0));
   }
 
+  function getDailyGoldRemaining() {
+    ensureDailyReset();
+    return Math.max(0, DAILY_GOLD_LIMIT - (state.progress.dailyGoldSpent || 0));
+  }
+
   function spendGold(cost) {
-    if (getAvailableGold() < cost) return false;
+    ensureDailyReset();
+    if (getAvailableGold() < cost || getDailyGoldRemaining() < cost) return false;
     state.progress.spentGold = (state.progress.spentGold || 0) + cost;
+    state.progress.dailyGoldSpent = (state.progress.dailyGoldSpent || 0) + cost;
     state.session.spentGold = state.progress.spentGold;
     saveProgress();
     saveSession();
@@ -215,6 +247,9 @@
 
   window.LernweltEconomy = {
     getGold: getAvailableGold,
+    getDailyGoldRemaining,
+    getDailyGoldLimit: () => DAILY_GOLD_LIMIT,
+    getPointsPerGold: () => POINTS_PER_GOLD,
     spendGold,
     getPoints: () => state.progress.points || 0,
     getPlayer: () => ({
@@ -1119,10 +1154,17 @@
       answered = true;
       if (isCorrect) {
         runCorrect += 1;
-        const earned = awardPoints(topicId, q.id, 10, Boolean(q.isGenerated));
+        const base = q.isGenerated ? 3 : 10;
+        const earned = awardPoints(topicId, q.id, base, Boolean(q.isGenerated));
         runPoints += earned;
         feedbackBox.className = "feedback-box correct";
-        feedbackBox.textContent = `Richtig (+${earned} Punkte)${q.explanation ? " · " + q.explanation : ""}`;
+        const ptsLabel =
+          earned > 0
+            ? `+${earned} Punkte`
+            : q.isGenerated
+            ? "Tagesbonus-Limit erreicht"
+            : "bereits gelöst";
+        feedbackBox.textContent = `Richtig (${ptsLabel})${q.explanation ? " · " + q.explanation : ""}`;
       } else {
         resetStreak();
         feedbackBox.className = "feedback-box wrong";
@@ -1240,7 +1282,9 @@
           cards[i2].matched = true;
           matchedPairs += 1;
           openIndices = [];
-          awardPoints(topicId, `mem-${cards[i1].pairId}`, 5, true);
+          if (matchedPairs === pairs.length) {
+            awardPoints(topicId, "mem-complete", 10, false);
+          }
           renderDeck();
         } else {
           locked = true;
