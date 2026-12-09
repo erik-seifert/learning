@@ -7,6 +7,7 @@
   const metaEl = document.getElementById("active-game-meta");
   const rulesEl = document.getElementById("active-game-rules");
   const balanceEl = document.getElementById("games-gold-balance");
+  const dailyLeftEl = document.getElementById("games-daily-left");
   const exitBtn = document.getElementById("exit-game-btn");
   const confirmStartBtn = document.getElementById("confirm-start-btn");
   const cancelStartBtn = document.getElementById("cancel-start-btn");
@@ -37,11 +38,19 @@
 
   function syncGoldUI() {
     const gold = window.LernweltEconomy?.getGold() ?? 0;
+    const dailyLeft = window.LernweltEconomy?.getDailyGoldRemaining?.() ?? 10;
     if (balanceEl) balanceEl.textContent = String(gold);
+    if (dailyLeftEl) dailyLeftEl.textContent = String(dailyLeft);
     document.querySelectorAll("[data-start-game]").forEach((btn) => {
       const cost = Number(btn.dataset.cost || 1);
-      btn.disabled = gold < cost;
-      btn.title = gold < cost ? `Du brauchst mindestens ${cost} Goldstück(e)` : "";
+      const blocked = gold < cost || dailyLeft < cost;
+      btn.disabled = blocked;
+      btn.title =
+        dailyLeft < cost
+          ? "Tageslimit (10 Spiele/Tag) erreicht – morgen geht's weiter!"
+          : gold < cost
+          ? `Du brauchst mindestens ${cost} Goldstück(e)`
+          : "";
     });
   }
 
@@ -216,8 +225,9 @@
       if (rulesEl) rulesEl.textContent = info.rules;
       if (confirmStartBtn) {
         const gold = window.LernweltEconomy?.getGold() ?? 0;
+        const dailyLeft = window.LernweltEconomy?.getDailyGoldRemaining?.() ?? 10;
         confirmStartBtn.textContent = `Jetzt starten (${cost} 🪙)`;
-        confirmStartBtn.disabled = gold < cost;
+        confirmStartBtn.disabled = gold < cost || dailyLeft < cost;
       }
 
       menuEl.classList.add("hidden");
