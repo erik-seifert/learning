@@ -4,14 +4,105 @@
   const SESSION_KEY = "learnings_session";
   const COOKIE_MAX_DAYS = 365;
 
+  const AVATARS = [
+    {
+      id: "nova",
+      label: "Nova",
+      bg: "#dbeafe",
+      body: "#2563eb",
+      accent: "#93c5fd",
+      eyes: "single",
+    },
+    {
+      id: "byte",
+      label: "Byte",
+      bg: "#e0e7ff",
+      body: "#4f46e5",
+      accent: "#a5b4fc",
+      eyes: "double",
+    },
+    {
+      id: "volt",
+      label: "Volt",
+      bg: "#fef3c7",
+      body: "#d97706",
+      accent: "#fcd34d",
+      eyes: "visor",
+    },
+    {
+      id: "mint",
+      label: "Mint",
+      bg: "#d1fae5",
+      body: "#059669",
+      accent: "#6ee7b7",
+      eyes: "double",
+    },
+    {
+      id: "blaze",
+      label: "Blaze",
+      bg: "#fee2e2",
+      body: "#dc2626",
+      accent: "#fca5a5",
+      eyes: "horns",
+    },
+    {
+      id: "orbit",
+      label: "Orbit",
+      bg: "#f3e8ff",
+      body: "#7c3aed",
+      accent: "#c4b5fd",
+      eyes: "antenna",
+    },
+    {
+      id: "slate",
+      label: "Slate",
+      bg: "#e2e8f0",
+      body: "#334155",
+      accent: "#94a3b8",
+      eyes: "visor",
+    },
+    {
+      id: "teal",
+      label: "Teal",
+      bg: "#ccfbf1",
+      body: "#0d9488",
+      accent: "#5eead4",
+      eyes: "single",
+    },
+  ];
+
+  function getAvatarSvg(avatarId) {
+    const av = AVATARS.find((a) => a.id === avatarId) || AVATARS[0];
+    let feature = "";
+    if (av.eyes === "single") {
+      feature = `<circle cx="32" cy="30" r="8.5" fill="#fff"/><circle cx="32" cy="30" r="4" fill="#0f172a"/>`;
+    } else if (av.eyes === "visor") {
+      feature = `<rect x="18" y="25" width="28" height="10" rx="5" fill="#0f172a"/><circle cx="26" cy="30" r="2.5" fill="${av.accent}"/><circle cx="38" cy="30" r="2.5" fill="${av.accent}"/>`;
+    } else if (av.eyes === "horns") {
+      feature = `<polygon points="18,18 23,8 28,17" fill="${av.accent}"/><polygon points="46,18 41,8 36,17" fill="${av.accent}"/><circle cx="25" cy="31" r="4" fill="#fff"/><circle cx="39" cy="31" r="4" fill="#fff"/><circle cx="25" cy="31" r="2" fill="#0f172a"/><circle cx="39" cy="31" r="2" fill="#0f172a"/>`;
+    } else if (av.eyes === "antenna") {
+      feature = `<line x1="32" y1="15" x2="32" y2="7" stroke="${av.body}" stroke-width="3"/><circle cx="32" cy="7" r="3.5" fill="${av.accent}"/><circle cx="25" cy="31" r="4" fill="#fff"/><circle cx="39" cy="31" r="4" fill="#fff"/><circle cx="25" cy="31" r="2" fill="#0f172a"/><circle cx="39" cy="31" r="2" fill="#0f172a"/>`;
+    } else {
+      feature = `<circle cx="25" cy="31" r="4.5" fill="#fff"/><circle cx="39" cy="31" r="4.5" fill="#fff"/><circle cx="25" cy="31" r="2.2" fill="#0f172a"/><circle cx="39" cy="31" r="2.2" fill="#0f172a"/>`;
+    }
+    return `<svg viewBox="0 0 64 64" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+      <rect width="64" height="64" rx="32" fill="${av.bg}"/>
+      <rect x="14" y="16" width="36" height="36" rx="14" fill="${av.body}"/>
+      ${feature}
+      <path d="M24 43 Q32 47 40 43" fill="none" stroke="#fff" stroke-width="2.5" stroke-linecap="round"/>
+    </svg>`;
+  }
+
+  const initialProgress = loadProgress();
   const state = {
-    progress: loadProgress(),
-    session: loadSession(),
+    progress: initialProgress,
+    session: loadSession(initialProgress.avatar),
   };
 
   function defaultProgress() {
     return {
       name: "Lernender",
+      avatar: AVATARS[0].id,
       points: 0,
       completed: {},
     };
@@ -61,14 +152,18 @@
     renderHeaderStats();
   }
 
-  function loadSession() {
+  function loadSession(fallbackAvatar = AVATARS[0].id) {
     try {
       const raw = sessionStorage.getItem(SESSION_KEY);
-      if (raw) return JSON.parse(raw);
+      if (raw) {
+        const parsed = JSON.parse(raw);
+        if (!parsed.avatar) parsed.avatar = fallbackAvatar;
+        return parsed;
+      }
     } catch {
       // Ignore sessionStorage errors
     }
-    return { points: 0, streak: 0 };
+    return { points: 0, streak: 0, avatar: fallbackAvatar };
   }
 
   function saveSession() {
@@ -108,32 +203,68 @@
     const sessionPointsEl = document.getElementById("session-points");
     const streakEl = document.getElementById("current-streak");
     const playerNameEl = document.getElementById("player-name-display");
+    const headerAvatarEl = document.getElementById("header-avatar");
+    const heroAvatarBtn = document.getElementById("hero-avatar-btn");
+
+    const avatarId = state.progress.avatar || state.session.avatar || AVATARS[0].id;
+    const svg = getAvatarSvg(avatarId);
 
     if (totalPointsEl) totalPointsEl.textContent = String(state.progress.points || 0);
     if (sessionPointsEl) sessionPointsEl.textContent = String(state.session.points || 0);
     if (streakEl) streakEl.textContent = String(state.session.streak || 0);
     if (playerNameEl) playerNameEl.textContent = state.progress.name || "Lernender";
+    if (headerAvatarEl) headerAvatarEl.innerHTML = svg;
+    if (heroAvatarBtn) heroAvatarBtn.innerHTML = svg;
   }
 
   function initProfileModal() {
     const profileBtn = document.getElementById("profile-btn");
+    const heroAvatarBtn = document.getElementById("hero-avatar-btn");
     const dialog = document.getElementById("profile-dialog");
     const nameInput = document.getElementById("player-name-input");
     const saveNameBtn = document.getElementById("save-name-btn");
+    const avatarGrid = document.getElementById("avatar-grid");
     const storageInfo = document.getElementById("storage-info");
     const resetBtn = document.getElementById("reset-progress-btn");
 
     if (!profileBtn || !dialog) return;
 
-    profileBtn.addEventListener("click", () => {
+    function renderAvatarPicker() {
+      if (!avatarGrid) return;
+      const activeId = state.progress.avatar || AVATARS[0].id;
+      avatarGrid.innerHTML = "";
+      AVATARS.forEach((av) => {
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.role = "radio";
+        const isSelected = av.id === activeId;
+        btn.setAttribute("aria-checked", isSelected ? "true" : "false");
+        btn.className = `avatar-option${isSelected ? " is-selected" : ""}`;
+        btn.innerHTML = `<span class="avatar-option-icon">${getAvatarSvg(av.id)}</span><span>${av.label}</span>`;
+        btn.addEventListener("click", () => {
+          state.progress.avatar = av.id;
+          state.session.avatar = av.id;
+          saveProgress();
+          saveSession();
+          renderAvatarPicker();
+        });
+        avatarGrid.appendChild(btn);
+      });
+    }
+
+    function openProfileModal() {
       nameInput.value = state.progress.name || "";
+      renderAvatarPicker();
       const solvedCount = Object.values(state.progress.completed).reduce(
         (sum, arr) => sum + arr.length,
         0
       );
-      storageInfo.textContent = `Gespeichert im Cookie & Browser-Speicher: ${state.progress.points} Punkte, ${solvedCount} gelöste Aufgaben (Sitzung: ${state.session.points} Punkte).`;
+      storageInfo.textContent = `Gespeichert im Cookie & Session: ${state.progress.points} Punkte, ${solvedCount} gelöste Aufgaben (Sitzung: ${state.session.points} Punkte).`;
       dialog.showModal();
-    });
+    }
+
+    profileBtn.addEventListener("click", openProfileModal);
+    heroAvatarBtn?.addEventListener("click", openProfileModal);
 
     saveNameBtn?.addEventListener("click", () => {
       const nextName = nameInput.value.trim();
@@ -147,7 +278,7 @@
     resetBtn?.addEventListener("click", () => {
       if (!confirm("Lernstand und Punkte wirklich zurücksetzen?")) return;
       state.progress = defaultProgress();
-      state.session = { points: 0, streak: 0 };
+      state.session = { points: 0, streak: 0, avatar: AVATARS[0].id };
       saveProgress();
       saveSession();
       dialog.close();
