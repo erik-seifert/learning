@@ -9,8 +9,9 @@ fachTitle: Mathematik
 kind: wiederholung
 duration: 10 Min.
 order: 2
+generator: linear-functions-terme
 title: "Wiederholungstest: Terme & Lineare Funktionen"
-description: Kurzer gemischter Test zur Festigung der wichtigsten Rechenregeln.
+description: Zufallsgestützter Wiederholungstest – bei jedem Durchlauf neue Zahlen zu Termen, Gleichungen und linearen Funktionen.
 questions:
   - id: w1
     type: input

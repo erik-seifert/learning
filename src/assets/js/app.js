@@ -80,10 +80,10 @@
     renderHeaderStats();
   }
 
-  function awardPoints(topicId, itemId, basePoints = 10) {
+  function awardPoints(topicId, itemId, basePoints = 10, isGenerated = false) {
     const done = state.progress.completed[topicId] || [];
     const alreadySolved = done.includes(itemId);
-    const earned = alreadySolved ? 2 : basePoints;
+    const earned = isGenerated ? 5 : alreadySolved ? 2 : basePoints;
 
     state.progress.points += earned;
     state.session.points += earned;
@@ -241,17 +241,147 @@
     renderCard();
   }
 
+  function randInt(min, max) {
+    return Math.floor(Math.random() * (max - min + 1)) + min;
+  }
+
+  function nonZeroInt(min, max) {
+    let val = 0;
+    while (val === 0) val = randInt(min, max);
+    return val;
+  }
+
+  function formatLinear(m, b) {
+    const bPart = b === 0 ? "" : b > 0 ? ` + ${b}` : ` - ${Math.abs(b)}`;
+    return `f(x) = ${m}x${bPart}`;
+  }
+
+  const GENERATORS = {
+    "linear-functions-terme": () => {
+      const a = nonZeroInt(2, 6);
+      const b = nonZeroInt(-5, 5);
+      const xVal = randInt(-3, 5);
+      const yVal = randInt(-3, 5);
+      const termAns = a * xVal + b * yVal;
+
+      const eqA = nonZeroInt(2, 5);
+      const eqX = randInt(-4, 6);
+      const eqB = nonZeroInt(-8, 8);
+      const eqC = eqA * eqX + eqB;
+      const eqBStr = eqB >= 0 ? `+ ${eqB}` : `- ${Math.abs(eqB)}`;
+
+      const m1 = nonZeroInt(-4, 4);
+      const b1 = randInt(-6, 6);
+      const fxX = randInt(-3, 4);
+      const fxAns = m1 * fxX + b1;
+
+      const m2 = nonZeroInt(-4, 4);
+      const b2 = nonZeroInt(-7, 7);
+
+      const x1 = randInt(-2, 3);
+      const dx = randInt(1, 4);
+      const x2 = x1 + dx;
+      const y1 = randInt(-4, 5);
+      const m3 = nonZeroInt(-4, 4);
+      const y2 = y1 + m3 * dx;
+
+      const m4 = nonZeroInt(-4, 4);
+      const xZero = nonZeroInt(-5, 5);
+      const b4 = -m4 * xZero;
+
+      return [
+        {
+          id: "gen-1",
+          isGenerated: true,
+          type: "input",
+          inputType: "number",
+          topic: "Zufall · Terme",
+          prompt: `Berechne den Termwert ${a}x ${b >= 0 ? "+ " + b : "- " + Math.abs(b)}y für x = ${xVal} und y = ${yVal}.`,
+          answer: String(termAns),
+          hint: `Setze ein: ${a}·(${xVal}) + (${b})·(${yVal}).`,
+          explanation: `${a * xVal} + (${b * yVal}) = ${termAns}.`,
+        },
+        {
+          id: "gen-2",
+          isGenerated: true,
+          type: "input",
+          inputType: "number",
+          topic: "Zufall · Lineare Gleichung",
+          prompt: `Löse nach x auf: ${eqA}x ${eqBStr} = ${eqC}.`,
+          answer: String(eqX),
+          hint: `Bringe ${eqBStr} auf die rechte Seite und teile durch ${eqA}.`,
+          explanation: `${eqA}x = ${eqC - eqB} ⇒ x = ${eqX}.`,
+        },
+        {
+          id: "gen-3",
+          isGenerated: true,
+          type: "input",
+          inputType: "number",
+          topic: "Zufall · Funktionswert",
+          prompt: `Berechne f(${fxX}) für ${formatLinear(m1, b1)}.`,
+          answer: String(fxAns),
+          hint: `Setze x = ${fxX} ein: ${m1}·(${fxX}) + (${b1}).`,
+          explanation: `f(${fxX}) = ${fxAns}.`,
+        },
+        {
+          id: "gen-4",
+          isGenerated: true,
+          type: "multiple-choice",
+          topic: "Zufall · m und b ablesen",
+          prompt: `Welche Steigung m und welchen y-Achsenabschnitt b hat ${formatLinear(m2, b2)}?`,
+          options: [
+            `m = ${m2}, b = ${b2}`,
+            `m = ${b2}, b = ${m2}`,
+            `m = ${-m2}, b = ${b2}`,
+          ],
+          answerIndex: 0,
+          hint: "Vergleiche mit f(x) = m·x + b.",
+          explanation: `Vor x steht m = ${m2}, die Konstante ist b = ${b2}.`,
+        },
+        {
+          id: "gen-5",
+          isGenerated: true,
+          type: "input",
+          inputType: "number",
+          topic: "Zufall · Steigung aus 2 Punkten",
+          prompt: `Berechne die Steigung m der Geraden durch P(${x1} | ${y1}) und Q(${x2} | ${y2}).`,
+          answer: String(m3),
+          hint: `Nutze m = (${y2} - (${y1})) / (${x2} - (${x1})).`,
+          explanation: `m = ${y2 - y1} / ${dx} = ${m3}.`,
+        },
+        {
+          id: "gen-6",
+          isGenerated: true,
+          type: "input",
+          inputType: "number",
+          topic: "Zufall · Nullstelle",
+          prompt: `Berechne die Nullstelle von ${formatLinear(m4, b4)} (x-Wert).`,
+          answer: String(xZero),
+          hint: `Setze f(x) = 0 und löse nach x auf.`,
+          explanation: `${m4}x ${b4 >= 0 ? "+ " + b4 : "- " + Math.abs(b4)} = 0 ⇒ x = ${xZero}.`,
+        },
+      ];
+    },
+  };
+
   function initQuiz() {
     const dataEl = document.getElementById("questions-data");
     const topicPage = document.querySelector("[data-topic-page]");
-    if (!dataEl || !topicPage) return;
+    const quizPanel = document.getElementById("quiz-panel");
+    if (!dataEl || !topicPage || !quizPanel) return;
 
-    let questions = [];
+    const generatorName = quizPanel.dataset.generator || "";
+    let baseQuestions = [];
     try {
-      questions = JSON.parse(dataEl.textContent || "[]");
+      baseQuestions = JSON.parse(dataEl.textContent || "[]");
     } catch {
       return;
     }
+
+    let questions =
+      generatorName && GENERATORS[generatorName]
+        ? GENERATORS[generatorName]()
+        : baseQuestions;
     if (!questions.length) return;
 
     const topicId = topicPage.dataset.topicId;
@@ -269,6 +399,8 @@
     const summaryCorrect = document.getElementById("summary-correct");
     const summaryEarned = document.getElementById("summary-earned");
     const retryBtn = document.getElementById("retry-quiz-btn");
+    const regenBtn = document.getElementById("regen-quiz-btn");
+    const summaryRegenBtn = document.getElementById("summary-regen-btn");
     const timerEl = document.getElementById("exam-timer");
 
     let index = 0;
@@ -384,7 +516,7 @@
       answered = true;
       if (isCorrect) {
         runCorrect += 1;
-        const earned = awardPoints(topicId, q.id, 10);
+        const earned = awardPoints(topicId, q.id, 10, Boolean(q.isGenerated));
         runPoints += earned;
         feedbackBox.className = "feedback-box correct";
         feedbackBox.textContent = `Richtig (+${earned} Punkte)${q.explanation ? " · " + q.explanation : ""}`;
@@ -407,7 +539,10 @@
       renderQuestion();
     });
 
-    retryBtn?.addEventListener("click", () => {
+    function restartQuiz(regenerate = false) {
+      if (regenerate && generatorName && GENERATORS[generatorName]) {
+        questions = GENERATORS[generatorName]();
+      }
       index = 0;
       runCorrect = 0;
       runPoints = 0;
@@ -415,7 +550,11 @@
       stageEl.classList.remove("hidden");
       startTimer();
       renderQuestion();
-    });
+    }
+
+    retryBtn?.addEventListener("click", () => restartQuiz(false));
+    regenBtn?.addEventListener("click", () => restartQuiz(true));
+    summaryRegenBtn?.addEventListener("click", () => restartQuiz(true));
 
     startTimer();
     renderQuestion();

@@ -131,15 +131,20 @@ layout: layouts/base.njk
   {% endif %}
 
   {% if hasQuestions %}
-    <section class="panel quiz-panel no-print{% if hasExplanation or hasFlashcards %} hidden{% endif %}" id="quiz-panel" data-tab-panel="test">
+    <section class="panel quiz-panel no-print{% if hasExplanation or hasFlashcards %} hidden{% endif %}" id="quiz-panel" data-tab-panel="test" data-generator="{{ generator or '' }}">
       <div class="panel-head">
         <div>
           <h2>{% if kind == "klassenarbeit" %}Probe-Klassenarbeit{% elif kind == "wiederholung" %}Wiederholungstest{% else %}Übungsaufgaben{% endif %}</h2>
           <p class="panel-sub" id="quiz-progress-text">Aufgabe 1 von {{ questions.length }}</p>
         </div>
-        {% if kind == "klassenarbeit" and durationMinutes %}
-          <span class="timer-badge" id="exam-timer" data-minutes="{{ durationMinutes }}">Restzeit: {{ durationMinutes }}:00</span>
-        {% endif %}
+        <div style="display:flex; gap:8px; align-items:center;">
+          {% if generator %}
+            <button id="regen-quiz-btn" class="btn btn-secondary btn-sm" type="button">Neue Zufallsaufgaben</button>
+          {% endif %}
+          {% if kind == "klassenarbeit" and durationMinutes %}
+            <span class="timer-badge" id="exam-timer" data-minutes="{{ durationMinutes }}">Restzeit: {{ durationMinutes }}:00</span>
+          {% endif %}
+        </div>
       </div>
 
       <div class="progress-track">
@@ -172,6 +177,9 @@ layout: layouts/base.njk
         </div>
         <div class="summary-actions">
           <button id="retry-quiz-btn" class="btn btn-secondary" type="button">Nochmal bearbeiten</button>
+          {% if generator %}
+            <button id="summary-regen-btn" class="btn btn-secondary" type="button">Neue Zufallsaufgaben</button>
+          {% endif %}
           <a href="/content/{{ klasse }}/{{ fach }}/" class="btn btn-primary">Zurück zu {{ fachTitle }}</a>
         </div>
       </div>
