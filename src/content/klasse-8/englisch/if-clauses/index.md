@@ -8,5 +8,5 @@ fachTitle: Englisch
 thema: if-clauses
 title: If-Clauses
 order: 1
-description: Bedingungssätze (Type I & II) sicher bilden und unterscheiden.
+description: "Bedingungssätze (Type I, II & III) Schritt für Schritt – inklusive Memory, Gesamtwiederholung und Klassenarbeit."
 ---

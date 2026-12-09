@@ -438,6 +438,83 @@
         },
       ];
     },
+    "english-if-clauses": () => {
+      const t1Pool = [
+        { ifPart: "If it rains", main: "we ___ at home.", ans: "will stay", wrong: ["would stay", "stayed"] },
+        { ifPart: "If she studies", main: "she ___ the exam.", ans: "will pass", wrong: ["would pass", "passed"] },
+        { ifPart: "If we hurry", main: "we ___ catch the bus.", ans: "will", wrong: ["would", "did"] },
+      ];
+      const t2Pool = [
+        { verb: "have", past: "had", rest: "more time, I would learn Italian." },
+        { verb: "know", past: "knew", rest: "his number, I would call him." },
+        { verb: "win", past: "won", rest: "the prize, they would celebrate." },
+      ];
+      const t3Pool = [
+        { verb: "see", pp: "seen", sentence: "If I had ___ you yesterday, I would have waved." },
+        { verb: "write", pp: "written", sentence: "If he had ___ an email, we would have known." },
+        { verb: "go", pp: "gone", sentence: "If they had ___ earlier, they would have caught the train." },
+      ];
+      const p1 = t1Pool[randInt(0, t1Pool.length - 1)];
+      const p2 = t2Pool[randInt(0, t2Pool.length - 1)];
+      const p3 = t3Pool[randInt(0, t3Pool.length - 1)];
+
+      return [
+        {
+          id: "egen-1",
+          isGenerated: true,
+          type: "multiple-choice",
+          topic: "Kurs 1 · Type I",
+          prompt: `Ergänze (Type I): ${p1.ifPart}, ${p1.main}`,
+          options: [p1.ans, ...p1.wrong],
+          answerIndex: 0,
+          explanation: `Type I nutzt im Hauptsatz will + Infinitiv (${p1.ans}).`,
+        },
+        {
+          id: "egen-2",
+          isGenerated: true,
+          type: "input",
+          topic: "Kurs 2 · Type II (Simple Past)",
+          prompt: `Ergänze im Simple Past (Type II): If I ___ (${p2.verb}) ${p2.rest}`,
+          answer: p2.past,
+          hint: `Unregelmäßige Past-Form von '${p2.verb}'.`,
+          explanation: `${p2.verb} → ${p2.past}.`,
+        },
+        {
+          id: "egen-3",
+          isGenerated: true,
+          type: "input",
+          topic: "Kurs 3 · Type III (Past Participle)",
+          prompt: `Ergänze die 3. Form (Type III): ${p3.sentence} (${p3.verb})`,
+          answer: p3.pp,
+          hint: `Past Participle von '${p3.verb}'.`,
+          explanation: `${p3.verb} → ${p3.pp}.`,
+        },
+        {
+          id: "egen-4",
+          isGenerated: true,
+          type: "multiple-choice",
+          topic: "Kurs 2 · Ratschlag",
+          prompt: "Welche Form ist im Standard-Englisch für Ratschläge (Type II) üblich?",
+          options: [
+            "If I were you, I would...",
+            "If I will be you, I would...",
+            "If I am you, I would...",
+          ],
+          answerIndex: 0,
+          explanation: "If I were you, I would ... (Type II).",
+        },
+        {
+          id: "egen-5",
+          isGenerated: true,
+          type: "multiple-choice",
+          topic: "Kurs 1–3 · Typ erkennen",
+          prompt: "Welcher Typ liegt vor: 'If she had asked, I would have helped her.'?",
+          options: ["Type I", "Type II", "Type III"],
+          answerIndex: 2,
+          explanation: "had asked + would have helped = Type III (Vergangenheit).",
+        },
+      ];
+    },
   };
 
   function initQuiz() {
