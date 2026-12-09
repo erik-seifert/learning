@@ -113,12 +113,14 @@
   function addSwipeListener(el, onDir) {
     let startX = 0;
     let startY = 0;
-    const onStart = (e) => {
+    let tracking = false;
+
+    const onTouchStart = (e) => {
       const t = e.touches[0];
       startX = t.clientX;
       startY = t.clientY;
     };
-    const onEnd = (e) => {
+    const onTouchEnd = (e) => {
       const t = e.changedTouches[0];
       const dx = t.clientX - startX;
       const dy = t.clientY - startY;
@@ -126,11 +128,32 @@
       if (Math.abs(dx) > Math.abs(dy)) onDir(dx > 0 ? "right" : "left");
       else onDir(dy > 0 ? "down" : "up");
     };
-    el.addEventListener("touchstart", onStart, { passive: true });
-    el.addEventListener("touchend", onEnd, { passive: true });
+
+    const onPointerDown = (e) => {
+      if (e.pointerType === "touch") return;
+      tracking = true;
+      startX = e.clientX;
+      startY = e.clientY;
+    };
+    const onPointerUp = (e) => {
+      if (!tracking || e.pointerType === "touch") return;
+      tracking = false;
+      const dx = e.clientX - startX;
+      const dy = e.clientY - startY;
+      if (Math.max(Math.abs(dx), Math.abs(dy)) < 24) return;
+      if (Math.abs(dx) > Math.abs(dy)) onDir(dx > 0 ? "right" : "left");
+      else onDir(dy > 0 ? "down" : "up");
+    };
+
+    el.addEventListener("touchstart", onTouchStart, { passive: true });
+    el.addEventListener("touchend", onTouchEnd, { passive: true });
+    el.addEventListener("pointerdown", onPointerDown);
+    window.addEventListener("pointerup", onPointerUp);
     return () => {
-      el.removeEventListener("touchstart", onStart);
-      el.removeEventListener("touchend", onEnd);
+      el.removeEventListener("touchstart", onTouchStart);
+      el.removeEventListener("touchend", onTouchEnd);
+      el.removeEventListener("pointerdown", onPointerDown);
+      window.removeEventListener("pointerup", onPointerUp);
     };
   }
 
@@ -142,10 +165,20 @@
 
     const board = document.createElement("div");
     board.className = "board-2048";
+
+    const dpad = document.createElement("div");
+    dpad.className = "dpad";
+    dpad.innerHTML = `
+      <button type="button" class="dpad-btn dpad-up" data-dir="up" aria-label="Hoch">▲</button>
+      <button type="button" class="dpad-btn dpad-left" data-dir="left" aria-label="Links">◀</button>
+      <button type="button" class="dpad-btn dpad-down" data-dir="down" aria-label="Runter">▼</button>
+      <button type="button" class="dpad-btn dpad-right" data-dir="right" aria-label="Rechts">▶</button>
+    `;
+
     const info = document.createElement("p");
     info.className = "game-hint";
-    info.textContent = "Wische über das Feld oder nutze die Pfeiltasten.";
-    mountEl.append(board, info);
+    info.textContent = "Wische über das Feld, nutze die Pfeil-Buttons oder Pfeiltasten / WASD.";
+    mountEl.append(board, dpad, info);
 
     function spawn() {
       const empty = [];
@@ -221,13 +254,26 @@
     }
 
     const onKey = (e) => {
-      const map = { ArrowLeft: "left", ArrowRight: "right", ArrowUp: "up", ArrowDown: "down" };
-      if (map[e.key]) {
+      const map = {
+        ArrowLeft: "left",
+        ArrowRight: "right",
+        ArrowUp: "up",
+        ArrowDown: "down",
+        a: "left",
+        d: "right",
+        w: "up",
+        s: "down",
+      };
+      const dir = map[e.key] || map[e.key.toLowerCase()];
+      if (dir) {
         e.preventDefault();
-        move(map[e.key]);
+        move(dir);
       }
     };
 
+    dpad.querySelectorAll("[data-dir]").forEach((b) => {
+      b.addEventListener("click", () => move(b.dataset.dir));
+    });
     window.addEventListener("keydown", onKey);
     const unswipe = addSwipeListener(board, move);
     spawn();
