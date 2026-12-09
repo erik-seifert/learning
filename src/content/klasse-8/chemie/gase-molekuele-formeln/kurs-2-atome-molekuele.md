@@ -95,6 +95,10 @@ questions:
     answer: "3"
     hint: "1 C-Atom + 2 O-Atome."
     explanation: "CO₂ besteht aus 1 + 2 = 3 Atomen."
+    visual:
+      type: molecule
+      formula: CO2
+      caption: "1 C-Atom (grau) + 2 O-Atome (rot) = 3 Atome"
   - id: cg2-6
     type: input
     inputType: number
@@ -102,6 +106,10 @@ questions:
     prompt: "Wie viele Wasserstoffatome stecken in einem Ammoniak-Molekül (NH₃)?"
     answer: "3"
     explanation: "Die tiefgestellte 3 gehört zum H: 3 Wasserstoffatome."
+    visual:
+      type: molecule
+      formula: NH3
+      caption: "1 N-Atom (blau) + 3 H-Atome (hellgrau)"
   - id: cg2-7
     type: multiple-choice
     topic: Element vs. Verbindung

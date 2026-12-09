@@ -83,6 +83,11 @@ questions:
     answerIndex: 1
     hint: "Achte auf das Vorzeichen der Steigung m = -0,5."
     explanation: "Da m < 0 ist, fällt die Gerade."
+    visual:
+      type: linear
+      m: -0.5
+      b: 3
+      caption: "f(x) = -0,5x + 3 fällt von links nach rechts."
   - id: k1-7
     type: multiple-choice
     topic: Basics · Waagerechte Gerade
@@ -106,6 +111,15 @@ questions:
     answerIndex: 2
     hint: "Auf der y-Achse ist immer x = 0."
     explanation: "f(0) = 4·0 - 7 = -7 ⇒ P(0 | -7)."
+    visual:
+      type: linear
+      m: 4
+      b: -7
+      highlightPoint:
+        x: 0
+        y: -7
+        label: "P(0|-7)"
+      caption: "Schnittpunkt mit der y-Achse bei x = 0"
   - id: k1-9
     type: input
     inputType: number

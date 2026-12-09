@@ -33,6 +33,15 @@ questions:
     answerIndex: 0
     hint: "Setze x = 2 in f(x) ein."
     explanation: "f(2) = 3·2 - 1 = 5. Der Punkt liegt auf der Geraden."
+    visual:
+      type: linear
+      m: 3
+      b: -1
+      highlightPoint:
+        x: 2
+        y: 5
+        label: "P(2|5)"
+      caption: "P(2|5) liegt direkt auf f(x) = 3x - 1"
   - id: k2-2
     type: multiple-choice
     topic: Punktprobe (negativ)
@@ -52,6 +61,18 @@ questions:
     answer: "2"
     hint: "m = (8 - 2) / (4 - 1)."
     explanation: "m = 6 / 3 = 2."
+    visual:
+      type: linear
+      m: 2
+      b: 0
+      slopePoints:
+        - x: 1
+          y: 2
+          label: "P(1|2)"
+        - x: 4
+          y: 8
+          label: "Q(4|8)"
+      caption: "Steigungsdreieck: Δy = 6, Δx = 3 ⇒ m = 2"
   - id: k2-4
     type: input
     inputType: number

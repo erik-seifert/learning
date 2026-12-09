@@ -24,8 +24,8 @@ Klasse → Fach → Thema
   Jede Themenseite trennt **Erklärung**, **Lernkarten**, **Übungen / Test / Klassenarbeit** und optional **H5P-Übung** in eigene Navigationspunkte (`#erklaerung`, `#lernkarten`, `#test`, `#h5p`) mit geführtem Lernfluss.
 - **Einfache, gut verdaubare Lektionen (max. 15 Min.) mit Steigerung:**
   Kompakte Kurse, die klein beginnen (Alltagsbeispiele, Grundbegriffe) und den Schwierigkeitsgrad schrittweise steigern. Jeder Kurs enthält mindestens **10 Übungsaufgaben + 2 optional schwierige Aufgaben** (mind. 10 Aufgaben automatisch geprüft durch `scripts/validate_content.py`).
-- **Visuell unterstützte Erklärungen:**
-  Verständliche Erklärungen ergänzt durch Tabellen, SVG-Diagramme und interaktive Mini-Explorer (z. B. Steigungs- und y-Achsen-Regler bei linearen Funktionen).
+- **Visuell unterstützte Erklärungen & Lösungsdarstellungen:**
+  Verständliche Erklärungen ergänzt durch Tabellen, SVG-Diagramme und interaktive Mini-Explorer (z. B. Steigungs- und y-Achsen-Regler bei linearen Funktionen). Bei Übungsaufgaben, bei denen eine Grafik direkt beim Verstehen hilft (z. B. y-Achsenabschnitt, Steigungsdreieck, Nullstelle, Schnittpunkt zweier Geraden oder Molekülmodell), zeigt die Lösung automatisch eine passende SVG-Darstellung – bewusst nur dort, wo es didaktisch sinnvoll ist.
 - **Lernkarten (digital & zum Ausdrucken):**
   Interaktive Umdreh-Karten pro Thema sowie eine optimierte Druckansicht (`@media print`) für das Üben auf Papier.
 - **Wiederholungstests mit Zufallstrainer:**

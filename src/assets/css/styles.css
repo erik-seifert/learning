@@ -766,6 +766,29 @@ a {
   color: var(--error);
 }
 
+.feedback-visual {
+  margin-top: 12px;
+  background: #ffffff;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 10px;
+  max-width: 340px;
+  color: var(--text);
+}
+
+.feedback-visual svg {
+  width: 100%;
+  height: auto;
+  display: block;
+}
+
+.feedback-visual-caption {
+  margin-top: 6px;
+  font-size: 0.8rem;
+  color: var(--muted);
+  text-align: center;
+}
+
 .question-actions {
   margin-top: 18px;
   display: flex;

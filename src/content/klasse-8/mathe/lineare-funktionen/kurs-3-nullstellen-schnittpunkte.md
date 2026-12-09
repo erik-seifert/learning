@@ -28,6 +28,15 @@ questions:
     answer: "2"
     hint: "3x - 6 = 0."
     explanation: "3x = 6 ⇒ x = 2."
+    visual:
+      type: linear
+      m: 3
+      b: -6
+      highlightPoint:
+        x: 2
+        y: 0
+        label: "N(2|0)"
+      caption: "Nullstelle N(2|0): Schnittpunkt mit der x-Achse"
   - id: k3-2
     type: input
     inputType: number
@@ -63,6 +72,18 @@ questions:
     answer: "3"
     hint: "Setze gleich: 2x + 1 = -x + 10."
     explanation: "3x = 9 ⇒ x = 3."
+    visual:
+      type: linear
+      m: 2
+      b: 1
+      secondLine:
+        m: -1
+        b: 10
+      intersection:
+        x: 3
+        y: 7
+        label: "S(3|7)"
+      caption: "Schnittpunkt S(3|7) von f(x) und g(x)"
   - id: k3-6
     type: input
     inputType: number
