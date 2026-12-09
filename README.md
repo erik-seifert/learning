@@ -70,3 +70,6 @@ Klasse → Fach → Thema
   - `CLOUDFLARE_API_TOKEN` (*Account → Cloudflare Pages: Edit*)
   - `CLOUDFLARE_ACCOUNT_ID`
 - **Optional:** Repository Variable `CF_PAGES_PROJECT` (Standard: `learnings`).
+- **Globale Highscores (optional, ohne neues Projekt):**
+  - [functions/api/highscore.js](functions/api/highscore.js) stellt auf Cloudflare Pages automatisch `/api/highscore` bereit.
+  - Für geräteübergreifende Highscores im Cloudflare Dashboard einmalig unter **Storage & Databases → KV** einen Namespace (z. B. `learnings-highscores`) anlegen und im bestehenden Pages-Projekt unter **Settings → Bindings → Add → KV Namespace** als Variable **`HIGHSCORE_KV`** verknüpfen (Production & Preview). Ohne Binding nutzt die Seite automatisch eine lokale Bestenliste.

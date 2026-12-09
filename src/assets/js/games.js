@@ -56,7 +56,147 @@
     introEl?.classList.remove("hidden");
     stageEl.classList.add("hidden");
     menuEl.classList.remove("hidden");
-    syncGoldUI();
+    const LOCAL_HS_KEY = "learnings_local_highscores";
+  const hsListEl = document.getElementById("highscore-list");
+  const hsModeEl = document.getElementById("highscore-mode-label");
+  let activeHsGame = "snake";
+  let cachedScores = { snake: [], breakout: [], hextris: [] };
+  let isGlobalHs = false;
+
+  function loadLocalHighscores() {
+    try {
+      const raw = localStorage.getItem(LOCAL_HS_KEY);
+      if (raw) return JSON.parse(raw);
+    } catch {
+      // ignore
+    }
+    return { snake: [], breakout: [], hextris: [] };
+  }
+
+  function saveLocalHighscore(game, entry) {
+    const all = loadLocalHighscores();
+    const list = Array.isArray(all[game]) ? all[game] : [];
+    list.push(entry);
+    list.sort((a, b) => b.score - a.score);
+    all[game] = list.slice(0, 10);
+    try {
+      localStorage.setItem(LOCAL_HS_KEY, JSON.stringify(all));
+    } catch {
+      // ignore
+    }
+    return all;
+  }
+
+  function escapeText(str) {
+    return String(str)
+      .replace(/&/g, "&amp;")
+      .replace(/</g, "&lt;")
+      .replace(/>/g, "&gt;");
+  }
+
+  function renderHighscores() {
+    if (!hsListEl) return;
+    const list = cachedScores[activeHsGame] || [];
+    if (hsModeEl) {
+      hsModeEl.textContent = isGlobalHs
+        ? "Globale Bestenliste (alle Spieler)"
+        : "Lokale Bestenliste (dieses Gerät)";
+    }
+    if (!list.length) {
+      hsListEl.innerHTML = `<p class="panel-sub">Noch keine Einträge für dieses Spiel.</p>`;
+      return;
+    }
+    hsListEl.innerHTML = list
+      .map((entry, idx) => {
+        const svg = window.LernweltEconomy?.getAvatarSvg?.(entry.avatar) || "";
+        return `<div class="highscore-row">
+          <div class="highscore-left">
+            <span class="highscore-rank">${idx + 1}.</span>
+            <span class="avatar-chip avatar-chip-sm">${svg}</span>
+            <strong>${escapeText(entry.name || "Lernender")}</strong>
+          </div>
+          <div class="highscore-right">
+            <span class="highscore-date">${escapeText(entry.date || "")}</span>
+            <span class="highscore-score">${Number(entry.score || 0)} Pkt.</span>
+          </div>
+        </div>`;
+      })
+      .join("");
+  }
+
+  async function fetchHighscores() {
+    try {
+      const res = await fetch("/api/highscore?game=all");
+      if (!res.ok) throw new Error("API unavailable");
+      const data = await res.json();
+      if (data.configured && data.scores) {
+        isGlobalHs = true;
+        cachedScores = data.scores;
+        renderHighscores();
+        return;
+      }
+    } catch {
+      // Fallback to local highscores (e.g. localhost without Wrangler or KV not bound)
+    }
+    isGlobalHs = false;
+    cachedScores = loadLocalHighscores();
+    renderHighscores();
+  }
+
+  async function submitHighscore(game, score) {
+    if (!score || score <= 0) return;
+    const player = window.LernweltEconomy?.getPlayer?.() || { name: "Lernender", avatar: "nova" };
+    const entry = {
+      game,
+      name: player.name,
+      avatar: player.avatar,
+      score: Math.floor(score),
+      date: new Date().toISOString().slice(0, 10),
+    };
+    const localAll = saveLocalHighscore(game, entry);
+    try {
+      const res = await fetch("/api/highscore", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(entry),
+      });
+      if (res.ok) {
+        const data = await res.json();
+        if (data.configured && Array.isArray(data.scores)) {
+          isGlobalHs = true;
+          cachedScores[game] = data.scores;
+          activeHsGame = game;
+          updateHsTabButtons();
+          renderHighscores();
+          return;
+        }
+      }
+    } catch {
+      // Fallback below
+    }
+    isGlobalHs = false;
+    cachedScores = localAll;
+    activeHsGame = game;
+    updateHsTabButtons();
+    renderHighscores();
+  }
+
+  function updateHsTabButtons() {
+    document.querySelectorAll("[data-hs-game]").forEach((btn) => {
+      btn.classList.toggle("is-active", btn.dataset.hsGame === activeHsGame);
+    });
+  }
+
+  document.querySelectorAll("[data-hs-game]").forEach((btn) => {
+    btn.addEventListener("click", () => {
+      activeHsGame = btn.dataset.hsGame;
+      updateHsTabButtons();
+      renderHighscores();
+    });
+  });
+
+  syncGoldUI();
+  fetchHighscores();
   }
 
   exitBtn?.addEventListener("click", stopActiveGame);
@@ -97,7 +237,147 @@
 
     introEl?.classList.add("hidden");
     mountEl.classList.remove("hidden");
-    syncGoldUI();
+    const LOCAL_HS_KEY = "learnings_local_highscores";
+  const hsListEl = document.getElementById("highscore-list");
+  const hsModeEl = document.getElementById("highscore-mode-label");
+  let activeHsGame = "snake";
+  let cachedScores = { snake: [], breakout: [], hextris: [] };
+  let isGlobalHs = false;
+
+  function loadLocalHighscores() {
+    try {
+      const raw = localStorage.getItem(LOCAL_HS_KEY);
+      if (raw) return JSON.parse(raw);
+    } catch {
+      // ignore
+    }
+    return { snake: [], breakout: [], hextris: [] };
+  }
+
+  function saveLocalHighscore(game, entry) {
+    const all = loadLocalHighscores();
+    const list = Array.isArray(all[game]) ? all[game] : [];
+    list.push(entry);
+    list.sort((a, b) => b.score - a.score);
+    all[game] = list.slice(0, 10);
+    try {
+      localStorage.setItem(LOCAL_HS_KEY, JSON.stringify(all));
+    } catch {
+      // ignore
+    }
+    return all;
+  }
+
+  function escapeText(str) {
+    return String(str)
+      .replace(/&/g, "&amp;")
+      .replace(/</g, "&lt;")
+      .replace(/>/g, "&gt;");
+  }
+
+  function renderHighscores() {
+    if (!hsListEl) return;
+    const list = cachedScores[activeHsGame] || [];
+    if (hsModeEl) {
+      hsModeEl.textContent = isGlobalHs
+        ? "Globale Bestenliste (alle Spieler)"
+        : "Lokale Bestenliste (dieses Gerät)";
+    }
+    if (!list.length) {
+      hsListEl.innerHTML = `<p class="panel-sub">Noch keine Einträge für dieses Spiel.</p>`;
+      return;
+    }
+    hsListEl.innerHTML = list
+      .map((entry, idx) => {
+        const svg = window.LernweltEconomy?.getAvatarSvg?.(entry.avatar) || "";
+        return `<div class="highscore-row">
+          <div class="highscore-left">
+            <span class="highscore-rank">${idx + 1}.</span>
+            <span class="avatar-chip avatar-chip-sm">${svg}</span>
+            <strong>${escapeText(entry.name || "Lernender")}</strong>
+          </div>
+          <div class="highscore-right">
+            <span class="highscore-date">${escapeText(entry.date || "")}</span>
+            <span class="highscore-score">${Number(entry.score || 0)} Pkt.</span>
+          </div>
+        </div>`;
+      })
+      .join("");
+  }
+
+  async function fetchHighscores() {
+    try {
+      const res = await fetch("/api/highscore?game=all");
+      if (!res.ok) throw new Error("API unavailable");
+      const data = await res.json();
+      if (data.configured && data.scores) {
+        isGlobalHs = true;
+        cachedScores = data.scores;
+        renderHighscores();
+        return;
+      }
+    } catch {
+      // Fallback to local highscores (e.g. localhost without Wrangler or KV not bound)
+    }
+    isGlobalHs = false;
+    cachedScores = loadLocalHighscores();
+    renderHighscores();
+  }
+
+  async function submitHighscore(game, score) {
+    if (!score || score <= 0) return;
+    const player = window.LernweltEconomy?.getPlayer?.() || { name: "Lernender", avatar: "nova" };
+    const entry = {
+      game,
+      name: player.name,
+      avatar: player.avatar,
+      score: Math.floor(score),
+      date: new Date().toISOString().slice(0, 10),
+    };
+    const localAll = saveLocalHighscore(game, entry);
+    try {
+      const res = await fetch("/api/highscore", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(entry),
+      });
+      if (res.ok) {
+        const data = await res.json();
+        if (data.configured && Array.isArray(data.scores)) {
+          isGlobalHs = true;
+          cachedScores[game] = data.scores;
+          activeHsGame = game;
+          updateHsTabButtons();
+          renderHighscores();
+          return;
+        }
+      }
+    } catch {
+      // Fallback below
+    }
+    isGlobalHs = false;
+    cachedScores = localAll;
+    activeHsGame = game;
+    updateHsTabButtons();
+    renderHighscores();
+  }
+
+  function updateHsTabButtons() {
+    document.querySelectorAll("[data-hs-game]").forEach((btn) => {
+      btn.classList.toggle("is-active", btn.dataset.hsGame === activeHsGame);
+    });
+  }
+
+  document.querySelectorAll("[data-hs-game]").forEach((btn) => {
+    btn.addEventListener("click", () => {
+      activeHsGame = btn.dataset.hsGame;
+      updateHsTabButtons();
+      renderHighscores();
+    });
+  });
+
+  syncGoldUI();
+  fetchHighscores();
 
     if (pendingGame === "snake") cleanupCurrent = startSnake();
     else if (pendingGame === "breakout") cleanupCurrent = startBreakout();
@@ -178,6 +458,7 @@
     let food = randomFood();
     let score = 0;
     let over = false;
+    let submitted = false;
 
     function randomFood() {
       while (true) {
@@ -210,6 +491,10 @@
         snake.some((s) => s.x === head.x && s.y === head.y)
       ) {
         over = true;
+        if (!submitted) {
+          submitted = true;
+          submitHighscore("snake", score);
+        }
         draw();
         return;
       }
@@ -284,6 +569,7 @@
     let lives = 3;
     let score = 0;
     let status = "playing";
+    let submitted = false;
 
     const rows = 4;
     const cols = 6;
@@ -367,6 +653,11 @@
         }
       }
 
+      if (status !== "playing" && !submitted) {
+        submitted = true;
+        submitHighscore("breakout", score);
+      }
+
       metaEl.textContent =
         status === "won"
           ? `Gewonnen! Punkte: ${score}`
@@ -443,6 +734,7 @@
     let pulseScale = 1;
     let score = 0;
     let over = false;
+    let submitted = false;
     let spawnTimer = 0;
 
     function rotate(delta) {
@@ -600,6 +892,10 @@
             }
             if (lanes[targetSide].length > maxStack) {
               over = true;
+              if (!submitted) {
+                submitted = true;
+                submitHighscore("hextris", score);
+              }
             }
           }
         }
@@ -699,5 +995,145 @@
     };
   }
 
+  const LOCAL_HS_KEY = "learnings_local_highscores";
+  const hsListEl = document.getElementById("highscore-list");
+  const hsModeEl = document.getElementById("highscore-mode-label");
+  let activeHsGame = "snake";
+  let cachedScores = { snake: [], breakout: [], hextris: [] };
+  let isGlobalHs = false;
+
+  function loadLocalHighscores() {
+    try {
+      const raw = localStorage.getItem(LOCAL_HS_KEY);
+      if (raw) return JSON.parse(raw);
+    } catch {
+      // ignore
+    }
+    return { snake: [], breakout: [], hextris: [] };
+  }
+
+  function saveLocalHighscore(game, entry) {
+    const all = loadLocalHighscores();
+    const list = Array.isArray(all[game]) ? all[game] : [];
+    list.push(entry);
+    list.sort((a, b) => b.score - a.score);
+    all[game] = list.slice(0, 10);
+    try {
+      localStorage.setItem(LOCAL_HS_KEY, JSON.stringify(all));
+    } catch {
+      // ignore
+    }
+    return all;
+  }
+
+  function escapeText(str) {
+    return String(str)
+      .replace(/&/g, "&amp;")
+      .replace(/</g, "&lt;")
+      .replace(/>/g, "&gt;");
+  }
+
+  function renderHighscores() {
+    if (!hsListEl) return;
+    const list = cachedScores[activeHsGame] || [];
+    if (hsModeEl) {
+      hsModeEl.textContent = isGlobalHs
+        ? "Globale Bestenliste (alle Spieler)"
+        : "Lokale Bestenliste (dieses Gerät)";
+    }
+    if (!list.length) {
+      hsListEl.innerHTML = `<p class="panel-sub">Noch keine Einträge für dieses Spiel.</p>`;
+      return;
+    }
+    hsListEl.innerHTML = list
+      .map((entry, idx) => {
+        const svg = window.LernweltEconomy?.getAvatarSvg?.(entry.avatar) || "";
+        return `<div class="highscore-row">
+          <div class="highscore-left">
+            <span class="highscore-rank">${idx + 1}.</span>
+            <span class="avatar-chip avatar-chip-sm">${svg}</span>
+            <strong>${escapeText(entry.name || "Lernender")}</strong>
+          </div>
+          <div class="highscore-right">
+            <span class="highscore-date">${escapeText(entry.date || "")}</span>
+            <span class="highscore-score">${Number(entry.score || 0)} Pkt.</span>
+          </div>
+        </div>`;
+      })
+      .join("");
+  }
+
+  async function fetchHighscores() {
+    try {
+      const res = await fetch("/api/highscore?game=all");
+      if (!res.ok) throw new Error("API unavailable");
+      const data = await res.json();
+      if (data.configured && data.scores) {
+        isGlobalHs = true;
+        cachedScores = data.scores;
+        renderHighscores();
+        return;
+      }
+    } catch {
+      // Fallback to local highscores (e.g. localhost without Wrangler or KV not bound)
+    }
+    isGlobalHs = false;
+    cachedScores = loadLocalHighscores();
+    renderHighscores();
+  }
+
+  async function submitHighscore(game, score) {
+    if (!score || score <= 0) return;
+    const player = window.LernweltEconomy?.getPlayer?.() || { name: "Lernender", avatar: "nova" };
+    const entry = {
+      game,
+      name: player.name,
+      avatar: player.avatar,
+      score: Math.floor(score),
+      date: new Date().toISOString().slice(0, 10),
+    };
+    const localAll = saveLocalHighscore(game, entry);
+    try {
+      const res = await fetch("/api/highscore", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(entry),
+      });
+      if (res.ok) {
+        const data = await res.json();
+        if (data.configured && Array.isArray(data.scores)) {
+          isGlobalHs = true;
+          cachedScores[game] = data.scores;
+          activeHsGame = game;
+          updateHsTabButtons();
+          renderHighscores();
+          return;
+        }
+      }
+    } catch {
+      // Fallback below
+    }
+    isGlobalHs = false;
+    cachedScores = localAll;
+    activeHsGame = game;
+    updateHsTabButtons();
+    renderHighscores();
+  }
+
+  function updateHsTabButtons() {
+    document.querySelectorAll("[data-hs-game]").forEach((btn) => {
+      btn.classList.toggle("is-active", btn.dataset.hsGame === activeHsGame);
+    });
+  }
+
+  document.querySelectorAll("[data-hs-game]").forEach((btn) => {
+    btn.addEventListener("click", () => {
+      activeHsGame = btn.dataset.hsGame;
+      updateHsTabButtons();
+      renderHighscores();
+    });
+  });
+
   syncGoldUI();
+  fetchHighscores();
 })();
