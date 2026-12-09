@@ -1,0 +1,141 @@
+---
+layout: layouts/base.njk
+---
+{% set topicId = topicId or page.fileSlug %}
+
+<nav class="breadcrumbs no-print" aria-label="Breadcrumb">
+  <a href="/">Start</a>
+  <span>/</span>
+  <a href="/content/{{ klasse }}/">{{ klasseTitle }}</a>
+  <span>/</span>
+  <a href="/content/{{ klasse }}/{{ fach }}/">{{ fachTitle }}</a>
+  <span>/</span>
+  <span>{{ title }}</span>
+</nav>
+
+<header class="page-header no-print">
+  <div class="topic-row-meta">
+    <span class="kind-badge kind-{{ kind or 'lektion' }}">{{ kind | kindLabel }}</span>
+    {% if duration %}<span class="duration-badge">{{ duration }}</span>{% endif %}
+  </div>
+  <h1>{{ title }}</h1>
+  {% if description %}<p>{{ description }}</p>{% endif %}
+</header>
+
+<div class="lesson-layout" data-topic-page data-topic-id="{{ topicId }}" data-topic-kind="{{ kind or 'lektion' }}">
+  {% if content and content.trim() != "" %}
+    <section class="panel explanation-panel no-print">
+      <div class="panel-head">
+        <h2>Erklärung</h2>
+      </div>
+      <div class="prose">
+        {{ content | safe }}
+      </div>
+    </section>
+  {% endif %}
+
+  {% if flashcards and flashcards.length > 0 %}
+    <section class="panel flashcards-panel">
+      <div class="panel-head no-print">
+        <div>
+          <h2>Lernkarten ({{ flashcards.length }})</h2>
+          <p class="panel-sub">Klicke auf eine Karte, um die Lösung anzuzeigen, oder drucke alle Karten aus.</p>
+        </div>
+        <button id="print-cards-btn" class="btn btn-secondary btn-sm" type="button">Lernkarten drucken</button>
+      </div>
+
+      <div class="flashcard-stage no-print" id="flashcard-stage">
+        <button type="button" class="flashcard" id="active-flashcard" aria-live="polite">
+          <span class="flashcard-side-label" id="flashcard-side-label">Frage</span>
+          <span class="flashcard-body" id="flashcard-body"></span>
+          <span class="flashcard-hint">Zum Umdrehen klicken</span>
+        </button>
+        <div class="flashcard-controls">
+          <button type="button" class="btn btn-secondary btn-sm" id="prev-card-btn">← Vorherige</button>
+          <span class="flashcard-counter" id="flashcard-counter">1 / {{ flashcards.length }}</span>
+          <button type="button" class="btn btn-secondary btn-sm" id="next-card-btn">Nächste →</button>
+        </div>
+      </div>
+
+      <!-- Druckansicht für Lernkarten -->
+      <div class="print-only">
+        <h1 class="print-title">{{ fachTitle }} · {{ title }} – Lernkarten</h1>
+        <div class="print-cards-grid">
+          {% for card in flashcards %}
+            <div class="print-card">
+              <div class="print-card-front">
+                <span class="print-card-label">Frage {{ loop.index }}</span>
+                <p>{{ card.front }}</p>
+              </div>
+              <div class="print-card-back">
+                <span class="print-card-label">Antwort</span>
+                <p>{{ card.back }}</p>
+              </div>
+            </div>
+          {% endfor %}
+        </div>
+      </div>
+
+      <script type="application/json" id="flashcards-data">{{ flashcards | json | safe }}</script>
+    </section>
+  {% endif %}
+
+  {% if h5p %}
+    <section class="panel h5p-panel no-print">
+      <div class="panel-head">
+        <h2>Interaktive Übung (H5P)</h2>
+      </div>
+      <div id="h5p-container" data-h5p-path="{{ h5p }}">Lade interaktive Übung...</div>
+    </section>
+  {% endif %}
+
+  {% if questions and questions.length > 0 %}
+    <section class="panel quiz-panel no-print" id="quiz-panel">
+      <div class="panel-head">
+        <div>
+          <h2>{% if kind == "klassenarbeit" %}Probe-Klassenarbeit{% elif kind == "wiederholung" %}Wiederholungstest{% else %}Übungsaufgaben{% endif %}</h2>
+          <p class="panel-sub" id="quiz-progress-text">Aufgabe 1 von {{ questions.length }}</p>
+        </div>
+        {% if kind == "klassenarbeit" and durationMinutes %}
+          <span class="timer-badge" id="exam-timer" data-minutes="{{ durationMinutes }}">Restzeit: {{ durationMinutes }}:00</span>
+        {% endif %}
+      </div>
+
+      <div class="progress-track">
+        <div class="progress-fill" id="quiz-progress-fill"></div>
+      </div>
+
+      <div id="quiz-stage" class="quiz-stage">
+        <div class="question-meta" id="question-topic"></div>
+        <h3 class="question-text" id="question-text"></h3>
+        <div id="question-hint-box" class="hint-box hidden"></div>
+        <div id="answer-area" class="answer-area"></div>
+        <div id="feedback-box" class="feedback-box hidden" aria-live="polite"></div>
+        <div class="question-actions">
+          <button id="hint-btn" class="btn btn-ghost hidden" type="button">Hinweis anzeigen</button>
+          <button id="next-btn" class="btn btn-primary hidden" type="button">Nächste Aufgabe →</button>
+        </div>
+      </div>
+
+      <div id="quiz-summary" class="quiz-summary hidden">
+        <h3 id="summary-title">Auswertung</h3>
+        <div class="summary-stats">
+          <div class="summary-stat">
+            <span class="summary-num" id="summary-correct">0 / 0</span>
+            <span class="summary-label">Richtig gelöst</span>
+          </div>
+          <div class="summary-stat">
+            <span class="summary-num" id="summary-earned">+0</span>
+            <span class="summary-label">Punkte erhalten</span>
+          </div>
+        </div>
+        <div class="summary-actions">
+          <button id="retry-quiz-btn" class="btn btn-secondary" type="button">Nochmal bearbeiten</button>
+          <a href="/content/{{ klasse }}/{{ fach }}/" class="btn btn-primary">Zurück zu {{ fachTitle }}</a>
+        </div>
+      </div>
+
+      <script type="application/json" id="questions-data">{{ questions | json | safe }}</script>
+    </section>
+  {% endif %}
+</div>

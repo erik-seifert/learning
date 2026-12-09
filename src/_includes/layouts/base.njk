@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>{{ title }} · Lernplattform</title>
+  <link rel="stylesheet" href="/assets/css/styles.css">
+</head>
+<body>
+  <header class="topbar no-print">
+    <div class="topbar-inner">
+      <a href="/" class="brand" aria-label="Zur Startseite">
+        <span class="brand-mark">LP</span>
+        <span class="brand-text">
+          <span class="brand-title">Lernplattform</span>
+          <span class="brand-sub">Ab Klasse 8</span>
+        </span>
+      </a>
+
+      <div class="stats-bar" aria-live="polite">
+        <div class="stat-pill" title="Gesamtpunkte (im Cookie gespeichert)">
+          <span class="stat-key">Punkte</span>
+          <strong id="total-points">0</strong>
+        </div>
+        <div class="stat-pill" title="Punkte in dieser Sitzung">
+          <span class="stat-key">Heute</span>
+          <strong id="session-points">0</strong>
+        </div>
+        <div class="stat-pill" title="Aktuelle Serie richtiger Antworten">
+          <span class="stat-key">Serie</span>
+          <strong id="current-streak">0</strong>
+        </div>
+        <button id="profile-btn" class="icon-btn" type="button" title="Profil &amp; Speicherstand" aria-label="Profil öffnen">
+          Profil
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    {{ content | safe }}
+  </main>
+
+  <dialog id="profile-dialog" class="dialog no-print">
+    <form method="dialog" class="dialog-content">
+      <div class="dialog-header">
+        <h3>Profil &amp; Lernstand</h3>
+        <button class="icon-btn" type="submit" aria-label="Schließen">✕</button>
+      </div>
+      <div class="dialog-body">
+        <label class="field-label" for="player-name-input">Name</label>
+        <div class="input-row">
+          <input id="player-name-input" type="text" maxlength="24" placeholder="Name eingeben">
+          <button id="save-name-btn" class="btn btn-primary" type="button">Speichern</button>
+        </div>
+        <p class="storage-info" id="storage-info"></p>
+        <div class="dialog-actions">
+          <button id="reset-progress-btn" class="btn btn-danger" type="button">Lernstand zurücksetzen</button>
+        </div>
+      </div>
+    </form>
+  </dialog>
+
+  <script src="/assets/js/app.js"></script>
+</body>
+</html>

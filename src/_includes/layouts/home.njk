@@ -1,0 +1,41 @@
+---
+layout: layouts/base.njk
+---
+<section class="hero-card">
+  <div>
+    <span class="eyebrow">Übersicht</span>
+    <h1>Willkommen zurück, <span id="player-name-display">Lernender</span></h1>
+    <p class="hero-lead">Wähle deine Klassenstufe. Alle Lektionen sind kompakt aufgebaut (max. 15 Minuten) und enthalten Erklärungen, Lernkarten und Tests.</p>
+  </div>
+  <div class="hero-summary">
+    <div class="hero-summary-row">
+      <span>Gelöste Aufgaben</span>
+      <strong id="total-solved-count">0</strong>
+    </div>
+    <div class="hero-summary-row">
+      <span>Abgeschlossene Themen</span>
+      <strong id="total-completed-topics">0</strong>
+    </div>
+  </div>
+</section>
+
+<section class="section">
+  <div class="section-head">
+    <h2>Klassenstufen</h2>
+  </div>
+  <div class="card-grid">
+    {% for k in collections.klassen %}
+      {% set faecherCount = (collections.faecher | byKlasse(k.data.klasse)).length %}
+      {% set themenCount = (collections.themen | byKlasse(k.data.klasse)).length %}
+      <a href="{{ k.url }}" class="nav-card">
+        <div class="nav-card-top">
+          <span class="tag">{{ faecherCount }} Fächer</span>
+          <span class="tag tag-muted">{{ themenCount }} Einheiten</span>
+        </div>
+        <h3>{{ k.data.title }}</h3>
+        <p>{{ k.data.description }}</p>
+        <span class="nav-card-cta">Fächer öffnen →</span>
+      </a>
+    {% endfor %}
+  </div>
+</section>

@@ -1,0 +1,28 @@
+---
+layout: layouts/base.njk
+---
+<nav class="breadcrumbs" aria-label="Breadcrumb">
+  <a href="/">Start</a>
+  <span>/</span>
+  <span>{{ title }}</span>
+</nav>
+
+<header class="page-header">
+  <h1>{{ title }}</h1>
+  {% if description %}<p>{{ description }}</p>{% endif %}
+</header>
+
+<section class="card-grid">
+  {% for f in collections.faecher | byKlasse(klasse) %}
+    {% set items = collections.themen | byFach(klasse, f.data.fach) %}
+    <a href="{{ f.url }}" class="nav-card">
+      <div class="nav-card-top">
+        <span class="tag">{{ f.data.shortCode or f.data.title }}</span>
+        <span class="tag tag-muted">{{ items.length }} Einheiten</span>
+      </div>
+      <h3>{{ f.data.title }}</h3>
+      <p>{{ f.data.description }}</p>
+      <span class="nav-card-cta">Themen ansehen →</span>
+    </a>
+  {% endfor %}
+</section>

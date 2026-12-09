@@ -3,13 +3,11 @@ set -euo pipefail
 
 cd "$(dirname "$0")"
 
-echo "1/3 Kurse validieren..."
-python3 scripts/validate_courses.py
+echo "1/3 Inhalte validieren..."
+python3 scripts/validate_content.py
 
 if ! git remote get-url origin >/dev/null 2>&1; then
   echo "FEHLER: Kein Git-Remote 'origin' konfiguriert."
-  echo "Bitte zuerst setzen mit:"
-  echo "  git remote add origin <DEINE_GITHUB_REPO_URL>"
   exit 1
 fi
 
@@ -22,6 +20,6 @@ else
   git commit -m "$COMMIT_MSG"
 fi
 
-echo "3/3 Zu GitHub pushen (löst GitHub Actions Deploy auf Cloudflare Pages aus)..."
+echo "3/3 Zu GitHub pushen (löst Eleventy-Build & Cloudflare-Deploy aus)..."
 git push -u origin main
-echo "Fertig! Den Deploy-Status siehst du auf GitHub unter 'Actions'."
+echo "Fertig! Den Build- & Deploy-Status siehst du auf GitHub unter 'Actions'."

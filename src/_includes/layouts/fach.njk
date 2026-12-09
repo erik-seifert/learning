@@ -1,0 +1,45 @@
+---
+layout: layouts/base.njk
+---
+<nav class="breadcrumbs" aria-label="Breadcrumb">
+  <a href="/">Start</a>
+  <span>/</span>
+  <a href="/content/{{ klasse }}/">{{ klasseTitle }}</a>
+  <span>/</span>
+  <span>{{ title }}</span>
+</nav>
+
+<header class="page-header">
+  <h1>{{ title }}</h1>
+  {% if description %}<p>{{ description }}</p>{% endif %}
+</header>
+
+{% set allItems = collections.themen | byFach(klasse, fach) %}
+
+<section class="topic-list" data-topic-list>
+  {% for item in allItems %}
+    {% set qCount = item.data.questions.length if item.data.questions else 0 %}
+    <a href="{{ item.url }}" class="topic-row" data-topic-id="{{ item.data.topicId or item.fileSlug }}" data-total-questions="{{ qCount }}">
+      <div class="topic-row-main">
+        <div class="topic-row-meta">
+          <span class="kind-badge kind-{{ item.data.kind or 'lektion' }}">{{ item.data.kind | kindLabel }}</span>
+          {% if item.data.duration %}
+            <span class="duration-badge">{{ item.data.duration }}</span>
+          {% endif %}
+          {% if item.data.h5p %}
+            <span class="tag tag-muted">H5P</span>
+          {% endif %}
+          {% if item.data.flashcards and item.data.flashcards.length > 0 %}
+            <span class="tag tag-muted">{{ item.data.flashcards.length }} Lernkarten</span>
+          {% endif %}
+        </div>
+        <h3>{{ item.data.title }}</h3>
+        {% if item.data.description %}<p>{{ item.data.description }}</p>{% endif %}
+      </div>
+      <div class="topic-row-side">
+        <span class="topic-status" data-topic-status>Offen</span>
+        <span class="topic-arrow">→</span>
+      </div>
+    </a>
+  {% endfor %}
+</section>
