@@ -460,10 +460,53 @@
     document.head.appendChild(script);
   }
 
+  function initTopicTabs() {
+    const tabButtons = document.querySelectorAll("[data-tab-target]");
+    const panels = document.querySelectorAll("[data-tab-panel]");
+    const jumpButtons = document.querySelectorAll("[data-tab-jump]");
+    if (!tabButtons.length || !panels.length) return;
+
+    function activateTab(targetName, updateHash = true) {
+      let found = false;
+      tabButtons.forEach((btn) => {
+        const match = btn.dataset.tabTarget === targetName;
+        btn.classList.toggle("is-active", match);
+        btn.setAttribute("aria-selected", match ? "true" : "false");
+        if (match) found = true;
+      });
+      if (!found) return;
+
+      panels.forEach((panel) => {
+        panel.classList.toggle("hidden", panel.dataset.tabPanel !== targetName);
+      });
+
+      if (updateHash) {
+        history.replaceState(null, "", `#${targetName}`);
+      }
+    }
+
+    tabButtons.forEach((btn) => {
+      btn.addEventListener("click", () => activateTab(btn.dataset.tabTarget));
+    });
+
+    jumpButtons.forEach((btn) => {
+      btn.addEventListener("click", () => {
+        activateTab(btn.dataset.tabJump);
+        window.scrollTo({ top: 0, behavior: "smooth" });
+      });
+    });
+
+    const initialHash = window.location.hash.replace("#", "");
+    if (initialHash) {
+      activateTab(initialHash, false);
+    }
+  }
+
   renderHeaderStats();
   initProfileModal();
   initHomeStats();
   initTopicListStatuses();
+  initTopicTabs();
   initFlashcards();
   initQuiz();
   initH5P();

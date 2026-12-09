@@ -2,6 +2,10 @@
 layout: layouts/base.njk
 ---
 {% set topicId = topicId or page.fileSlug %}
+{% set hasExplanation = content and content.trim() != "" %}
+{% set hasFlashcards = flashcards and flashcards.length > 0 %}
+{% set hasQuestions = questions and questions.length > 0 %}
+{% set hasH5P = h5p %}
 
 <nav class="breadcrumbs no-print" aria-label="Breadcrumb">
   <a href="/">Start</a>
@@ -23,19 +27,50 @@ layout: layouts/base.njk
 </header>
 
 <div class="lesson-layout" data-topic-page data-topic-id="{{ topicId }}" data-topic-kind="{{ kind or 'lektion' }}">
-  {% if content and content.trim() != "" %}
-    <section class="panel explanation-panel no-print">
+  <nav class="topic-tabs no-print" role="tablist" aria-label="Bereiche dieser Lektion">
+    {% if hasExplanation %}
+      <button type="button" class="topic-tab is-active" role="tab" aria-selected="true" data-tab-target="erklaerung">
+        Erklärung
+      </button>
+    {% endif %}
+    {% if hasFlashcards %}
+      <button type="button" class="topic-tab{% if not hasExplanation %} is-active{% endif %}" role="tab" aria-selected="{{ 'false' if hasExplanation else 'true' }}" data-tab-target="lernkarten">
+        Lernkarten <span class="tab-count">{{ flashcards.length }}</span>
+      </button>
+    {% endif %}
+    {% if hasQuestions %}
+      <button type="button" class="topic-tab{% if not hasExplanation and not hasFlashcards %} is-active{% endif %}" role="tab" aria-selected="{{ 'false' if (hasExplanation or hasFlashcards) else 'true' }}" data-tab-target="test">
+        {% if kind == "klassenarbeit" %}Klassenarbeit{% elif kind == "wiederholung" %}Test{% else %}Übungen{% endif %}
+        <span class="tab-count">{{ questions.length }}</span>
+      </button>
+    {% endif %}
+    {% if hasH5P %}
+      <button type="button" class="topic-tab" role="tab" aria-selected="false" data-tab-target="h5p">
+        H5P-Übung
+      </button>
+    {% endif %}
+  </nav>
+
+  {% if hasExplanation %}
+    <section class="panel explanation-panel no-print" data-tab-panel="erklaerung">
       <div class="panel-head">
         <h2>Erklärung</h2>
       </div>
       <div class="prose">
         {{ content | safe }}
       </div>
+      <div class="tab-footer-nav">
+        {% if hasFlashcards %}
+          <button type="button" class="btn btn-primary" data-tab-jump="lernkarten">Weiter zu den Lernkarten →</button>
+        {% elif hasQuestions %}
+          <button type="button" class="btn btn-primary" data-tab-jump="test">Weiter zu den Aufgaben →</button>
+        {% endif %}
+      </div>
     </section>
   {% endif %}
 
-  {% if flashcards and flashcards.length > 0 %}
-    <section class="panel flashcards-panel">
+  {% if hasFlashcards %}
+    <section class="panel flashcards-panel{% if hasExplanation %} hidden{% endif %}" data-tab-panel="lernkarten">
       <div class="panel-head no-print">
         <div>
           <h2>Lernkarten ({{ flashcards.length }})</h2>
@@ -56,6 +91,12 @@ layout: layouts/base.njk
           <button type="button" class="btn btn-secondary btn-sm" id="next-card-btn">Nächste →</button>
         </div>
       </div>
+
+      {% if hasQuestions %}
+        <div class="tab-footer-nav no-print">
+          <button type="button" class="btn btn-primary" data-tab-jump="test">Weiter zu den Aufgaben →</button>
+        </div>
+      {% endif %}
 
       <!-- Druckansicht für Lernkarten -->
       <div class="print-only">
@@ -80,8 +121,8 @@ layout: layouts/base.njk
     </section>
   {% endif %}
 
-  {% if h5p %}
-    <section class="panel h5p-panel no-print">
+  {% if hasH5P %}
+    <section class="panel h5p-panel no-print hidden" data-tab-panel="h5p">
       <div class="panel-head">
         <h2>Interaktive Übung (H5P)</h2>
       </div>
@@ -89,8 +130,8 @@ layout: layouts/base.njk
     </section>
   {% endif %}
 
-  {% if questions and questions.length > 0 %}
-    <section class="panel quiz-panel no-print" id="quiz-panel">
+  {% if hasQuestions %}
+    <section class="panel quiz-panel no-print{% if hasExplanation or hasFlashcards %} hidden{% endif %}" id="quiz-panel" data-tab-panel="test">
       <div class="panel-head">
         <div>
           <h2>{% if kind == "klassenarbeit" %}Probe-Klassenarbeit{% elif kind == "wiederholung" %}Wiederholungstest{% else %}Übungsaufgaben{% endif %}</h2>
