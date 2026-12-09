@@ -11,9 +11,9 @@ themaTitle: Lineare Funktionen
 kind: wiederholung
 duration: 10 Min.
 order: 10
-generator: linear-functions-terme
+generator: linear-functions
 title: "Übungsaufgaben über alle Kurse"
-description: Zufallsgestütztes Training über Kurs 1 bis Kurs 3 – bei jedem Durchlauf neue Aufgaben.
+description: Zufallsgestütztes Training zu Linearen Funktionen (Kurs 1 bis Kurs 3) – bei jedem Durchlauf neue Aufgaben.
 questions:
   - id: placeholder
     type: input

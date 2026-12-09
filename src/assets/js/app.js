@@ -257,19 +257,7 @@
   }
 
   const GENERATORS = {
-    "linear-functions-terme": () => {
-      const a = nonZeroInt(2, 6);
-      const b = nonZeroInt(-5, 5);
-      const xVal = randInt(-3, 5);
-      const yVal = randInt(-3, 5);
-      const termAns = a * xVal + b * yVal;
-
-      const eqA = nonZeroInt(2, 5);
-      const eqX = randInt(-4, 6);
-      const eqB = nonZeroInt(-8, 8);
-      const eqC = eqA * eqX + eqB;
-      const eqBStr = eqB >= 0 ? `+ ${eqB}` : `- ${Math.abs(eqB)}`;
-
+    "linear-functions": () => {
       const m1 = nonZeroInt(-4, 4);
       const b1 = randInt(-6, 6);
       const fxX = randInt(-3, 4);
@@ -286,8 +274,21 @@
       const y2 = y1 + m3 * dx;
 
       const m4 = nonZeroInt(-4, 4);
+      const px = randInt(1, 4);
+      const b4 = randInt(-6, 6);
+      const py = m4 * px + b4;
+
+      const m5 = nonZeroInt(-4, 4);
       const xZero = nonZeroInt(-5, 5);
-      const b4 = -m4 * xZero;
+      const b5 = -m5 * xZero;
+
+      const ms1 = nonZeroInt(1, 4);
+      const dm = nonZeroInt(1, 3);
+      const ms2 = ms1 - dm; // ms1 != ms2 guaranteed
+      const xs = randInt(-3, 4);
+      const bs1 = randInt(-5, 5);
+      const ys = ms1 * xs + bs1;
+      const bs2 = ys - ms2 * xs;
 
       return [
         {
@@ -295,39 +296,17 @@
           isGenerated: true,
           type: "input",
           inputType: "number",
-          topic: "Zufall · Terme",
-          prompt: `Berechne den Termwert ${a}x ${b >= 0 ? "+ " + b : "- " + Math.abs(b)}y für x = ${xVal} und y = ${yVal}.`,
-          answer: String(termAns),
-          hint: `Setze ein: ${a}·(${xVal}) + (${b})·(${yVal}).`,
-          explanation: `${a * xVal} + (${b * yVal}) = ${termAns}.`,
-        },
-        {
-          id: "gen-2",
-          isGenerated: true,
-          type: "input",
-          inputType: "number",
-          topic: "Zufall · Lineare Gleichung",
-          prompt: `Löse nach x auf: ${eqA}x ${eqBStr} = ${eqC}.`,
-          answer: String(eqX),
-          hint: `Bringe ${eqBStr} auf die rechte Seite und teile durch ${eqA}.`,
-          explanation: `${eqA}x = ${eqC - eqB} ⇒ x = ${eqX}.`,
-        },
-        {
-          id: "gen-3",
-          isGenerated: true,
-          type: "input",
-          inputType: "number",
-          topic: "Zufall · Funktionswert",
+          topic: "Kurs 1 · Funktionswert",
           prompt: `Berechne f(${fxX}) für ${formatLinear(m1, b1)}.`,
           answer: String(fxAns),
           hint: `Setze x = ${fxX} ein: ${m1}·(${fxX}) + (${b1}).`,
           explanation: `f(${fxX}) = ${fxAns}.`,
         },
         {
-          id: "gen-4",
+          id: "gen-2",
           isGenerated: true,
           type: "multiple-choice",
-          topic: "Zufall · m und b ablesen",
+          topic: "Kurs 1 · m und b ablesen",
           prompt: `Welche Steigung m und welchen y-Achsenabschnitt b hat ${formatLinear(m2, b2)}?`,
           options: [
             `m = ${m2}, b = ${b2}`,
@@ -339,26 +318,48 @@
           explanation: `Vor x steht m = ${m2}, die Konstante ist b = ${b2}.`,
         },
         {
-          id: "gen-5",
+          id: "gen-3",
           isGenerated: true,
           type: "input",
           inputType: "number",
-          topic: "Zufall · Steigung aus 2 Punkten",
+          topic: "Kurs 2 · Steigung aus 2 Punkten",
           prompt: `Berechne die Steigung m der Geraden durch P(${x1} | ${y1}) und Q(${x2} | ${y2}).`,
           answer: String(m3),
           hint: `Nutze m = (${y2} - (${y1})) / (${x2} - (${x1})).`,
           explanation: `m = ${y2 - y1} / ${dx} = ${m3}.`,
         },
         {
+          id: "gen-4",
+          isGenerated: true,
+          type: "input",
+          inputType: "number",
+          topic: "Kurs 2 · b bestimmen",
+          prompt: `Eine Gerade hat die Steigung m = ${m4} und geht durch P(${px} | ${py}). Wie lautet b?`,
+          answer: String(b4),
+          hint: `Setze in y = m·x + b ein: ${py} = ${m4}·${px} + b.`,
+          explanation: `${py} = ${m4 * px} + b ⇒ b = ${b4}.`,
+        },
+        {
+          id: "gen-5",
+          isGenerated: true,
+          type: "input",
+          inputType: "number",
+          topic: "Kurs 3 · Nullstelle",
+          prompt: `Berechne die Nullstelle von ${formatLinear(m5, b5)} (x-Wert).`,
+          answer: String(xZero),
+          hint: "Setze f(x) = 0 und löse nach x auf.",
+          explanation: `${m5}x ${b5 >= 0 ? "+ " + b5 : "- " + Math.abs(b5)} = 0 ⇒ x = ${xZero}.`,
+        },
+        {
           id: "gen-6",
           isGenerated: true,
           type: "input",
           inputType: "number",
-          topic: "Zufall · Nullstelle",
-          prompt: `Berechne die Nullstelle von ${formatLinear(m4, b4)} (x-Wert).`,
-          answer: String(xZero),
-          hint: `Setze f(x) = 0 und löse nach x auf.`,
-          explanation: `${m4}x ${b4 >= 0 ? "+ " + b4 : "- " + Math.abs(b4)} = 0 ⇒ x = ${xZero}.`,
+          topic: "Kurs 3 · Schnittpunkt",
+          prompt: `Bestimme die x-Koordinate des Schnittpunkts von ${formatLinear(ms1, bs1)} und g(x) = ${ms2}x ${bs2 >= 0 ? "+ " + bs2 : "- " + Math.abs(bs2)}.`,
+          answer: String(xs),
+          hint: "Setze f(x) = g(x) und löse nach x auf.",
+          explanation: `${dm}x = ${bs2 - bs1} ⇒ x = ${xs}.`,
         },
       ];
     },
