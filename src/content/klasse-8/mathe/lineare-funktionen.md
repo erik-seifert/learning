@@ -25,7 +25,7 @@ flashcards:
 questions:
   - id: lf-1
     type: multiple-choice
-    topic: Stufe 1 · Alltagsmodell
+    topic: Stufe 1 · Alltagsmodell (leicht)
     prompt: "Ein Roller-Verleih kostet 2 € Grundgebühr plus 0,50 € pro Minute (x). Welche Gleichung beschreibt die Gesamtkosten f(x)?"
     options:
       - "f(x) = 0,5x + 2"
@@ -36,7 +36,26 @@ questions:
     explanation: "Pro Minute kommen 0,50 € dazu (m = 0,5), gestartet wird bei 2 € (b = 2)."
   - id: lf-2
     type: multiple-choice
-    topic: Stufe 2 · Gleichung lesen
+    topic: Stufe 1 · Alltagsmodell (Abnahme)
+    prompt: "Eine 20 cm lange Kerze brennt pro Stunde um 2 cm ab. Welche Gleichung gibt die Höhe f(x) nach x Stunden an?"
+    options:
+      - "f(x) = 2x + 20"
+      - "f(x) = -2x + 20"
+      - "f(x) = 20x - 2"
+    answerIndex: 1
+    hint: "Weil die Kerze kürzer wird, ist die Steigung m negativ."
+    explanation: "Startwert b = 20, jede Stunde -2 cm ⇒ m = -2."
+  - id: lf-3
+    type: input
+    inputType: number
+    topic: Stufe 1 · Wert berechnen
+    prompt: "Berechne den Funktionswert f(4) für f(x) = 3x + 1."
+    answer: "13"
+    hint: "Setze x = 4 in die Gleichung ein: 3·4 + 1."
+    explanation: "f(4) = 3·4 + 1 = 13."
+  - id: lf-4
+    type: multiple-choice
+    topic: Stufe 2 · m und b ablesen
     prompt: "Welche Steigung m und welchen y-Achsenabschnitt b hat f(x) = -2x + 5?"
     options:
       - "m = -2, b = 5"
@@ -46,15 +65,41 @@ questions:
     answerIndex: 0
     hint: "Vergleiche mit f(x) = m·x + b."
     explanation: "Der Faktor vor x ist m = -2, die Konstante ist b = 5."
-  - id: lf-3
-    type: input
-    inputType: number
-    topic: Stufe 2 · Funktionswert
-    prompt: "Berechne f(3) für f(x) = 2x - 1."
-    answer: "5"
-    hint: "Setze x = 3 ein: 2·3 - 1."
-    explanation: "f(3) = 2·3 - 1 = 5."
-  - id: lf-4
+  - id: lf-5
+    type: multiple-choice
+    topic: Stufe 2 · Verlauf erkennen
+    prompt: "Wie verläuft die Gerade f(x) = -0,5x + 3 im Koordinatensystem?"
+    options:
+      - "Sie steigt von links nach rechts."
+      - "Sie fällt von links nach rechts."
+      - "Sie verläuft waagerecht."
+    answerIndex: 1
+    hint: "Achte auf das Vorzeichen der Steigung m = -0,5."
+    explanation: "Da m < 0 ist, fällt die Gerade."
+  - id: lf-6
+    type: multiple-choice
+    topic: Stufe 2 · y-Achsenabschnitt
+    prompt: "In welchem Punkt schneidet f(x) = 4x - 7 die y-Achse?"
+    options:
+      - "P(0 | 4)"
+      - "P(-7 | 0)"
+      - "P(0 | -7)"
+      - "P(4 | -7)"
+    answerIndex: 2
+    hint: "Auf der y-Achse ist immer x = 0."
+    explanation: "f(0) = 4·0 - 7 = -7 ⇒ P(0 | -7)."
+  - id: lf-7
+    type: multiple-choice
+    topic: Stufe 3 · Punktprobe
+    prompt: "Liegt der Punkt P(2 | 5) auf der Geraden f(x) = 3x - 1?"
+    options:
+      - "Ja, weil 3·2 - 1 = 5"
+      - "Nein, weil 3·2 - 1 = 6"
+      - "Nein, weil 3·5 - 1 = 14"
+    answerIndex: 0
+    hint: "Setze x = 2 in f(x) ein und prüfe, ob y = 5 herauskommt."
+    explanation: "f(2) = 3·2 - 1 = 5. Der Punkt liegt auf der Geraden."
+  - id: lf-8
     type: input
     inputType: number
     topic: Stufe 3 · Steigung aus 2 Punkten
@@ -62,18 +107,38 @@ questions:
     answer: "2"
     hint: "Nutze m = (y₂ - y₁) / (x₂ - x₁)."
     explanation: "m = (8 - 2) / (4 - 1) = 6 / 3 = 2."
-  - id: lf-5
-    type: multiple-choice
+  - id: lf-9
+    type: input
+    inputType: number
+    topic: Stufe 3 · Negative Steigung berechnen
+    prompt: "Eine Gerade geht durch A(0 | 5) und B(2 | 1). Wie groß ist die Steigung m?"
+    answer: "-2"
+    hint: "m = (1 - 5) / (2 - 0)."
+    explanation: "m = -4 / 2 = -2."
+  - id: lf-10
+    type: input
+    inputType: number
     topic: Stufe 4 · Nullstelle
-    prompt: "Wo schneidet f(x) = 3x - 6 die x-Achse?"
-    options:
-      - "x = -2"
-      - "x = 2"
-      - "x = 6"
-      - "x = 3"
-    answerIndex: 1
+    prompt: "Berechne die Nullstelle von f(x) = 3x - 6 (nur die x-Koordinate)."
+    answer: "2"
     hint: "Setze f(x) = 0: 3x - 6 = 0."
     explanation: "3x - 6 = 0 ⇒ 3x = 6 ⇒ x = 2."
+  - id: lf-11
+    type: input
+    inputType: number
+    topic: Stufe 4 · Nullstelle (negative Steigung)
+    prompt: "Wo schneidet f(x) = -2x + 10 die x-Achse? (x-Wert eingeben)"
+    answer: "5"
+    hint: "Löse -2x + 10 = 0."
+    explanation: "-2x + 10 = 0 ⇒ 10 = 2x ⇒ x = 5."
+  - id: lf-12
+    type: input
+    inputType: number
+    topic: Stufe 4 · Gleichung bestimmen (Profi)
+    prompt: "Eine Gerade hat die Steigung m = 2 und geht durch P(3 | 7). Wie lautet ihr y-Achsenabschnitt b?"
+    answer: "1"
+    hint: "Setze m = 2, x = 3 und y = 7 in y = m·x + b ein."
+    explanation: "7 = 2·3 + b ⇒ 7 = 6 + b ⇒ b = 1."
 ---
 
 <div class="step-block">
