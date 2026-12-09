@@ -648,6 +648,98 @@
     },
   };
 
+  function renderLinearVisual(v) {
+    const pts = [];
+    if (v.highlightPoint) pts.push(v.highlightPoint);
+    if (v.intersection) pts.push(v.intersection);
+    if (Array.isArray(v.slopePoints)) pts.push(...v.slopePoints);
+
+    const maxCoord = Math.max(
+      5,
+      ...pts.map((p) => Math.max(Math.abs(p.x), Math.abs(p.y)) + 1),
+      Math.abs(v.b || 0) + 1
+    );
+    const scale = 100 / maxCoord;
+    const toSvg = (x, y) => [x * scale, -y * scale];
+
+    const xMin = -maxCoord;
+    const xMax = maxCoord;
+    const [lx1, ly1] = toSvg(xMin, v.m * xMin + v.b);
+    const [lx2, ly2] = toSvg(xMax, v.m * xMax + v.b);
+
+    let extra = "";
+    if (v.secondLine) {
+      const [sx1, sy1] = toSvg(xMin, v.secondLine.m * xMin + v.secondLine.b);
+      const [sx2, sy2] = toSvg(xMax, v.secondLine.m * xMax + v.secondLine.b);
+      extra += `<line x1="${sx1}" y1="${sy1}" x2="${sx2}" y2="${sy2}" stroke="#7c3aed" stroke-width="2" />`;
+    }
+    if (Array.isArray(v.slopePoints) && v.slopePoints.length === 2) {
+      const [p1, p2] = v.slopePoints;
+      const [px1, py1] = toSvg(p1.x, p1.y);
+      const [px2, py2] = toSvg(p2.x, p2.y);
+      extra += `<polyline points="${px1},${py1} ${px2},${py1} ${px2},${py2}" fill="none" stroke="#15803d" stroke-width="1.8" stroke-dasharray="4 3" />`;
+      [p1, p2].forEach((p) => {
+        const [cx, cy] = toSvg(p.x, p.y);
+        extra += `<circle cx="${cx}" cy="${cy}" r="3.8" fill="#15803d" />`;
+        if (p.label) {
+          extra += `<text x="${cx + 5}" y="${cy - 5}" font-size="9" font-weight="bold" fill="#15803d">${p.label}</text>`;
+        }
+      });
+    }
+    const mark = v.intersection || v.highlightPoint;
+    if (mark) {
+      const [mx, my] = toSvg(mark.x, mark.y);
+      extra += `<circle cx="${mx}" cy="${my}" r="4.2" fill="#dc2626" />`;
+      if (mark.label) {
+        extra += `<text x="${mx + 6}" y="${my - 5}" font-size="9.5" font-weight="bold" fill="#dc2626">${mark.label}</text>`;
+      }
+    }
+
+    return `<svg viewBox="-115 -115 230 230" aria-label="Koordinatensystem zur Lösung">
+      <line x1="-110" y1="0" x2="110" y2="0" stroke="#94a3b8" stroke-width="1.2"/>
+      <line x1="0" y1="-110" x2="0" y2="110" stroke="#94a3b8" stroke-width="1.2"/>
+      <text x="102" y="10" font-size="8.5" fill="#64748b">x</text>
+      <text x="5" y="-101" font-size="8.5" fill="#64748b">y</text>
+      <line x1="${lx1}" y1="${ly1}" x2="${lx2}" y2="${ly2}" stroke="#1d4ed8" stroke-width="2.2"/>
+      ${extra}
+    </svg>`;
+  }
+
+  function renderMoleculeVisual(v) {
+    if (v.formula === "CO2") {
+      return `<svg viewBox="0 0 180 70" aria-label="CO2 Molekülmodell">
+        <circle cx="90" cy="35" r="16" fill="#334155"/>
+        <circle cx="58" cy="35" r="14" fill="#ef4444"/>
+        <circle cx="122" cy="35" r="14" fill="#ef4444"/>
+        <text x="85" y="39" font-size="10" fill="#fff" font-weight="bold">C</text>
+        <text x="54" y="39" font-size="10" fill="#fff" font-weight="bold">O</text>
+        <text x="118" y="39" font-size="10" fill="#fff" font-weight="bold">O</text>
+      </svg>`;
+    }
+    if (v.formula === "NH3") {
+      return `<svg viewBox="0 0 180 85" aria-label="NH3 Molekülmodell">
+        <circle cx="90" cy="34" r="16" fill="#2563eb"/>
+        <circle cx="66" cy="54" r="10" fill="#e2e8f0" stroke="#475569" stroke-width="1.5"/>
+        <circle cx="90" cy="60" r="10" fill="#e2e8f0" stroke="#475569" stroke-width="1.5"/>
+        <circle cx="114" cy="54" r="10" fill="#e2e8f0" stroke="#475569" stroke-width="1.5"/>
+        <text x="85" y="38" font-size="10" fill="#fff" font-weight="bold">N</text>
+      </svg>`;
+    }
+    return "";
+  }
+
+  function renderSolutionVisual(visual) {
+    if (!visual) return "";
+    let svg = "";
+    if (visual.type === "linear") svg = renderLinearVisual(visual);
+    if (visual.type === "molecule") svg = renderMoleculeVisual(visual);
+    if (!svg) return "";
+    const caption = visual.caption
+      ? `<div class="feedback-visual-caption">${visual.caption}</div>`
+      : "";
+    return `<div class="feedback-visual">${svg}${caption}</div>`;
+  }
+
   function initQuiz() {
     const dataEl = document.getElementById("questions-data");
     const topicPage = document.querySelector("[data-topic-page]");
@@ -950,6 +1042,9 @@
         resetStreak();
         feedbackBox.className = "feedback-box wrong";
         feedbackBox.textContent = `Nicht korrekt. Lösung: ${expectedText}${q.explanation ? " · " + q.explanation : ""}`;
+      }
+      if (q.visual) {
+        feedbackBox.insertAdjacentHTML("beforeend", renderSolutionVisual(q.visual));
       }
       feedbackBox.classList.remove("hidden");
       nextBtn.classList.remove("hidden");
