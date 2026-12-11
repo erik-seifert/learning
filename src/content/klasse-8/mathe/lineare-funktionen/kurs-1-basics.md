@@ -21,6 +21,10 @@ flashcards:
     back: "Der y-Achsenabschnitt b gibt den Startwert bei x = 0 an: P(0 | b)."
   - front: "Woran erkennt man, ob eine Gerade steigt, fällt oder waagerecht verläuft?"
     back: "m > 0: steigt · m < 0: fällt · m = 0: waagerecht"
+  - front: "Wann ist eine lineare Funktion direkt proportional (y = m·x)?"
+    back: "Wenn b = 0 gilt: Der Graph ist eine Ursprungsgerade durch (0 | 0) und der Quotient m = y / x ist für alle Wertepaare (x ≠ 0) konstant."
+  - front: "Wie prüft man anhand einer Wertetabelle, ob y = m·x vorliegt?"
+    back: "Man berechnet für jedes Wertepaar den Quotienten y / x. Nur wenn immer derselbe Wert m herauskommt (Quotientengleichheit), liegt y = m·x vor."
 questions:
   - id: k1-1
     type: multiple-choice
@@ -167,6 +171,64 @@ questions:
       - left: "f(x) = 5"
         right: "Waagerechte Gerade"
     explanation: "m > 0 steigt, m < 0 fällt, m = 0 ist waagerecht."
+  - id: k1-14
+    type: multiple-choice
+    topic: Proportionalität (y = m·x) · Modellannahme
+    prompt: "Ein Auto legt nach 1 Stunde 115 km und nach 2 Stunden 230 km zurück. Welche vereinfachende Annahme macht die Zuordnung Fahrzeit → Fahrstrecke direkt proportional?"
+    options:
+      - "Das Auto fährt mit vollkommen konstanter Geschwindigkeit (115 km/h) ohne Pausen, Staus oder Tempowechsel."
+      - "Das Auto beschleunigt in jeder Stunde um 115 km/h."
+      - "Das Auto startet bereits bei Kilometer 115."
+    answerIndex: 0
+    hint: "Bei einer direkt proportionalen Zuordnung gehört zur doppelten Zeit immer genau die doppelte Strecke – und zu 0 h genau 0 km."
+    explanation: "Nur bei gleichbleibender Geschwindigkeit (ohne Pausen/Stau) und Start bei 0 km gilt y = 115·x."
+  - id: k1-15
+    type: input
+    normalize: decimal
+    placeholder: "z. B. 2,37"
+    topic: Proportionalität · Wertetabelle aus Situation
+    prompt: "100 g Erdbeeren kosten 0,85 €. Wie viel Euro kosten 300 g bei direkt proportionalem Preis? (nur Zahl, z. B. 2,55)"
+    answer: "2,55"
+    acceptedAnswers:
+      - "2,55"
+      - "2.55"
+    hint: "300 g ist das Dreifache von 100 g → 3 · 0,85 €."
+    explanation: "3 · 0,85 € = 2,55 €."
+  - id: k1-16
+    type: multiple-choice
+    topic: Proportionalität · Wertetabelle prüfen
+    prompt: "Welche der folgenden Wertetabellen gehört zu einer direkt proportionalen Funktion y = m·x?"
+    options:
+      - "(1 | 2), (2 | 3), (3 | 4), (4 | 5)"
+      - "(1 | -0,5), (2 | -1), (4 | -2), (5 | -2,5)"
+      - "(0 | 3), (1 | 5), (2 | 7), (3 | 9)"
+    answerIndex: 1
+    hint: "Prüfe für jedes Paar den Quotienten y / x. Bei y = m·x muss er immer gleich sein!"
+    explanation: "Nur in Tabelle 2 ist y / x überall konstant gleich -0,5 ⇒ y = -0,5x. (Tabelle 1 ist y = x + 1, Tabelle 3 ist y = 2x + 3.)"
+    visual:
+      type: linear
+      m: -0.5
+      b: 0
+      highlightPoint:
+        x: 0
+        y: 0
+        label: "O(0|0)"
+      caption: "y = -0,5x geht durch den Ursprung (0|0)"
+  - id: k1-17
+    type: input
+    normalize: math-eq
+    placeholder: "z. B. y = 0,4x"
+    topic: Proportionalität · Gleichung aus Wertetabelle
+    prompt: "Gib die Funktionsgleichung y = m·x zu dieser Wertetabelle an: (2 | 0,8), (5 | 2), (10 | 4)."
+    answer: "y = 0,4x"
+    acceptedAnswers:
+      - "y = 0,4x"
+      - "y = 0.4x"
+      - "y = 0,4·x"
+      - "y = 2/5x"
+      - "f(x) = 0,4x"
+    hint: "Berechne m = y / x, z. B. m = 2 / 5 = 0,4."
+    explanation: "m = 0,8 / 2 = 2 / 5 = 4 / 10 = 0,4 ⇒ y = 0,4x."
 ---
 
 <div class="step-block">
@@ -240,4 +302,17 @@ questions:
   update();
 })();
 </script>
+</div>
+
+<div class="step-block">
+<h3>3. Sonderfall: Direkt proportionale Funktionen (<code>y = m · x</code>)</h3>
+<p>Ist der Startwert <code>b = 0</code>, lautet die Gleichung einfach <code>y = m · x</code>. Solche Funktionen heißen <strong>direkt proportional</strong>:</p>
+<ul>
+  <li><strong>Ursprungsgerade:</strong> Der Graph ist immer eine Gerade durch den Ursprung <code>(0 | 0)</code>.</li>
+  <li><strong>Vervielfachungsregel:</strong> Verdoppelt oder verdreifacht sich <code>x</code>, verdoppelt oder verdreifacht sich auch <code>y</code>.</li>
+  <li><strong>Quotientengleichheit (Wertetabelle prüfen):</strong> Für jedes Wertepaar mit <code>x ≠ 0</code> ergibt <code>y / x</code> genau denselben Proportionalitätsfaktor <code>m</code>.</li>
+</ul>
+<div class="note-box">
+  <strong>Achtung Falle:</strong> Eine Tabelle wie <code>(1|2), (2|3), (3|4)</code> ist zwar linear (<code>y = x + 1</code>), aber <strong>nicht</strong> direkt proportional (<code>y = m·x</code>), weil <code>2/1 = 2 ≠ 3/2 = 1,5</code> ist und die Gerade nicht durch <code>(0|0)</code> geht!
+</div>
 </div>

@@ -612,6 +612,72 @@
             caption: `Schnittpunkt S(${xs}|${ys})`,
           },
         },
+        (() => {
+          const propPairs = [
+            { m: 0.5, label: "0,5", dx: 2, dy: 1 },
+            { m: 0.8, label: "0,8", dx: 5, dy: 4 },
+            { m: 1.5, label: "1,5", dx: 2, dy: 3 },
+            { m: -0.5, label: "-0,5", dx: 2, dy: -1 },
+            { m: -1.5, label: "-1,5", dx: 2, dy: -3 },
+          ];
+          const p = propPairs[randInt(0, propPairs.length - 1)];
+          const xSample = p.dx * 2;
+          const ySample = p.dy * 2;
+          const yFmt = String(ySample).replace(".", ",");
+          const dyFmt = String(p.dy).replace(".", ",");
+          return {
+            id: "gen-7",
+            isGenerated: true,
+            type: "input",
+            normalize: "decimal",
+            placeholder: "z. B. 0,8 oder -1,5",
+            topic: "Kurs 1 · Proportionalität (y = m·x)",
+            prompt: `Eine Wertetabelle einer proportionalen Funktion y = m·x enthält die Wertepaare (${p.dx} | ${dyFmt}) und (${xSample} | ${yFmt}). Berechne den Proportionalitätsfaktor m.`,
+            answer: p.label,
+            hint: "Berechne den konstanten Quotienten m = y / x.",
+            explanation: `m = ${dyFmt} / ${p.dx} = ${p.label} ⇒ y = ${p.label}x.`,
+            visual: {
+              type: "linear",
+              m: p.m,
+              b: 0,
+              slopePoints: [
+                { x: 0, y: 0, label: "O(0|0)" },
+                { x: p.dx, y: p.dy, label: `P(${p.dx}|${p.dy})` },
+              ],
+              caption: `Ursprungsgerade y = ${p.label}x mit Steigungsdreieck (Δx = ${p.dx}, Δy = ${p.dy})`,
+            },
+          };
+        })(),
+        (() => {
+          const fracPool = [
+            { eq: "y = 0,8x", m: 0.8, dx: 5, dy: 4, ok: "5 nach rechts, 4 nach oben", w1: "4 nach rechts, 5 nach oben", w2: "5 nach rechts, 4 nach unten" },
+            { eq: "y = -1,5x", m: -1.5, dx: 2, dy: -3, ok: "2 nach rechts, 3 nach unten", w1: "3 nach rechts, 2 nach unten", w2: "2 nach rechts, 3 nach oben" },
+            { eq: "y = 0,75x", m: 0.75, dx: 4, dy: 3, ok: "4 nach rechts, 3 nach oben", w1: "3 nach rechts, 4 nach oben", w2: "4 nach rechts, 3 nach unten" },
+            { eq: "y = -0,6x", m: -0.6, dx: 5, dy: -3, ok: "5 nach rechts, 3 nach unten", w1: "3 nach rechts, 5 nach unten", w2: "5 nach rechts, 3 nach oben" },
+          ];
+          const f = fracPool[randInt(0, fracPool.length - 1)];
+          return {
+            id: "gen-8",
+            isGenerated: true,
+            type: "multiple-choice",
+            topic: "Kurs 2 · Steigungsdreieck ab Ursprung",
+            prompt: `Welches ganzzahlige Steigungsdreieck ab dem Ursprung (0 | 0) passt zu ${f.eq}?`,
+            options: [f.ok, f.w1, f.w2],
+            answerIndex: 0,
+            hint: "Schreibe die Dezimalzahl als gekürzten Bruch Δy / Δx: Nenner nach rechts, Zähler nach oben/unten.",
+            explanation: `${f.eq}: Steigungsdreieck ab (0|0) mit ${f.ok}.`,
+            visual: {
+              type: "linear",
+              m: f.m,
+              b: 0,
+              slopePoints: [
+                { x: 0, y: 0, label: "O(0|0)" },
+                { x: f.dx, y: f.dy, label: `P(${f.dx}|${f.dy})` },
+              ],
+              caption: `${f.eq}: ${f.ok}`,
+            },
+          };
+        })(),
       ];
     },
     "chemie-gase-formeln": () => {
@@ -815,7 +881,20 @@
       }
     }
 
+    let grid = "";
+    const step = maxCoord <= 6 ? 1 : maxCoord <= 12 ? 2 : Math.ceil(maxCoord / 5);
+    for (let g = -Math.floor(maxCoord / step) * step; g <= maxCoord; g += step) {
+      if (g === 0) continue;
+      const gx = g * scale;
+      const gy = -g * scale;
+      grid += `<line x1="${gx}" y1="-108" x2="${gx}" y2="108" stroke="#f1f5f9" stroke-width="0.9"/>`;
+      grid += `<line x1="-108" y1="${gy}" x2="108" y2="${gy}" stroke="#f1f5f9" stroke-width="0.9"/>`;
+      grid += `<line x1="${gx}" y1="-2.5" x2="${gx}" y2="2.5" stroke="#94a3b8" stroke-width="1"/>`;
+      grid += `<line x1="-2.5" y1="${gy}" x2="2.5" y2="${gy}" stroke="#94a3b8" stroke-width="1"/>`;
+    }
+
     return `<svg viewBox="-115 -115 230 230" aria-label="Koordinatensystem zur Lösung">
+      ${grid}
       <line x1="-110" y1="0" x2="110" y2="0" stroke="#94a3b8" stroke-width="1.2"/>
       <line x1="0" y1="-110" x2="0" y2="110" stroke="#94a3b8" stroke-width="1.2"/>
       <text x="102" y="10" font-size="8.5" fill="#64748b">x</text>
@@ -825,39 +904,189 @@
     </svg>`;
   }
 
+  function svgAtom(cx, cy, r, fill, stroke, label, textColor = "#fff") {
+    return `<circle cx="${cx}" cy="${cy}" r="${r}" fill="${fill}" stroke="${stroke}" stroke-width="1.3"/>
+      <text x="${cx}" y="${cy + 3.5}" text-anchor="middle" font-size="${r >= 13 ? 10 : 8.5}" fill="${textColor}" font-weight="bold">${label}</text>`;
+  }
+
+  function svgArrow(x1, x2, y) {
+    return `<line x1="${x1}" y1="${y}" x2="${x2 - 6}" y2="${y}" stroke="#334155" stroke-width="2.4" stroke-linecap="round"/>
+      <polygon points="${x2},${y} ${x2 - 9},${y - 5.5} ${x2 - 9},${y + 5.5}" fill="#334155"/>`;
+  }
+
+  function svgLegend(items) {
+    let x = 20;
+    const parts = items.map((item) => {
+      const chunk = `<circle cx="${x}" cy="111" r="6" fill="${item.fill}" stroke="${item.stroke}" stroke-width="1.2"/>
+        <text x="${x + 11}" y="114.5" font-size="10.5" fill="#475569">${item.label}</text>`;
+      x += item.width || 115;
+      return chunk;
+    });
+    return `<line x1="16" y1="96" x2="444" y2="96" stroke="#e2e8f0" stroke-width="1"/>${parts.join("")}`;
+  }
+
   function renderMoleculeVisual(v) {
     if (v.formula === "CO2") {
       return `<svg viewBox="0 0 180 70" aria-label="CO2 Molekülmodell">
-        <circle cx="90" cy="35" r="16" fill="#334155"/>
-        <circle cx="58" cy="35" r="14" fill="#ef4444"/>
-        <circle cx="122" cy="35" r="14" fill="#ef4444"/>
-        <text x="85" y="39" font-size="10" fill="#fff" font-weight="bold">C</text>
-        <text x="54" y="39" font-size="10" fill="#fff" font-weight="bold">O</text>
-        <text x="118" y="39" font-size="10" fill="#fff" font-weight="bold">O</text>
+        ${svgAtom(58, 35, 14, "#ef4444", "#b91c1c", "O")}
+        ${svgAtom(122, 35, 14, "#ef4444", "#b91c1c", "O")}
+        ${svgAtom(90, 35, 16, "#334155", "#0f172a", "C")}
       </svg>`;
     }
     if (v.formula === "NH3") {
       return `<svg viewBox="0 0 180 85" aria-label="NH3 Molekülmodell">
-        <circle cx="90" cy="34" r="16" fill="#2563eb"/>
-        <circle cx="66" cy="54" r="10" fill="#e2e8f0" stroke="#475569" stroke-width="1.5"/>
-        <circle cx="90" cy="60" r="10" fill="#e2e8f0" stroke="#475569" stroke-width="1.5"/>
-        <circle cx="114" cy="54" r="10" fill="#e2e8f0" stroke="#475569" stroke-width="1.5"/>
-        <text x="85" y="38" font-size="10" fill="#fff" font-weight="bold">N</text>
+        ${svgAtom(90, 34, 16, "#2563eb", "#1d4ed8", "N")}
+        ${svgAtom(66, 54, 10, "#f1f5f9", "#475569", "H", "#0f172a")}
+        ${svgAtom(90, 60, 10, "#f1f5f9", "#475569", "H", "#0f172a")}
+        ${svgAtom(114, 54, 10, "#f1f5f9", "#475569", "H", "#0f172a")}
+      </svg>`;
+    }
+    if (v.formula === "SO3") {
+      return `<svg viewBox="0 0 180 95" aria-label="SO3 Molekülmodell">
+        ${svgAtom(90, 22, 13, "#ef4444", "#b91c1c", "O")}
+        ${svgAtom(64, 66, 13, "#ef4444", "#b91c1c", "O")}
+        ${svgAtom(116, 66, 13, "#ef4444", "#b91c1c", "O")}
+        ${svgAtom(90, 50, 16, "#eab308", "#a16207", "S", "#0f172a")}
+      </svg>`;
+    }
+    if (v.formula === "N2O") {
+      return `<svg viewBox="0 0 180 70" aria-label="N2O Molekülmodell">
+        ${svgAtom(58, 35, 14, "#2563eb", "#1d4ed8", "N")}
+        ${svgAtom(88, 35, 14, "#2563eb", "#1d4ed8", "N")}
+        ${svgAtom(118, 35, 14, "#ef4444", "#b91c1c", "O")}
       </svg>`;
     }
     return "";
   }
 
-  function renderSolutionVisual(visual) {
+  function renderReactionVisual(v) {
+    const H = (x, y) => svgAtom(x, y, 9, "#f1f5f9", "#475569", "H", "#0f172a");
+    const O = (x, y, r = 14) => svgAtom(x, y, r, "#ef4444", "#b91c1c", "O");
+    const C = (x, y) => svgAtom(x, y, 15, "#334155", "#0f172a", "C");
+    const N = (x, y) => svgAtom(x, y, 14, "#2563eb", "#1d4ed8", "N");
+    const Cl = (x, y) => svgAtom(x, y, 15, "#16a34a", "#15803d", "Cl");
+    const S = (x, y, r = 13) => svgAtom(x, y, r, "#eab308", "#a16207", "S", "#0f172a");
+    const plus = (x, y = 57) =>
+      `<text x="${x}" y="${y}" text-anchor="middle" font-size="22" font-weight="bold" fill="#334155">+</text>`;
+
+    if (v.reaction === "2H2+O2->2H2O") {
+      return `<svg viewBox="0 0 460 125" aria-label="Teilchenmodell: 2 H2 + O2 reagiert zu 2 H2O">
+        ${H(44, 34)}${H(62, 34)}
+        ${H(44, 68)}${H(62, 68)}
+        ${plus(98)}
+        ${O(136, 50)}${O(164, 50)}
+        ${svgArrow(198, 240, 50)}
+        ${O(295, 44)}${H(278, 59)}${H(312, 59)}
+        ${O(385, 44)}${H(368, 59)}${H(402, 59)}
+        ${svgLegend([
+          { fill: "#f1f5f9", stroke: "#475569", label: "H = Wasserstoffatom", width: 155 },
+          { fill: "#ef4444", stroke: "#b91c1c", label: "O = Sauerstoffatom", width: 150 },
+        ])}
+      </svg>`;
+    }
+
+    if (v.reaction === "H2+Cl2->2HCl") {
+      return `<svg viewBox="0 0 460 125" aria-label="Teilchenmodell: H2 + Cl2 reagiert zu 2 HCl">
+        ${H(48, 50)}${H(66, 50)}
+        ${plus(102)}
+        ${Cl(142, 50)}${Cl(172, 50)}
+        ${svgArrow(206, 248, 50)}
+        ${Cl(296, 50)}${H(320, 50)}
+        ${Cl(382, 50)}${H(406, 50)}
+        ${svgLegend([
+          { fill: "#f1f5f9", stroke: "#475569", label: "H = Wasserstoffatom", width: 155 },
+          { fill: "#16a34a", stroke: "#15803d", label: "Cl = Chloratom", width: 130 },
+        ])}
+      </svg>`;
+    }
+
+    if (v.reaction === "2C+O2->2CO") {
+      return `<svg viewBox="0 0 460 125" aria-label="Teilchenmodell: 2 C + O2 reagiert zu 2 CO">
+        ${C(48, 31)}${C(48, 70)}
+        ${plus(92)}
+        ${O(134, 50)}${O(162, 50)}
+        ${svgArrow(198, 240, 50)}
+        ${C(286, 50)}${O(315, 50)}
+        ${C(378, 50)}${O(407, 50)}
+        ${svgLegend([
+          { fill: "#334155", stroke: "#0f172a", label: "C = Kohlenstoffatom", width: 160 },
+          { fill: "#ef4444", stroke: "#b91c1c", label: "O = Sauerstoffatom", width: 150 },
+        ])}
+      </svg>`;
+    }
+
+    if (v.reaction === "N2+3H2->?") {
+      return `<svg viewBox="0 0 460 125" aria-label="Teilchenmodell: 1 N2 + 3 H2 reagiert zu unbekannter Produktanzahl">
+        ${N(36, 50)}${N(64, 50)}
+        ${plus(98)}
+        ${H(132, 24)}${H(150, 24)}
+        ${H(132, 50)}${H(150, 50)}
+        ${H(132, 76)}${H(150, 76)}
+        ${svgArrow(184, 226, 50)}
+        <rect x="252" y="20" width="176" height="60" rx="10" fill="#f8fafc" stroke="#94a3b8" stroke-width="1.6" stroke-dasharray="5 4"/>
+        <text x="340" y="56" text-anchor="middle" font-size="24" font-weight="bold" fill="#2563eb">?</text>
+        <text x="340" y="72" text-anchor="middle" font-size="9.5" fill="#64748b">Wie viele NH₃-Moleküle?</text>
+        ${svgLegend([
+          { fill: "#2563eb", stroke: "#1d4ed8", label: "N = Stickstoffatom", width: 150 },
+          { fill: "#f1f5f9", stroke: "#475569", label: "H = Wasserstoffatom", width: 155 },
+        ])}
+      </svg>`;
+    }
+
+    if (v.reaction === "N2+3H2->2NH3") {
+      return `<svg viewBox="0 0 460 125" aria-label="Teilchenmodell: N2 + 3 H2 reagiert zu 2 NH3">
+        ${N(36, 50)}${N(64, 50)}
+        ${plus(98)}
+        ${H(132, 24)}${H(150, 24)}
+        ${H(132, 50)}${H(150, 50)}
+        ${H(132, 76)}${H(150, 76)}
+        ${svgArrow(184, 226, 50)}
+        ${N(290, 42)}${H(271, 59)}${H(290, 64)}${H(309, 59)}
+        ${N(385, 42)}${H(366, 59)}${H(385, 64)}${H(404, 59)}
+        ${svgLegend([
+          { fill: "#2563eb", stroke: "#1d4ed8", label: "N = Stickstoffatom", width: 150 },
+          { fill: "#f1f5f9", stroke: "#475569", label: "H = Wasserstoffatom", width: 155 },
+        ])}
+      </svg>`;
+    }
+
+    if (v.reaction === "2SO2+O2->2SO3") {
+      return `<svg viewBox="0 0 460 125" aria-label="Teilchenmodell: 2 SO2 + O2 reagiert zu 2 SO3">
+        ${O(38, 34, 11)}${O(78, 34, 11)}${S(58, 26, 13)}
+        ${O(38, 78, 11)}${O(78, 78, 11)}${S(58, 70, 13)}
+        ${plus(108)}
+        ${O(140, 50, 11)}${O(162, 50, 11)}
+        ${svgArrow(190, 230, 50)}
+        ${O(290, 28, 11)}${O(271, 61, 11)}${O(309, 61, 11)}${S(290, 50, 13)}
+        ${O(388, 28, 11)}${O(369, 61, 11)}${O(407, 61, 11)}${S(388, 50, 13)}
+        ${svgLegend([
+          { fill: "#eab308", stroke: "#a16207", label: "S = Schwefelatom", width: 150 },
+          { fill: "#ef4444", stroke: "#b91c1c", label: "O = Sauerstoffatom", width: 150 },
+        ])}
+      </svg>`;
+    }
+
+    return "";
+  }
+
+  function renderVisualMarkup(visual) {
     if (!visual) return "";
     let svg = "";
     if (visual.type === "linear") svg = renderLinearVisual(visual);
     if (visual.type === "molecule") svg = renderMoleculeVisual(visual);
+    if (visual.type === "reaction") svg = renderReactionVisual(visual);
     if (!svg) return "";
     const caption = visual.caption
       ? `<div class="feedback-visual-caption">${visual.caption}</div>`
       : "";
-    return `<div class="feedback-visual">${svg}${caption}</div>`;
+    return `${svg}${caption}`;
+  }
+
+  function renderSolutionVisual(visual) {
+    const inner = renderVisualMarkup(visual);
+    if (!inner) return "";
+    const wideClass = visual.type === "reaction" ? " is-wide" : "";
+    return `<div class="feedback-visual${wideClass}">${inner}</div>`;
   }
 
   function initQuiz() {
@@ -887,6 +1116,7 @@
     const summaryEl = document.getElementById("quiz-summary");
     const topicEl = document.getElementById("question-topic");
     const textEl = document.getElementById("question-text");
+    const visualEl = document.getElementById("question-visual");
     const hintBox = document.getElementById("question-hint-box");
     const answerArea = document.getElementById("answer-area");
     const feedbackBox = document.getElementById("feedback-box");
@@ -937,6 +1167,11 @@
 
       topicEl.textContent = q.topic || "Aufgabe";
       textEl.textContent = q.prompt;
+      if (visualEl) {
+        const promptVisualHtml = q.promptVisual ? renderVisualMarkup(q.promptVisual) : "";
+        visualEl.innerHTML = promptVisualHtml;
+        visualEl.classList.toggle("hidden", !promptVisualHtml);
+      }
       hintBox.textContent = q.hint || "";
       hintBox.classList.add("hidden");
       hintBtn.classList.toggle("hidden", !q.hint);
@@ -1118,13 +1353,41 @@
       answerArea.appendChild(grid);
     }
 
+    function normalizeAnswer(raw, mode) {
+      const subMap = { "₀": "0", "₁": "1", "₂": "2", "₃": "3", "₄": "4", "₅": "5", "₆": "6", "₇": "7", "₈": "8", "₉": "9" };
+      let val = String(raw ?? "").trim().replace(/[₀-₉]/g, (ch) => subMap[ch] || ch).toLowerCase();
+      if (mode === "formula") {
+        val = val.replace(/\s+/g, "");
+      } else if (mode === "equation") {
+        val = val
+          .replace(/-->|→|⇒|=>|=/g, "->")
+          .replace(/\s+/g, "");
+      } else if (mode === "decimal") {
+        val = val.replace(/€/g, "").replace(/\s+/g, "").replace(/−/g, "-").replace(/,/g, ".");
+        const num = Number(val);
+        if (!Number.isNaN(num) && val !== "") {
+          val = String(num);
+        }
+      } else if (mode === "math-eq") {
+        val = val
+          .replace(/\s+/g, "")
+          .replace(/−/g, "-")
+          .replace(/,/g, ".")
+          .replace(/[·*]/g, "")
+          .replace(/^f\(x\)=/, "y=");
+      }
+      return val;
+    }
+
     function renderInput(q) {
       const form = document.createElement("form");
       form.className = "input-answer-form";
 
       const input = document.createElement("input");
       input.type = q.inputType || "text";
-      input.placeholder = "Antwort eingeben...";
+      if (input.type === "number") input.step = "any";
+      if (q.normalize === "decimal") input.inputMode = "decimal";
+      input.placeholder = q.placeholder || "Antwort eingeben...";
       input.autocomplete = "off";
       input.required = true;
 
@@ -1137,10 +1400,10 @@
       form.addEventListener("submit", (e) => {
         e.preventDefault();
         if (answered) return;
-        const given = input.value.trim().toLowerCase();
+        const given = normalizeAnswer(input.value, q.normalize);
         const accepted = Array.isArray(q.acceptedAnswers)
-          ? q.acceptedAnswers.map((a) => String(a).trim().toLowerCase())
-          : [String(q.answer).trim().toLowerCase()];
+          ? q.acceptedAnswers.map((a) => normalizeAnswer(a, q.normalize))
+          : [normalizeAnswer(q.answer, q.normalize)];
         const isCorrect = accepted.includes(given);
         input.disabled = true;
         submitBtn.disabled = true;

@@ -1,7 +1,7 @@
 ---
 layout: layouts/einheit.njk
 tags: ["einheit"]
-topicId: k8-che-gmf-ka-1
+topicId: k8-che-gmf-ka-2
 klasse: klasse-8
 klasseTitle: Klasse 8
 fach: chemie
@@ -12,113 +12,267 @@ kind: klassenarbeit
 duration: 45 Min.
 durationMinutes: 45
 order: 20
-title: "Klassenarbeit über alle Kurse: Gase, Moleküle & Formeln"
-description: Realistische Übungsarbeit (10 Standardaufgaben + 2 schwierige Transferaufgaben) über alle 3 Kurse.
+title: "Übungs-Klassenarbeit: Luft, Gase, Moleküle & Teilchenebene"
+description: Gezielte Übungsarbeit (12 Standardaufgaben + 3 Transferaufgaben) zu Luftzusammensetzung, Gas-Herstellung/-Auffangen/-Nachweis, Molekülformeln, HONClBrIF und Teilchenebene.
 questions:
-  - id: cka1
-    type: input
-    inputType: number
-    topic: Aufgabe 1 · Luftzusammensetzung
-    prompt: "Wie viel Prozent Stickstoff enthält trockene Luft ungefähr? (nur Zahl)"
-    answer: "78"
-    explanation: "Trockene Luft besteht zu ca. 78 % aus Stickstoff."
-  - id: cka2
+  - id: cka2-1
+    type: drag
+    topic: Aufgabe 1 · Zusammensetzung der Luft (LBS 78)
+    prompt: "Ordne den vier wichtigen Gasen der trockenen Luft ihren ungefähren Volumenanteil zu (ziehen oder antippen):"
+    pairs:
+      - left: "Stickstoff (N₂)"
+        right: "ca. 78 %"
+      - left: "Sauerstoff (O₂)"
+        right: "ca. 21 %"
+      - left: "Argon (Ar)"
+        right: "ca. 0,93 % (knapp 1 %)"
+      - left: "Kohlenstoffdioxid (CO₂)"
+        right: "ca. 0,04 %"
+    hint: "Stickstoff macht den größten Teil aus, Sauerstoff gut ein Fünftel, Argon knapp 1 % und CO₂ deutlich weniger als 0,1 %."
+    explanation: "Trockene Luft besteht aus ca. 78 % Stickstoff, ca. 21 % Sauerstoff, ca. 0,93 % Argon (Edelgas) und ca. 0,04 % Kohlenstoffdioxid."
+
+  - id: cka2-2
     type: multiple-choice
-    topic: Aufgabe 2 · Gasnachweis
-    prompt: "Bei welcher Probe trübt sich eine klare Lösung weißlich?"
+    topic: Aufgabe 2 · Luft als Gasgemisch (LBS 78)
+    prompt: "Welche Aussage über unsere trockene Luft ist fachlich richtig?"
     options:
-      - "Kalkwasserprobe (Nachweis für CO₂)"
-      - "Glimmspanprobe (Nachweis für O₂)"
-      - "Knallgasprobe (Nachweis für H₂)"
-    answerIndex: 0
-    explanation: "CO₂ bildet mit Kalkwasser schwerlösliches Calciumcarbonat."
-  - id: cka3
-    type: multiple-choice
-    topic: Aufgabe 3 · Elementsymbole
-    prompt: "Welche Zuordnung ist komplett richtig?"
-    options:
-      - "Natrium = Na, Kupfer = Cu, Eisen = Fe"
-      - "Natrium = N, Kupfer = K, Eisen = Ei"
-      - "Natrium = Na, Kupfer = Co, Eisen = F"
-    answerIndex: 0
-    explanation: "Na = Natrium, Cu = Kupfer, Fe = Eisen."
-  - id: cka4
-    type: multiple-choice
-    topic: Aufgabe 4 · Zweiatomige Gase
-    prompt: "Welche drei Gase kommen in der Natur als zweiatomige Moleküle vor?"
-    options:
-      - "Helium, Neon, Argon"
-      - "Wasserstoff, Sauerstoff, Stickstoff"
-      - "Kohlenstoffdioxid, Methan, Argon"
+      - "Luft ist ein Reinstoff, der hauptsächlich aus Sauerstoff besteht."
+      - "Luft ist ein Gasgemisch, in dem Stickstoff den größten Anteil hat und Argon das häufigste Edelgas ist."
+      - "Kohlenstoffdioxid macht mit etwa 21 % den zweitgrößten Anteil der Luft aus."
+      - "Die Anteile von Stickstoff und Sauerstoff sind in der trockenen Luft ungefähr gleich groß (je 50 %)."
     answerIndex: 1
-    hint: "Merkwort: HOFBrINCl."
-    explanation: "H₂, O₂ und N₂ sind zweiatomige Elementmoleküle."
-  - id: cka5
-    type: input
-    inputType: number
-    topic: Aufgabe 5 · Atome zählen
-    prompt: "Wie viele Sauerstoffatome stecken insgesamt in 4 CO₂?"
-    answer: "8"
-    explanation: "4 · 2 = 8 Sauerstoffatome."
-  - id: cka6
-    type: input
-    inputType: number
-    topic: Aufgabe 6 · Atome zählen
-    prompt: "Wie viele Atome insgesamt enthält ein Molekül Ethanol (C₂H₆O)?"
-    answer: "9"
-    hint: "2 + 6 + 1."
-    explanation: "2 C + 6 H + 1 O = 9 Atome."
-  - id: cka7
+    hint: "Überlege: Ist Luft ein Reinstoff oder ein Gemisch – und welches Gas bildet den Hauptanteil?"
+    explanation: "Luft ist ein Gasgemisch (ca. 78 % N₂, 21 % O₂, 0,93 % Ar als häufigstes Edelgas, 0,04 % CO₂)."
+
+  - id: cka2-3
     type: multiple-choice
-    topic: Aufgabe 7 · Schreibweise
-    prompt: "Was bedeutet die Formel 2 N₂?"
+    topic: Aufgabe 3 · Sauerstoff im Unterricht herstellen (Hefter)
+    prompt: "Wie kann man im Chemieunterricht sicher und gezielt Sauerstoff (O₂) im Reagenzglas oder Kolben herstellen?"
     options:
-      - "4 einzelne, unverbundene Stickstoffatome"
-      - "2 Stickstoffmoleküle aus jeweils 2 Stickstoffatomen"
-      - "1 Molekül aus 4 Stickstoffatomen"
+      - "Durch Zersetzung von Wasserstoffperoxid (H₂O₂) mithilfe von Braunstein (MnO₂) als Katalysator"
+      - "Durch Reaktion von Zink mit verdünnter Salzsäure"
+      - "Durch Kochen von destilliertem Wasser im Becherglas"
+      - "Durch Einblasen von Ausatemluft in Kalkwasser"
+    answerIndex: 0
+    hint: "Braunstein beschleunigt die Zerlegung eines sauerstoffreichen Stoffes – Zink + Salzsäure liefert dagegen Wasserstoff."
+    explanation: "Wasserstoffperoxid zerfällt mit Braunstein rasch in Wasser und Sauerstoff (2 H₂O₂ → 2 H₂O + O₂). Auch die Elektrolyse von Wasser liefert O₂."
+
+  - id: cka2-4
+    type: multiple-choice
+    topic: Aufgabe 4 · Wasserstoff im Unterricht herstellen (Hefter)
+    prompt: "Welche Reaktion nutzt man im Chemieunterricht klassischerweise, um Wasserstoff (H₂) herzustellen?"
+    options:
+      - "Erhitzen von Braunstein mit Wasserstoffperoxid"
+      - "Reaktion eines unedlen Metalls (z. B. Zink oder Magnesium) mit einer Säure (z. B. verdünnte Salzsäure)"
+      - "Verbrennen von Holzkohle an der Luft"
+      - "Lösen von Kochsalz in kaltem Wasser"
     answerIndex: 1
-    explanation: "Der Koeffizient 2 steht für 2 Moleküle, der Index 2 für je 2 Atome."
-  - id: cka8
-    type: input
-    inputType: number
-    topic: Aufgabe 8 · Gleichung ausgleichen
-    prompt: "Gleiche aus: __ H₂ + O₂ → 2 H₂O. Welche Zahl gehört vor H₂?"
-    answer: "2"
-    explanation: "2 H₂ + O₂ → 2 H₂O."
-  - id: cka9
-    type: input
-    inputType: number
-    topic: Aufgabe 9 · Gleichung ausgleichen
-    prompt: "Gleiche aus: 2 Cu + O₂ → __ CuO. Welche Zahl gehört vor CuO?"
-    answer: "2"
-    explanation: "2 Cu + O₂ → 2 CuO."
-  - id: cka10
+    hint: "Gibt man Zink-Granalien in verdünnte Salzsäure, steigen sofort Gasbläschen auf."
+    explanation: "Unedle Metalle wie Zink oder Magnesium reagieren mit verdünnter Salzsäure unter Bildung von Wasserstoffgas (H₂). Alternativ entsteht H₂ bei der Elektrolyse von Wasser."
+
+  - id: cka2-5
     type: multiple-choice
-    topic: Aufgabe 10 · Massenerhaltung
-    prompt: "In einem geschlossenen Kolben reagieren 4 g Wasserstoff vollständig mit 32 g Sauerstoff zu Wasser. Wie viel Gramm Wasser entstehen?"
+    topic: Aufgabe 5 · Gase richtig auffangen (Hefter)
+    prompt: "Wie werden Wasserstoff (H₂) und Sauerstoff (O₂) im Chemieunterricht richtig aufgefangen?"
     options:
-      - "28 g"
-      - "32 g"
-      - "36 g"
+      - "Beide Gase fängt man durch Luftverdrängung mit der Öffnung nach oben auf, weil beide deutlich schwerer als Luft sind."
+      - "Beide lassen sich pneumatisch (über Wasser) auffangen; bei Luftverdrängung hält man das Gefäß für H₂ mit der Öffnung nach unten (leichter als Luft) und für O₂ mit der Öffnung nach oben (etwas schwerer als Luft)."
+      - "Keines der beiden Gase darf über Wasser aufgefangen werden, weil sich O₂ und H₂ sofort vollständig in Wasser lösen."
+      - "Wasserstoff wird mit der Öffnung nach oben aufgefangen, Sauerstoff mit der Öffnung nach unten."
+    answerIndex: 1
+    hint: "Vergleiche die Dichte von H₂ und O₂ mit Luft – und überlege, ob sich die Gase gut oder schlecht in Wasser lösen."
+    explanation: "H₂ und O₂ sind schlecht wasserlöslich und lassen sich daher pneumatisch über Wasser auffangen. Bei Luftverdrängung steigt H₂ nach oben (Öffnung nach unten!), während O₂ etwas schwerer als Luft ist (Öffnung nach oben)."
+
+  - id: cka2-6
+    type: drag
+    topic: Aufgabe 6 · Nachweise & Beobachtungen (Hefter)
+    prompt: "Ordne jeder Situation die richtige Nachweisprobe bzw. Beobachtung zu (ziehen oder antippen):"
+    pairs:
+      - left: "Sauerstoff (O₂) nachweisen"
+        right: "Glimmspanprobe: glimmender Holzspan flammt hell auf"
+      - left: "Wasserstoff-Luft-Gemisch (Knallgas)"
+        right: "Knallgasprobe: lautes Pfeifen bzw. Bellen"
+      - left: "Reiner Wasserstoff (H₂)"
+        right: "Knallgasprobe: ruhiges Abbrennen mit leisem „Plopp“"
+      - left: "Pneumatisches Auffangen"
+        right: "Gas verdrängt Wasser aus einem umgestülpten Gefäß in der Wanne"
+    hint: "Unterscheide bei der Knallgasprobe genau zwischen einem H₂-Luft-Gemisch (lautes Pfeifen/Knall) und reinem H₂ (leises Plopp)."
+    explanation: "O₂ → Glimmspanprobe (flammt auf); H₂ + Luft → lautes Pfeifen (Knallgas); reines H₂ → leises „Plopp“; pneumatisch = Wasserverdrängung."
+
+  - id: cka2-7
+    type: multiple-choice
+    topic: Aufgabe 7 · Was sind Moleküle? (LBS 92+93)
+    prompt: "Welche Aussage erklärt am besten, was ein Molekül ist?"
+    options:
+      - "Ein einzelnes, unverbundenes Metallatom."
+      - "Ein kleinstes Teilchen, das aus mindestens zwei fest miteinander verbundenen Atomen besteht (gleicher oder verschiedener Atomsorten)."
+      - "Ein Gemisch aus verschiedenen Gasen wie Luft."
+      - "Nur Teilchen, die aus mindestens drei verschiedenen Elementen bestehen."
+    answerIndex: 1
+    hint: "Denke an O₂ (Elementmolekül) und H₂O (Verbindungsmolekül)."
+    explanation: "Moleküle bestehen aus zwei oder mehr fest verbundenen Atomen – entweder derselben Atomsorte (z. B. H₂, O₂) oder verschiedener Atomsorten (z. B. H₂O, CO₂)."
+
+  - id: cka2-8
+    type: input
+    normalize: formula
+    placeholder: "z. B. CO2"
+    topic: Aufgabe 8 · Name → Molekülformel (LBS 92+93)
+    prompt: "Stelle anhand des Namens die zugehörige Molekülformel auf: Schwefeltrioxid (normale Ziffern genügen, z. B. CO2)."
+    answer: "SO3"
+    acceptedAnswers:
+      - "SO3"
+      - "SO₃"
+    hint: "Schwefel = S, Oxid = Sauerstoff (O), griechisches Zahlwort „tri“ = 3."
+    explanation: "1 Schwefelatom (S) + 3 Sauerstoffatome (tri-oxid) → SO₃."
+    visual:
+      type: molecule
+      formula: SO3
+      caption: "Schwefeltrioxid (SO₃): 1 S-Atom + 3 O-Atome"
+
+  - id: cka2-9
+    type: input
+    normalize: formula
+    placeholder: "z. B. H2O"
+    topic: Aufgabe 9 · Name → Molekülformel (LBS 92+93)
+    prompt: "Stelle anhand des Namens die zugehörige Molekülformel auf: Distickstoffmonoxid."
+    answer: "N2O"
+    acceptedAnswers:
+      - "N2O"
+      - "N₂O"
+    hint: "Stickstoff = N („di“ = 2), Sauerstoff = O („mono“ = 1)."
+    explanation: "2 Stickstoffatome (Di-stickstoff) + 1 Sauerstoffatom (mon-oxid) → N₂O (auch als Lachgas bekannt)."
+    visual:
+      type: molecule
+      formula: N2O
+      caption: "Distickstoffmonoxid (N₂O): 2 N-Atome + 1 O-Atom"
+
+  - id: cka2-10
+    type: drag
+    topic: Aufgabe 10 · Molekülformel → Name (LBS 92+93)
+    prompt: "Ordne jeder Molekülformel den passenden systematischen Namen zu (ziehen oder antippen):"
+    pairs:
+      - left: "CO"
+        right: "Kohlenstoffmonoxid"
+      - left: "SO₂"
+        right: "Schwefeldioxid"
+      - left: "NO₂"
+        right: "Stickstoffdioxid"
+      - left: "P₂O₅"
+        right: "Diphosphorpentoxid"
+    hint: "Griechische Zahlwörter: mono = 1, di = 2, tri = 3, tetra = 4, penta = 5."
+    explanation: "CO = Kohlenstoffmonoxid, SO₂ = Schwefeldioxid, NO₂ = Stickstoffdioxid, P₂O₅ = Diphosphorpentoxid."
+
+  - id: cka2-11
+    type: multiple-choice
+    topic: Aufgabe 11 · Wortgleichung → Reaktionsgleichung mit HONClBrIF (Hefter)
+    prompt: "Entwickle aus der Wortgleichung „Wasserstoff + Chlor → Chlorwasserstoff (HCl)“ die richtige Reaktionsgleichung und beachte HONClBrIF:"
+    options:
+      - "H + Cl → HCl"
+      - "H₂ + Cl₂ → H₂Cl₂"
+      - "H₂ + Cl₂ → 2 HCl"
+      - "2 H₂ + Cl₂ → 2 HCl"
     answerIndex: 2
-    hint: "Gesetz von der Erhaltung der Masse: Eduktmasse = Produktmasse."
-    explanation: "4 g + 32 g = 36 g."
-  - id: cka11
+    hint: "H und Cl gehören beide zu HONClBrIF! Beim Ausgleichen darfst du nur Koeffizienten vor den Formeln ändern, nie die Indexzahlen."
+    explanation: "H₂ und Cl₂ sind zweiatomig (HONClBrIF). Aus 2 H-Atomen und 2 Cl-Atomen entstehen 2 HCl-Moleküle: H₂ + Cl₂ → 2 HCl."
+    visual:
+      type: reaction
+      reaction: "H2+Cl2->2HCl"
+      caption: "Teilchenebene: H₂ + Cl₂ → 2 HCl (je 2 H- und 2 Cl-Atome auf beiden Seiten)"
+
+  - id: cka2-12
     type: input
-    inputType: number
-    topic: Aufgabe 11 · Schwierig (Ausgleichen)
-    prompt: "Gleiche aus: __ Al + 3 O₂ → 2 Al₂O₃. Welche Zahl gehört vor Al?"
-    answer: "4"
-    hint: "Rechts stehen 2 · 2 = 4 Aluminium-Atome."
-    explanation: "4 Al + 3 O₂ → 2 Al₂O₃."
-  - id: cka12
+    normalize: equation
+    placeholder: "z. B. 2 H2 + O2 -> 2 H2O"
+    topic: Aufgabe 12 · Reaktionsgleichung entwickeln mit HONClBrIF (Hefter)
+    prompt: "Entwickle die vollständig ausgeglichene Reaktionsgleichung zur Wortgleichung: Kohlenstoff + Sauerstoff → Kohlenstoffmonoxid (CO). Nutze -> als Pfeil."
+    answer: "2 C + O2 -> 2 CO"
+    acceptedAnswers:
+      - "2 C + O2 -> 2 CO"
+      - "O2 + 2 C -> 2 CO"
+      - "2 C + O₂ → 2 CO"
+      - "O₂ + 2 C → 2 CO"
+    hint: "Kohlenstoff (C) ist kein HONClBrIF-Element, Sauerstoff (O₂) schon! Starte mit C + O₂ → CO und gleiche mit Koeffizienten aus."
+    explanation: "Sauerstoff liegt als O₂ vor (HONClBrIF). Für 2 O-Atome entstehen 2 CO-Moleküle, dafür braucht man 2 C-Atome: 2 C + O₂ → 2 CO."
+    visual:
+      type: reaction
+      reaction: "2C+O2->2CO"
+      caption: "Teilchenebene: 2 C + O₂ → 2 CO"
+
+  - id: cka2-13
+    type: multiple-choice
+    topic: Aufgabe 13 · Transfer · Teilchenebene ablesen (LBS 92+93)
+    prompt: "Betrachte die Schemazeichnung der Reaktion auf Teilchenebene. Welche vollständig ausgeglichene Reaktionsgleichung ist hier dargestellt?"
+    promptVisual:
+      type: reaction
+      reaction: "2H2+O2->2H2O"
+      caption: "Schemazeichnung einer chemischen Reaktion auf Teilchenebene"
+    options:
+      - "H₂ + O₂ → H₂O"
+      - "2 H₂ + O₂ → 2 H₂O"
+      - "4 H + 2 O → 2 H₂O"
+      - "2 H₂ + 2 O₂ → 2 H₂O"
+    answerIndex: 1
+    hint: "Zähle genau, wie viele verbundene Moleküle links (Edukte) und rechts (Produkte) abgebildet sind."
+    explanation: "Links sind 2 zweiatomige H₂-Moleküle und 1 zweiatomiges O₂-Molekül gezeichnet, rechts 2 H₂O-Moleküle → 2 H₂ + O₂ → 2 H₂O."
+
+  - id: cka2-14
+    type: multiple-choice
+    topic: Aufgabe 14 · Schwierig · Teilchenebene vervollständigen (LBS 92+93)
+    prompt: "Aus den links gezeichneten Edukt-Teilchen (1 Stickstoffmolekül und 3 Wasserstoffmoleküle) entsteht Ammoniak (NH₃). Wie muss die Produktseite ergänzt werden, damit alle Atome erhalten bleiben?"
+    promptVisual:
+      type: reaction
+      reaction: "N2+3H2->?"
+      caption: "Eduktseite auf Teilchenebene: 1 N₂ + 3 H₂ → ?"
+    options:
+      - "1 NH₃-Molekül (N₂ + 3 H₂ → NH₃)"
+      - "2 NH₃-Moleküle (N₂ + 3 H₂ → 2 NH₃)"
+      - "3 NH₃-Moleküle (N₂ + 3 H₂ → 3 NH₃)"
+      - "6 NH₃-Moleküle (N₂ + 3 H₂ → 6 NH₃)"
+    answerIndex: 1
+    hint: "Zähle links alle blauen N-Atome (2) und alle hellgrauen H-Atome (6). Ein NH₃-Molekül verbraucht 1 N und 3 H."
+    explanation: "Aus 2 N-Atomen und 6 H-Atomen lassen sich genau 2 NH₃-Moleküle bilden: N₂ + 3 H₂ → 2 NH₃."
+    visual:
+      type: reaction
+      reaction: "N2+3H2->2NH3"
+      caption: "Vollständige Teilchenebene: N₂ + 3 H₂ → 2 NH₃ (2 N und 6 H auf beiden Seiten)"
+
+  - id: cka2-15
     type: input
-    inputType: number
-    topic: Aufgabe 12 · Schwierig (Glucose-Formel)
-    prompt: "Wie viele Atome insgesamt stecken in 2 Molekülen Traubenzucker (2 C₆H₁₂O₆)?"
-    answer: "48"
-    hint: "Zähle zuerst die Atome in einem C₆H₁₂O₆-Molekül und verdopple."
-    explanation: "Ein Molekül hat 6 + 12 + 6 = 24 Atome; 2 Moleküle haben 48 Atome."
+    normalize: equation
+    placeholder: "z. B. 2 SO2 + O2 -> 2 SO3"
+    topic: Aufgabe 15 · Schwierig · Transfer (Name, HONClBrIF & Ausgleichen)
+    prompt: "Kombiniere alles: Entwickle aus der Wortgleichung die vollständig ausgeglichene Reaktionsgleichung (Nutze -> als Pfeil): Schwefeldioxid + Sauerstoff → Schwefeltrioxid"
+    answer: "2 SO2 + O2 -> 2 SO3"
+    acceptedAnswers:
+      - "2 SO2 + O2 -> 2 SO3"
+      - "O2 + 2 SO2 -> 2 SO3"
+      - "2 SO₂ + O₂ → 2 SO₃"
+      - "O₂ + 2 SO₂ → 2 SO₃"
+    hint: "Schritt 1: Formeln aufstellen (Schwefeldioxid = SO₂, Sauerstoff = O₂ wegen HONClBrIF, Schwefeltrioxid = SO₃). Schritt 2: Erst ungerade O-Anzahl rechts verdoppeln (2 SO₃), dann links S und O zählen!"
+    explanation: "SO₂ + O₂ → SO₃ ist unausgeglichen. Mit 2 SO₃ rechts braucht man 2 SO₂ links; dann stehen links 4 + 2 = 6 O-Atome und rechts 2 · 3 = 6 O-Atome: 2 SO₂ + O₂ → 2 SO₃."
+    visual:
+      type: reaction
+      reaction: "2SO2+O2->2SO3"
+      caption: "Teilchenebene: 2 SO₂ + O₂ → 2 SO₃ (je 2 S- und 6 O-Atome)"
 ---
 
-Bearbeite die 12 Aufgaben (10 Grundaufgaben + 2 schwierige Transferaufgaben) über alle 3 Kurse zu **Gase, Moleküle und Formeln** – ein 45-Minuten-Timer läuft oben rechts mit.
+<div class="step-block">
+  <h3>Themen & Checkliste dieser Übungs-Klassenarbeit</h3>
+  <p>Diese Übungsarbeit deckt genau die fünf Schwerpunkte für deine Chemie-Klassenarbeit ab:</p>
+  <ol>
+    <li><strong>Zusammensetzung der Luft (LBS 78):</strong> Anteile von Stickstoff, Sauerstoff, Argon und Kohlenstoffdioxid.</li>
+    <li><strong>Gase herstellen, auffangen &amp; nachweisen (Hefter):</strong> Sauerstoff (O₂) und Wasserstoff (H₂) im Chemieunterricht.</li>
+    <li><strong>Moleküle &amp; Molekülformeln (LBS 92+93):</strong> Begriff „Molekül“, vom Namen zur Formel und umgekehrt.</li>
+    <li><strong>Wortgleichung → Reaktionsgleichung (Hefter):</strong> Ausgleichen mit Koeffizienten unter Beachtung von <strong>HONClBrIF</strong>.</li>
+    <li><strong>Reaktionen auf Teilchenebene (LBS 92+93):</strong> Schemazeichnungen für beteiligte Atome und Moleküle lesen und ergänzen.</li>
+  </ol>
+</div>
+
+<div class="note-box">
+  <strong>Hinweise zur Bearbeitung (45 Minuten · 15 Aufgaben):</strong>
+  <ul>
+    <li>Bei Texteingaben für Formeln und Reaktionsgleichungen kannst du ganz normale Ziffern und <code>-&gt;</code> als Reaktionspfeil eingeben (z. B. <code>SO3</code> oder <code>2 H2 + O2 -&gt; 2 H2O</code>).</li>
+    <li>Aufgaben 1–12 sind Standardaufgaben, Aufgaben 13–15 enthalten Schemazeichnungen auf Teilchenebene und Transferaufgaben.</li>
+    <li>Tipp für Papier-Übung: Zeichne dir zu den Aufgaben 11, 12 und 15 die Schemazeichnungen vor dem Prüfen selbst auf ein Blatt und vergleiche sie danach mit der Lösungszeichnung!</li>
+  </ul>
+</div>

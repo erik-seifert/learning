@@ -85,7 +85,7 @@ layout: layouts/base.njk
         {% if hasFlashcards %}
           <button type="button" class="btn btn-primary" data-tab-jump="lernkarten">Weiter zu den Lernkarten →</button>
         {% elif hasQuestions %}
-          <button type="button" class="btn btn-primary" data-tab-jump="test">Weiter zu den Übungsaufgaben →</button>
+          <button type="button" class="btn btn-primary" data-tab-jump="test">{% if kind == "klassenarbeit" %}Klassenarbeit starten →{% else %}Weiter zu den Übungsaufgaben →{% endif %}</button>
         {% endif %}
       </div>
     </section>
@@ -189,6 +189,7 @@ layout: layouts/base.njk
       <div id="quiz-stage" class="quiz-stage">
         <div class="question-meta" id="question-topic"></div>
         <h3 class="question-text" id="question-text"></h3>
+        <div id="question-visual" class="question-visual hidden"></div>
         <div id="question-hint-box" class="hint-box hidden"></div>
         <div id="answer-area" class="answer-area"></div>
         <div id="feedback-box" class="feedback-box hidden" aria-live="polite"></div>

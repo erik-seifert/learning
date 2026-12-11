@@ -766,6 +766,21 @@ a {
   color: var(--error);
 }
 
+.question-visual {
+  margin: 0 0 18px;
+  background: #ffffff;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 14px;
+  max-width: 520px;
+}
+
+.question-visual svg {
+  width: 100%;
+  height: auto;
+  display: block;
+}
+
 .feedback-visual {
   margin-top: 12px;
   background: #ffffff;
@@ -774,6 +789,10 @@ a {
   padding: 10px;
   max-width: 340px;
   color: var(--text);
+}
+
+.feedback-visual.is-wide {
+  max-width: 500px;
 }
 
 .feedback-visual svg {

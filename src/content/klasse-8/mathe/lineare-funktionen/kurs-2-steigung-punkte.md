@@ -21,6 +21,8 @@ flashcards:
     back: "x₀ in f(x) einsetzen und prüfen, ob das Ergebnis gleich y₀ ist."
   - front: "Wie findet man b, wenn m und ein Punkt P(x|y) bekannt sind?"
     back: "m, x und y in y = m·x + b einsetzen und nach b auflösen."
+  - front: "Wie zeichnet man y = m·x mit einem Steigungsdreieck bei Dezimalsteigung (z. B. y = 0,8x oder y = -1,5x)?"
+    back: "Dezimalzahl als gekürzten Bruch schreiben (0,8 = 4/5 bzw. -1,5 = -3/2). Vom Ursprung (0|0) aus den Nenner nach rechts und den Zähler nach oben (+) bzw. unten (-) gehen."
 questions:
   - id: k2-1
     type: multiple-choice
@@ -148,6 +150,79 @@ questions:
     answer: "3"
     hint: "Setze x = 3 und y = 10 ein: 10 = 3k + 1."
     explanation: "3k = 9 ⇒ k = 3."
+  - id: k2-13
+    type: multiple-choice
+    topic: Steigungsdreieck · Dezimalsteigung (positiv)
+    prompt: "Du sollst den Graphen von y = 0,8x ab dem Ursprung (0 | 0) mit einem ganzzahligen Steigungsdreieck zeichnen. Welcher Weg führt zu einem exakten Gitterpunkt?"
+    options:
+      - "5 Einheiten nach rechts und 4 Einheiten nach oben → P(5 | 4)"
+      - "4 Einheiten nach rechts und 5 Einheiten nach oben → P(4 | 5)"
+      - "5 Einheiten nach rechts und 4 Einheiten nach unten → P(5 | -4)"
+    answerIndex: 0
+    hint: "Schreibe 0,8 als gekürzten Bruch: 0,8 = 8/10 = 4/5."
+    explanation: "m = 0,8 = 4/5: Nenner (5) nach rechts, Zähler (4) nach oben ⇒ Punkt P(5 | 4)."
+    visual:
+      type: linear
+      m: 0.8
+      b: 0
+      slopePoints:
+        - x: 0
+          y: 0
+          label: "O(0|0)"
+        - x: 5
+          y: 4
+          label: "P(5|4)"
+      caption: "y = 0,8x = (4/5)x: 5 nach rechts, 4 nach oben"
+  - id: k2-14
+    type: multiple-choice
+    topic: Steigungsdreieck · Dezimalsteigung (negativ)
+    prompt: "Welches ganzzahlige Steigungsdreieck ab dem Ursprung (0 | 0) eignet sich am besten für den Graphen von y = -1,5x?"
+    options:
+      - "2 Einheiten nach rechts und 3 Einheiten nach oben → P(2 | 3)"
+      - "2 Einheiten nach rechts und 3 Einheiten nach unten → P(2 | -3)"
+      - "3 Einheiten nach rechts und 2 Einheiten nach unten → P(3 | -2)"
+    answerIndex: 1
+    hint: "Schreibe -1,5 als Bruch: -1,5 = -3/2."
+    explanation: "m = -1,5 = -3/2: 2 Einheiten nach rechts, 3 Einheiten nach unten ⇒ P(2 | -3)."
+    visual:
+      type: linear
+      m: -1.5
+      b: 0
+      slopePoints:
+        - x: 0
+          y: 0
+          label: "O(0|0)"
+        - x: 2
+          y: -3
+          label: "P(2|-3)"
+      caption: "y = -1,5x = (-3/2)x: 2 nach rechts, 3 nach unten"
+  - id: k2-15
+    type: input
+    normalize: math-eq
+    placeholder: "z. B. y = 0,6x"
+    topic: Steigungsdreieck · Graph ablesen
+    prompt: "Lies die Funktionsgleichung der abgebildeten Ursprungsgeraden y = m·x mithilfe des eingezeichneten Steigungsdreiecks ab:"
+    promptVisual:
+      type: linear
+      m: 0.6
+      b: 0
+      slopePoints:
+        - x: 0
+          y: 0
+          label: "O(0|0)"
+        - x: 5
+          y: 3
+          label: "P(5|3)"
+      caption: "Ursprungsgerade durch O(0|0) und P(5|3)"
+    answer: "y = 0,6x"
+    acceptedAnswers:
+      - "y = 0,6x"
+      - "y = 0.6x"
+      - "y = 3/5x"
+      - "f(x) = 0,6x"
+      - "f(x) = 3/5x"
+    hint: "Vom Ursprung geht es Δx = 5 nach rechts und Δy = 3 nach oben ⇒ m = 3 / 5 = 0,6."
+    explanation: "m = Δy / Δx = 3 / 5 = 0,6 ⇒ y = 0,6x (oder y = 3/5 x)."
 ---
 
 <div class="step-block">
@@ -163,4 +238,13 @@ questions:
 <div class="step-block">
 <h3>2. Punktprobe</h3>
 <p>Um zu prüfen, ob <code>P(2 | 5)</code> auf <code>f(x) = 3x - 1</code> liegt, setzt du <code>x = 2</code> ein: <code>f(2) = 3·2 - 1 = 5</code>. Stimmt das Ergebnis mit dem y-Wert überein, liegt der Punkt auf der Geraden.</p>
+</div>
+
+<div class="step-block">
+<h3>3. Ursprungsgeraden (<code>y = m · x</code>) mit Steigungsdreieck zeichnen</h3>
+<p>Bei Dezimalzahlen oder Brüchen als Steigung wählst du ein <strong>ganzzahliges Steigungsdreieck</strong> ab dem Ursprung <code>(0 | 0)</code>, indem du <code>m</code> als gekürzten Bruch <code>Δy / Δx</code> schreibst:</p>
+<ul>
+  <li><strong>Beispiel 1:</strong> <code>y = 0,8x</code> → <code>0,8 = 8/10 = 4/5</code> → vom Ursprung <strong>5 nach rechts</strong> und <strong>4 nach oben</strong> zum Punkt <code>P(5 | 4)</code>.</li>
+  <li><strong>Beispiel 2:</strong> <code>y = -1,5x</code> → <code>-1,5 = -3/2</code> → vom Ursprung <strong>2 nach rechts</strong> und <strong>3 nach unten</strong> zum Punkt <code>P(2 | -3)</code>.</li>
+</ul>
 </div>
