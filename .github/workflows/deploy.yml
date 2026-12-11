@@ -36,7 +36,7 @@ jobs:
           CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
           CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
         run: |
-          PROJECT_NAME="${{ vars.CF_PAGES_PROJECT || 'learnings' }}"
+          PROJECT_NAME="${{ vars.CF_PAGES_PROJECT || 'learning' }}"
           if ! npx --yes wrangler@latest pages deploy _site --project-name="$PROJECT_NAME" --branch=main; then
             npx --yes wrangler@latest pages project create "$PROJECT_NAME" --production-branch=main
             npx --yes wrangler@latest pages deploy _site --project-name="$PROJECT_NAME" --branch=main
