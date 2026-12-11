@@ -25,7 +25,7 @@ questions:
       - "Immer dann, wenn das Produkt x · y konstant bleibt."
       - "Immer dann, wenn der Graph die y-Achse oberhalb von 0 schneidet."
     answerIndex: 0
-    hint: "Denke an die drei Kennzeichen: Ursprung (0 | 0), Vervielfachungsregel und Quotientengleichheit y / x = m."
+    hint: "Überlege, was für (0 | 0), den Quotienten y / x und die Vervielfachung von x gilt."
     explanation: "Direkte Proportionalität bedeutet y = m·x: Ursprungsgerade durch (0 | 0), Quotient y / x = m konstant und Vervielfachungsregel (Produktgleichheit x·y = const. wäre indirekte Proportionalität!)."
 
   - id: mka2-2
@@ -44,14 +44,14 @@ questions:
   - id: mka2-3
     type: input
     normalize: decimal
-    placeholder: "z. B. 2,37"
+    placeholder: "Betrag in € eingeben (z. B. 1,25)"
     topic: Aufgabe 3 · Kompetenz 2a (Wertetabelle aus Situation – Einzelwert)
     prompt: "Im Supermarkt ist Wassermelone im Angebot: 100 g kosten 0,79 €. Berechne den Preis (in €) für 300 g Wassermelone."
     answer: "2,37"
     acceptedAnswers:
       - "2,37"
       - "2.37"
-    hint: "300 g ist das Dreifache von 100 g → 3 · 0,79 €."
+    hint: "Überlege, wie oft 100 g in 300 g passen, und multipliziere den Preis für 100 g mit diesem Faktor."
     explanation: "3 · 0,79 € = 2,37 €."
 
   - id: mka2-4
@@ -67,7 +67,7 @@ questions:
         right: "2,37 €"
       - left: "500 g Melone"
         right: "3,95 €"
-    hint: "Berechne Vielfache von 0,79 €: ×1,5 für 150 g, ×2 für 200 g, ×3 für 300 g und ×5 für 500 g."
+    hint: "Bestimme jeweils das Verhältnis zur Grundmenge 100 g (z. B. 200 g = doppelt so viel)."
     explanation: "150 g: 1,5·0,79 = 1,185 €; 200 g: 2·0,79 = 1,58 €; 300 g: 3·0,79 = 2,37 €; 500 g: 5·0,79 = 3,95 €."
 
   - id: mka2-5
@@ -80,7 +80,7 @@ questions:
       - "Eine Gerade, die die y-Achse bei (0 | 1,75) schneidet."
       - "Eine fallende Kurve, die bei 500 g die x-Achse schneidet."
     answerIndex: 0
-    hint: "Prüfe: Was kosten 0 g Tee? Und liegen alle Punkte (50|1,75), (100|3,50), (200|7,00) auf einer gemeinsamen Geraden?"
+    hint: "Prüfe zuerst den Punkt bei x = 0 und ob die Punkte eine gerade Linie bilden."
     explanation: "0 g kosten 0 €, pro 100 g steigt der Preis gleichmäßig um 3,50 €. Der Graph ist eine steigende Ursprungsgerade durch (0 | 0), (100 | 3,50) und (200 | 7,00)."
     visual:
       type: linear
@@ -136,7 +136,7 @@ questions:
   - id: mka2-8
     type: input
     normalize: math-eq
-    placeholder: "z. B. y = 0,035x"
+    placeholder: "Gleichung eingeben (z. B. y = 2x)"
     topic: Aufgabe 8 · Kompetenz 3b (Funktionsgleichung aus Wertetabelle – Kräutertee)
     prompt: "Bestimme die Funktionsgleichung y = m · x zur Kräutertee-Tabelle (x = Menge in g, y = Preis in €): 50 g → 1,75 €; 100 g → 3,50 €; 500 g → 17,50 €."
     answer: "y = 0,035x"
@@ -147,13 +147,13 @@ questions:
       - "y = 0.035*x"
       - "f(x) = 0,035x"
       - "y = 7/200x"
-    hint: "Berechne m = y / x mit einem einfachen Wertepaar, z. B. 3,50 / 100 = 0,035 (€ pro Gramm)."
+    hint: "Wähle ein einfaches Wertepaar aus der Tabelle (z. B. für 100 g) und berechne m = y / x."
     explanation: "m = 3,50 / 100 = 1,75 / 50 = 0,035 ⇒ y = 0,035 · x."
 
   - id: mka2-9
     type: input
     normalize: math-eq
-    placeholder: "z. B. y = -1,5x"
+    placeholder: "Gleichung eingeben (z. B. y = -2x)"
     topic: Aufgabe 9 · Kompetenz 3b (Funktionsgleichung mit negativem m)
     prompt: "Bestimme die Funktionsgleichung y = m · x zu dieser Wertetabelle: (-2 | 3), (2 | -3), (4 | -6), (6 | -9)."
     answer: "y = -1,5x"
@@ -163,7 +163,7 @@ questions:
       - "y = -3/2x"
       - "f(x) = -1,5x"
       - "f(x) = -3/2x"
-    hint: "Berechne m = y / x = -3 / 2 = -1,5."
+    hint: "Nutze ein Wertepaar (x | y) aus der Tabelle und berechne den Quotienten m = y / x."
     explanation: "m = -3 / 2 = -6 / 4 = -1,5 ⇒ y = -1,5x (oder y = -3/2 x)."
 
   - id: mka2-10
@@ -176,7 +176,7 @@ questions:
       - "Vom Punkt (0 | 0,8) eine waagerechte Linie ziehen."
       - "Vom Ursprung (0 | 0) 5 Einheiten nach rechts und 4 Einheiten nach unten zum Punkt P(5 | -4) gehen."
     answerIndex: 0
-    hint: "Wandle 0,8 in einen gekürzten Bruch um: 0,8 = 8/10 = 4/5. Im Steigungsdreieck gilt m = Δy / Δx."
+    hint: "Schreibe die Dezimalzahl als vollständig gekürzten Bruch Δy / Δx: Nenner nach rechts, Zähler nach oben."
     explanation: "Da m = 0,8 = 4/5 ist, geht man Δx = 5 nach rechts und Δy = 4 nach oben zu P(5 | 4)."
     visual:
       type: linear
@@ -201,7 +201,7 @@ questions:
       - "P(3 | -2) → 3 nach rechts, 2 nach unten"
       - "P(1,5 | -1) → 1,5 nach rechts, 1 nach unten"
     answerIndex: 1
-    hint: "Schreibe -1,5 als Bruch: -1,5 = -3/2. Das Minuszeichen bedeutet: nach unten gehen!"
+    hint: "Schreibe die Steigung als Bruch Δy / Δx und achte genau auf das Vorzeichen (nach oben oder nach unten?)."
     explanation: "m = -1,5 = -3/2 → vom Ursprung 2 nach rechts und 3 nach unten zu P(2 | -3)."
     visual:
       type: linear
@@ -219,7 +219,7 @@ questions:
   - id: mka2-12
     type: input
     normalize: math-eq
-    placeholder: "z. B. y = -0,75x"
+    placeholder: "Gleichung eingeben (z. B. y = -2x)"
     topic: Aufgabe 12 · Schwierig · Transfer (Graph mit Steigungsdreieck ablesen)
     prompt: "Lies die Funktionsgleichung y = m · x aus dem abgebildeten Graphen mit Steigungsdreieck ab:"
     promptVisual:
@@ -241,13 +241,13 @@ questions:
       - "y = -3/4x"
       - "f(x) = -0,75x"
       - "f(x) = -3/4x"
-    hint: "Δx = 4 nach rechts, Δy = -3 nach unten ⇒ m = -3 / 4 = -0,75."
+    hint: "Lies am Steigungsdreieck ab, wie weit es nach rechts (Δx) und nach unten (Δy) geht, und berechne m = Δy / Δx."
     explanation: "m = Δy / Δx = -3 / 4 = -0,75 ⇒ y = -0,75x (oder y = -3/4 x)."
 
   - id: mka2-13
     type: input
     normalize: decimal
-    placeholder: "z. B. 18"
+    placeholder: "Zahl eingeben..."
     topic: Aufgabe 13 · Schwierig · Transfer (Fehler in Wertetabelle korrigieren)
     prompt: "In dieser Wertetabelle einer direkt proportionalen Funktion y = m · x hat sich bei x = 10 ein Rechenfehler eingeschlichen: (2 | 3,6), (5 | 9), (8 | 14,4), (10 | 17). Welcher y-Wert gehört richtig zu x = 10?"
     answer: "18"
@@ -257,34 +257,34 @@ questions:
   - id: mka2-14
     type: input
     normalize: decimal
-    placeholder: "z. B. 400"
+    placeholder: "Menge in Gramm (nur Zahl)..."
     topic: Aufgabe 14 · Schwierig · Transfer (Rückwärtsrechnen mit y = m·x)
     prompt: "Beim Kräutertee gilt y = 0,035 · x (x in Gramm, y in Euro; 100 g kosten 3,50 €). Lara bezahlt an der Kasse genau 14,00 €. Wie viel Gramm Kräutertee hat sie gekauft? (nur Zahl)"
     answer: "400"
-    hint: "Löse 14 = 0,035 · x (oder überlege: wie oft passen 3,50 € in 14,00 €?)."
+    hint: "Setze den Preis für y in die Funktionsgleichung ein und löse nach x auf (oder teile durch den 100-g-Preis)."
     explanation: "14 / 0,035 = 400 g (bzw. 14 € / 3,50 € = 4 ⇒ 4 · 100 g = 400 g)."
 
   - id: mka2-15
     type: input
     normalize: decimal
-    placeholder: "z. B. 22,4"
+    placeholder: "Liter eingeben (z. B. 12,5)"
     topic: Aufgabe 15 · Sachaufgabe (Kraftstoffverbrauch)
     prompt: "Ein PKW verbraucht auf der Landstraße gleichmäßig 6,4 Liter Benzin pro 100 km (direkt proportional zur Strecke). Wie viel Liter Benzin werden für eine Fahrt von 350 km benötigt? (nur Zahl)"
     answer: "22,4"
     acceptedAnswers:
       - "22,4"
       - "22.4"
-    hint: "350 km sind das 3,5-Fache von 100 km – oder berechne zuerst m = 6,4 / 100 = 0,064 L/km und multipliziere mit 350."
+    hint: "Berechne zuerst den Verbrauch pro 1 km (m = y / x) oder nutze das Vielfache von 100 km."
     explanation: "m = 0,064 L/km ⇒ y = 0,064 · 350 = 22,4 Liter (bzw. 3,5 · 6,4 = 22,4)."
 
   - id: mka2-16
     type: input
     normalize: decimal
-    placeholder: "z. B. 15"
+    placeholder: "Minuten eingeben (nur Zahl)..."
     topic: Aufgabe 16 · Sachaufgabe (Planschbecken befüllen)
     prompt: "Ein leeres Planschbecken wird mit einem Gartenschlauch gleichmäßig befüllt: In 4 Minuten fließen 60 Liter Wasser hinein. Nach wie vielen Minuten sind genau 225 Liter im Becken? (nur Zahl)"
     answer: "15"
-    hint: "Bestimme zuerst die Füllrate m = 60 / 4 (Liter pro Minute) und stelle y = m · x auf. Löse dann 225 = m · x nach x auf."
+    hint: "Berechne zuerst die Füllrate m (Liter pro Minute) und stelle dann y = m · x nach x um."
     explanation: "m = 60 / 4 = 15 L/min ⇒ y = 15 · x. Für y = 225 gilt x = 225 / 15 = 15 Minuten."
 
   - id: mka2-17

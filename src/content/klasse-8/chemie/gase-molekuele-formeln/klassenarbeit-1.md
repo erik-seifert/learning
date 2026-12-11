@@ -115,14 +115,14 @@ questions:
   - id: cka2-8
     type: input
     normalize: formula
-    placeholder: "z. B. CO2"
+    placeholder: "Formel eingeben (z. B. H2O)"
     topic: Aufgabe 8 · Name → Molekülformel (LBS 92+93)
     prompt: "Stelle anhand des Namens die zugehörige Molekülformel auf: Schwefeltrioxid (normale Ziffern genügen, z. B. CO2)."
     answer: "SO3"
     acceptedAnswers:
       - "SO3"
       - "SO₃"
-    hint: "Schwefel = S, Oxid = Sauerstoff (O), griechisches Zahlwort „tri“ = 3."
+    hint: "Nutze die Elementsymbole für Schwefel und Sauerstoff sowie das griechische Zahlwort „tri“."
     explanation: "1 Schwefelatom (S) + 3 Sauerstoffatome (tri-oxid) → SO₃."
     visual:
       type: molecule
@@ -132,14 +132,14 @@ questions:
   - id: cka2-9
     type: input
     normalize: formula
-    placeholder: "z. B. H2O"
+    placeholder: "Formel eingeben (z. B. CO2)"
     topic: Aufgabe 9 · Name → Molekülformel (LBS 92+93)
     prompt: "Stelle anhand des Namens die zugehörige Molekülformel auf: Distickstoffmonoxid."
     answer: "N2O"
     acceptedAnswers:
       - "N2O"
       - "N₂O"
-    hint: "Stickstoff = N („di“ = 2), Sauerstoff = O („mono“ = 1)."
+    hint: "Überlege dir die Elementsymbole für Stickstoff und Sauerstoff sowie die Bedeutung von „di“ und „mono“."
     explanation: "2 Stickstoffatome (Di-stickstoff) + 1 Sauerstoffatom (mon-oxid) → N₂O (auch als Lachgas bekannt)."
     visual:
       type: molecule
@@ -182,7 +182,7 @@ questions:
   - id: cka2-12
     type: input
     normalize: equation
-    placeholder: "z. B. 2 H2 + O2 -> 2 H2O"
+    placeholder: "Gleichung eingeben (z. B. A + B2 -> AB)"
     topic: Aufgabe 12 · Reaktionsgleichung entwickeln mit HONClBrIF (Hefter)
     prompt: "Entwickle die vollständig ausgeglichene Reaktionsgleichung zur Wortgleichung: Kohlenstoff + Sauerstoff → Kohlenstoffmonoxid (CO). Nutze -> als Pfeil."
     answer: "2 C + O2 -> 2 CO"
@@ -191,7 +191,7 @@ questions:
       - "O2 + 2 C -> 2 CO"
       - "2 C + O₂ → 2 CO"
       - "O₂ + 2 C → 2 CO"
-    hint: "Kohlenstoff (C) ist kein HONClBrIF-Element, Sauerstoff (O₂) schon! Starte mit C + O₂ → CO und gleiche mit Koeffizienten aus."
+    hint: "Prüfe für beide Ausgangsstoffe, ob sie zu HONClBrIF gehören, und gleiche anschließend nur mit Koeffizienten aus."
     explanation: "Sauerstoff liegt als O₂ vor (HONClBrIF). Für 2 O-Atome entstehen 2 CO-Moleküle, dafür braucht man 2 C-Atome: 2 C + O₂ → 2 CO."
     visual:
       type: reaction
@@ -239,7 +239,7 @@ questions:
   - id: cka2-15
     type: input
     normalize: equation
-    placeholder: "z. B. 2 SO2 + O2 -> 2 SO3"
+    placeholder: "Gleichung eingeben (z. B. 2 A + B2 -> 2 AB)"
     topic: Aufgabe 15 · Schwierig · Transfer (Name, HONClBrIF & Ausgleichen)
     prompt: "Kombiniere alles: Entwickle aus der Wortgleichung die vollständig ausgeglichene Reaktionsgleichung (Nutze -> als Pfeil): Schwefeldioxid + Sauerstoff → Schwefeltrioxid"
     answer: "2 SO2 + O2 -> 2 SO3"
@@ -248,7 +248,7 @@ questions:
       - "O2 + 2 SO2 -> 2 SO3"
       - "2 SO₂ + O₂ → 2 SO₃"
       - "O₂ + 2 SO₂ → 2 SO₃"
-    hint: "Schritt 1: Formeln aufstellen (Schwefeldioxid = SO₂, Sauerstoff = O₂ wegen HONClBrIF, Schwefeltrioxid = SO₃). Schritt 2: Erst ungerade O-Anzahl rechts verdoppeln (2 SO₃), dann links S und O zählen!"
+    hint: "Stelle zuerst alle drei Molekülformeln auf (HONClBrIF und Zahlwörter beachten!) und gleiche dann die Sauerstoffatome mithilfe von Koeffizienten aus."
     explanation: "SO₂ + O₂ → SO₃ ist unausgeglichen. Mit 2 SO₃ rechts braucht man 2 SO₂ links; dann stehen links 4 + 2 = 6 O-Atome und rechts 2 · 3 = 6 O-Atome: 2 SO₂ + O₂ → 2 SO₃."
     visual:
       type: reaction

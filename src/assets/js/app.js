@@ -630,7 +630,7 @@
             isGenerated: true,
             type: "input",
             normalize: "decimal",
-            placeholder: "z. B. 0,8 oder -1,5",
+            placeholder: "Zahl eingeben...",
             topic: "Kurs 1 · Proportionalität (y = m·x)",
             prompt: `Eine Wertetabelle einer proportionalen Funktion y = m·x enthält die Wertepaare (${p.dx} | ${dyFmt}) und (${xSample} | ${yFmt}). Berechne den Proportionalitätsfaktor m.`,
             answer: p.label,
@@ -1331,22 +1331,30 @@
     function renderMultipleChoice(q) {
       const grid = document.createElement("div");
       grid.className = "options-grid";
-      (q.options || []).forEach((opt, optIdx) => {
+      const items = (q.options || []).map((opt, optIdx) => ({
+        text: opt,
+        isCorrect: optIdx === q.answerIndex || opt === q.answer,
+      }));
+      for (let i = items.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [items[i], items[j]] = [items[j], items[i]];
+      }
+      const correctItem = items.find((item) => item.isCorrect);
+      items.forEach((item) => {
         const btn = document.createElement("button");
         btn.type = "button";
         btn.className = "option-btn";
-        btn.textContent = opt;
+        btn.textContent = item.text;
         btn.addEventListener("click", () => {
           if (answered) return;
-          const isCorrect = optIdx === q.answerIndex || opt === q.answer;
-          btn.classList.add(isCorrect ? "correct" : "wrong");
+          btn.classList.add(item.isCorrect ? "correct" : "wrong");
           grid.querySelectorAll("button").forEach((b, bIdx) => {
             b.disabled = true;
-            if (!isCorrect && (bIdx === q.answerIndex || b.textContent === q.answer)) {
+            if (!item.isCorrect && items[bIdx].isCorrect) {
               b.classList.add("correct");
             }
           });
-          handleResult(q, isCorrect, q.options?.[q.answerIndex] ?? q.answer);
+          handleResult(q, item.isCorrect, correctItem ? correctItem.text : q.answer);
         });
         grid.appendChild(btn);
       });

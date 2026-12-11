@@ -1,0 +1,34 @@
+---
+layout: layouts/base.njk
+---
+<nav class="breadcrumbs" aria-label="Breadcrumb">
+  <a href="/">Start</a>
+  <span>/</span>
+  <span>Logs</span>
+</nav>
+
+<header class="page-header">
+  <h1>{{ title }}</h1>
+  {% if description %}<p>{{ description }}</p>{% endif %}
+</header>
+
+<div class="log-list">
+  {% for entry in entries %}
+    <article class="panel log-entry">
+      <div class="log-entry-head">
+        <span class="log-date">{{ entry.date }}</span>
+        {% if entry.version %}<span class="tag tag-muted">v{{ entry.version }}</span>{% endif %}
+      </div>
+      <ul class="log-items">
+        {% for item in entry.items %}
+          <li>
+            <span>{{ item.text }}</span>
+            {% if item.url %}
+              <a class="log-link" href="{{ item.url }}">{{ item.label or "Öffnen" }} →</a>
+            {% endif %}
+          </li>
+        {% endfor %}
+      </ul>
+    </article>
+  {% endfor %}
+</div>

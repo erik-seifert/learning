@@ -185,14 +185,14 @@ questions:
   - id: k1-15
     type: input
     normalize: decimal
-    placeholder: "z. B. 2,37"
+    placeholder: "Betrag in € eingeben (z. B. 1,20)"
     topic: Proportionalität · Wertetabelle aus Situation
-    prompt: "100 g Erdbeeren kosten 0,85 €. Wie viel Euro kosten 300 g bei direkt proportionalem Preis? (nur Zahl, z. B. 2,55)"
+    prompt: "100 g Erdbeeren kosten 0,85 €. Wie viel Euro kosten 300 g bei direkt proportionalem Preis? (nur Zahl)"
     answer: "2,55"
     acceptedAnswers:
       - "2,55"
       - "2.55"
-    hint: "300 g ist das Dreifache von 100 g → 3 · 0,85 €."
+    hint: "Überlege, wie oft 100 g in 300 g passen, und vervielfache den Preis entsprechend."
     explanation: "3 · 0,85 € = 2,55 €."
   - id: k1-16
     type: multiple-choice
@@ -217,7 +217,7 @@ questions:
   - id: k1-17
     type: input
     normalize: math-eq
-    placeholder: "z. B. y = 0,4x"
+    placeholder: "Gleichung eingeben (z. B. y = 2x)"
     topic: Proportionalität · Gleichung aus Wertetabelle
     prompt: "Gib die Funktionsgleichung y = m·x zu dieser Wertetabelle an: (2 | 0,8), (5 | 2), (10 | 4)."
     answer: "y = 0,4x"
@@ -227,7 +227,7 @@ questions:
       - "y = 0,4·x"
       - "y = 2/5x"
       - "f(x) = 0,4x"
-    hint: "Berechne m = y / x, z. B. m = 2 / 5 = 0,4."
+    hint: "Wähle ein einfaches Wertepaar (x | y) und berechne den Quotienten m = y / x."
     explanation: "m = 0,8 / 2 = 2 / 5 = 4 / 10 = 0,4 ⇒ y = 0,4x."
 ---
 

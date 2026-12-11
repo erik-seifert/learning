@@ -159,7 +159,7 @@ questions:
       - "4 Einheiten nach rechts und 5 Einheiten nach oben → P(4 | 5)"
       - "5 Einheiten nach rechts und 4 Einheiten nach unten → P(5 | -4)"
     answerIndex: 0
-    hint: "Schreibe 0,8 als gekürzten Bruch: 0,8 = 8/10 = 4/5."
+    hint: "Schreibe die Dezimalzahl als gekürzten Bruch Δy / Δx: Nenner nach rechts, Zähler nach oben."
     explanation: "m = 0,8 = 4/5: Nenner (5) nach rechts, Zähler (4) nach oben ⇒ Punkt P(5 | 4)."
     visual:
       type: linear
@@ -182,7 +182,7 @@ questions:
       - "2 Einheiten nach rechts und 3 Einheiten nach unten → P(2 | -3)"
       - "3 Einheiten nach rechts und 2 Einheiten nach unten → P(3 | -2)"
     answerIndex: 1
-    hint: "Schreibe -1,5 als Bruch: -1,5 = -3/2."
+    hint: "Schreibe die Dezimalzahl als Bruch Δy / Δx und achte auf das Minuszeichen."
     explanation: "m = -1,5 = -3/2: 2 Einheiten nach rechts, 3 Einheiten nach unten ⇒ P(2 | -3)."
     visual:
       type: linear
@@ -199,7 +199,7 @@ questions:
   - id: k2-15
     type: input
     normalize: math-eq
-    placeholder: "z. B. y = 0,6x"
+    placeholder: "Gleichung eingeben (z. B. y = 2x)"
     topic: Steigungsdreieck · Graph ablesen
     prompt: "Lies die Funktionsgleichung der abgebildeten Ursprungsgeraden y = m·x mithilfe des eingezeichneten Steigungsdreiecks ab:"
     promptVisual:
@@ -221,7 +221,7 @@ questions:
       - "y = 3/5x"
       - "f(x) = 0,6x"
       - "f(x) = 3/5x"
-    hint: "Vom Ursprung geht es Δx = 5 nach rechts und Δy = 3 nach oben ⇒ m = 3 / 5 = 0,6."
+    hint: "Lies Δx (nach rechts) und Δy (nach oben) ab und teile Δy durch Δx."
     explanation: "m = Δy / Δx = 3 / 5 = 0,6 ⇒ y = 0,6x (oder y = 3/5 x)."
 ---
 

@@ -1332,6 +1332,62 @@ a {
   justify-content: flex-end;
 }
 
+/* Logs / Changelog */
+.icon-btn.is-active {
+  border-color: var(--primary);
+  background: var(--primary-soft);
+  color: var(--primary);
+}
+
+.log-list {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.log-entry {
+  padding: 20px 24px;
+}
+
+.log-entry-head {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 12px;
+}
+
+.log-date {
+  font-weight: 700;
+  font-size: 1.02rem;
+  color: var(--text);
+}
+
+.log-items {
+  margin: 0;
+  padding-left: 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.log-items li {
+  line-height: 1.5;
+  color: var(--text);
+}
+
+.log-link {
+  display: inline-block;
+  margin-left: 6px;
+  font-size: 0.88rem;
+  font-weight: 600;
+  color: var(--primary);
+  white-space: nowrap;
+}
+
+.log-link:hover {
+  text-decoration: underline;
+}
+
 /* Print Layout for Flashcards */
 @media print {
   body {
